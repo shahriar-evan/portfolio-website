@@ -35,9 +35,26 @@
       ]
     },
     {
+      "file": "dorzi",
+      "url": "https://www.kyvro.store",
+      "wait": 6000,
+      "actions": [
+        {
+          "hide": ".bg-amber-500",
+          "wait": 500
+        }
+      ]
+    },
+    {
       "file": "kyvro",
-      "url": "https://kyvro.store",
-      "skip": true
+      "url": "https://kyvro-shop.vercel.app",
+      "wait": 3000,
+      "actions": [
+        {
+          "click": "button[aria-label=\"Photo 1\"]",
+          "wait": 1200
+        }
+      ]
     },
     {
       "file": "zuvo",
