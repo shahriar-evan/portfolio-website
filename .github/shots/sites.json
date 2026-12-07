@@ -43,7 +43,8 @@
           "hide": ".bg-amber-500",
           "wait": 500
         }
-      ]
+      ],
+      "skip": true
     },
     {
       "file": "kyvro",
