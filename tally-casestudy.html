@@ -280,5 +280,6 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});
 addEventListener("scroll",function(){var d=document.documentElement.scrollHeight-innerHeight;PG.style.transform="scaleX("+(d>0?scrollY/d:0)+")"},{passive:true});
 </script>
+<script defer src="/stats.js"></script>
 </body>
 </html>

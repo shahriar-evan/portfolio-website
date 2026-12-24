@@ -131,4 +131,5 @@ if(st){const {scene,camera,renderer}=st;renderer.toneMapping=THREE.NoToneMapping
   camera.position.set(Math.sin(an)*dist,mix([3.6,8.5,2.8,5][i],[3.6,8.5,2.8,5][i+1]),Math.cos(an)*dist);const lx=m?0:-9*Math.cos(an),lz=m?0:9*Math.sin(an);camera.lookAt(lx,m?13:8.2,lz);
   const h=mix(HR[i],HR[i+1]);$('clock').textContent=String(Math.floor(h)).padStart(2,'0')+':'+String(Math.floor(h%1*6)*10).padStart(2,'0');$('clock').style.opacity=scrollY>day.offsetHeight-innerHeight*.9?0:1})}
 </script>
+<script defer src="/stats.js"></script>
 </body></html>

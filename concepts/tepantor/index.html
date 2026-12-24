@@ -108,4 +108,5 @@ function draw(t){const m=Math.min(1,scrollY/innerHeight);scene(cv.getContext('2d
 lw=innerWidth;size();go(0,true);plan();
 if(calm)draw(3);else{let last=0;(function f(now){requestAnimationFrame(f);if(document.hidden||scrollY>innerHeight||now-last<30)return;last=now;draw(now/1000)})(0)}
 </script>
+<script defer src="/stats.js"></script>
 </body></html>

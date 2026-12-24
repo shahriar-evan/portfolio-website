@@ -144,4 +144,5 @@ if(st){const {scene,camera,renderer}=st;scene.environment=panels(renderer,[[-5,4
  st.run((t,dt)=>{ry+=vy;vy*=Math.exp(-3.5*dt);if(Math.abs(vy)<.0008)ry=damp(ry,Math.round(ry/Math.PI)*Math.PI+(calm?-.25:Math.sin(t*.55)*.42),1.1,dt);tee.rotation.y=ry;tee.rotation.x=.04;if(!calm)tee.rotation.z=Math.sin(t*.8)*.018})}
 sync();art();Promise.all([document.fonts.load('60px Galada','গলি'),document.fonts.load('60px Galada','Gulli')]).then(()=>{sync();art()});
 </script>
+<script defer src="/stats.js"></script>
 </body></html>

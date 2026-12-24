@@ -90,5 +90,6 @@ function draw(dt){
 function loop(t){var dt=Math.min(.05,(t-last)/1000);last=t;if(run&&!paused)step(dt);draw(dt);requestAnimationFrame(loop)}
 reset();requestAnimationFrame(function(t){last=t;loop(t)});
 </script>
+<script defer src="/stats.js"></script>
 </body>
 </html>
