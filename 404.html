@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page not found · Evan</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#060608">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ac:#ef4444;--tx:#eeebe6;--mu:#b3adb9;--ln:rgba(255,255,255,.16);--disp:"Archivo",system-ui,sans-serif}
+body{background:#060608;color:var(--tx);font:16.5px/1.65 Manrope,system-ui,sans-serif;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;background:#060608 url(/media/lost.webp) 50% 30%/cover}
+.bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#060608 0%,rgba(6,6,8,.86) 34%,transparent 66%)}
+@media(min-width:900px){.bg{background-position:0 30%;transform:translateX(18%);width:100%}.bg:after{inset:0 0 0 -30%}}
+a{color:inherit}
+header{padding:26px 5vw}.logo{font-family:var(--disp);font-weight:800;font-size:1.3rem;letter-spacing:-.02em;text-decoration:none}.logo b{color:var(--ac)}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:30px 5vw 70px;max-width:760px}
+h1{font-family:var(--disp);font-stretch:112%;font-weight:850;font-size:clamp(2.7rem,7.4vw,5.6rem);line-height:.96;letter-spacing:-.04em;text-wrap:balance}
+p{color:var(--mu);font-size:1.1rem;margin-top:24px;max-width:46ch}
+#guess{color:var(--tx);font-weight:600}#guess a{color:#ff8a8a;text-underline-offset:4px}
+ul{list-style:none;margin-top:38px;max-width:520px;border-top:1px solid var(--ln)}
+li a{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--ln);text-decoration:none;font-weight:600;transition:padding .3s,color .3s}
+li a:hover{padding-left:10px;color:#ff8a8a}li span{color:var(--mu);font-weight:500}
+a:focus-visible{outline:2px solid var(--ac);outline-offset:4px;border-radius:4px}
+@media(max-width:899px){.bg{height:52svh;bottom:auto;background-position:50% 0}.bg:after{background:linear-gradient(180deg,rgba(6,6,8,.1) 30%,#060608 96%)}main{justify-content:flex-end;padding-top:34svh}p{margin-top:18px}ul{margin-top:28px}}
+@media(prefers-reduced-motion:reduce){li a{transition:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<header><a class="logo" href="/">Evan<b>.</b></a></header>
+<main>
+ <h1>I looked. It is not here.</h1>
+ <p>This page was moved, renamed or never existed.</p>
+ <p id="guess" hidden></p>
+ <ul>
+  <li><a href="/">Home <span>Start over</span></a></li>
+  <li><a href="/#saas">Projects <span>Live websites and apps</span></a></li>
+  <li><a href="/#services">Services <span>What I can build for you</span></a></li>
+  <li><a href="/#contact">Contact <span>Tell me what you were looking for</span></a></li>
+ </ul>
+</main>
+<script>
+// Suggest the page the visitor probably meant.
+(function(){var P={dorzi:["Dorzi case study","/dorzi-casestudy.html"],kyvro:["Kyvro case study","/kyvro-casestudy.html"],tally:["Tally case study","/tally-casestudy.html"],zuvo:["Zuvo Live case study","/zuvo-casestudy.html"],writexnova:["WritexNova case study","/writexnova-casestudy.html"],aixnova:["Promptly case study","/aixnova-casestudy.html"],promptly:["Promptly case study","/aixnova-casestudy.html"],airtickethotel:["AirTicketHotel case study","/airtickethotel-casestudy.html"],visaconnect:["Global Visa Connect case study","/visaconnect-casestudy.html"],visa:["Global Visa Connect case study","/visaconnect-casestudy.html"],cv:["my CV","/Evan_CV.pdf"],resume:["my CV","/Evan_CV.pdf"],gulli:["Gulli","/concepts/gulli/"],mohona:["Mohona","/concepts/mohona/"],bijli:["Bijli One","/concepts/bijli/"],shiuli:["Shiuli","/concepts/shiuli/"],tepantor:["Tepantor","/concepts/tepantor/"],memory:["the memory game","/games/memory/"],tictactoe:["Tic Tac Toe","/games/tictactoe/"],dodge:["Neon Dodge","/games/dodge/"],rover:["Rover Caster","/games/rover-caster/"],review:["the review form","/review.html"],contact:["the contact form","/#contact"],hire:["services","/#services"]};
+function dist(a,b){var r=[],i,j;for(i=0;i<=a.length;i++){r[i]=[i];for(j=1;j<=b.length;j++)r[i][j]=i?Math.min(r[i-1][j]+1,r[i][j-1]+1,r[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j}return r[a.length][b.length]}
+var words=location.pathname.toLowerCase().split(/[^a-z0-9]+/).filter(function(w){return w.length>1&&!/^(html|casestudy|case|study|games|concepts|evan)$/.test(w)}),best=null,score=9;
+words.forEach(function(w){Object.keys(P).forEach(function(k){var d=w.indexOf(k)===0?0:dist(w,k);if(d<score&&d<=Math.floor(k.length/3)){score=d;best=P[k]}})});
+if(best){var g=document.getElementById("guess"),a=document.createElement("a");a.href=best[1];a.textContent=best[0];g.append("Were you looking for ",a,"?");g.hidden=false}})();
+</script>
+<script defer src="/stats.js"></script>
+</body>
+</html>
