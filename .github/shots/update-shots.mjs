@@ -20,6 +20,10 @@ const tiny = (buf) => sharp(buf).resize(96, 60, { fit: "fill" }).greyscale().raw
 async function capture(browser, s) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, colorScheme: "dark" });
   const page = await ctx.newPage();
+  let lostCss = ""; // a page without its own stylesheet looks broken, so never photograph it
+  const css = (r) => r.resourceType() === "stylesheet" && new URL(r.url()).origin === new URL(s.url).origin;
+  page.on("requestfailed", (r) => { if (css(r)) lostCss = r.url(); });
+  page.on("response", (r) => { if (r.status() >= 400 && css(r.request())) lostCss = r.url(); });
   try {
     const res = await page.goto(s.url, { waitUntil: "load", timeout: 60000 });
     if (!res || res.status() >= 400) throw new Error("HTTP " + (res && res.status()));
@@ -32,6 +36,7 @@ async function capture(browser, s) {
       if (a.hide) await page.addStyleTag({ content: a.hide + "{display:none!important}" });
       await sleep(a.wait || 800);
     }
+    if (lostCss) throw new Error("stylesheet did not load: " + lostCss);
     await page.evaluate(() => window.scrollTo(0, 0));
     await sleep(500);
     return await page.screenshot({ type: "png" });
