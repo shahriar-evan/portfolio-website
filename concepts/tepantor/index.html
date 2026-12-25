@@ -33,20 +33,23 @@ header{color:var(--hi,#fff);transition:color .6s;position:absolute;inset:0 0 aut
 .days{position:relative;padding-left:0;list-style:none}
 .days li{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:0 0 18px;align-items:center;animation:up .5s cubic-bezier(.2,.8,.2,1) backwards}@keyframes up{from{opacity:0;transform:translateY(16px)}}
 .days canvas{width:150px;height:118px;border-radius:18px;display:block}.days b{font-size:24px;font-weight:800;line-height:1.1;display:block}.days p{max-width:46ch;margin-top:5px;line-height:1.42}
+.xt{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}.xt button{background:#eef3f0;font-weight:600;padding:12px 20px;border-radius:14px;line-height:1.35}.xt button:hover{background:#dfe9e4}
+.pk{background:#eef3f0}.pk h2{max-width:12ch}.pk ul{list-style:none;padding:0;margin-top:40px;columns:3;column-gap:40px}.pk li{break-inside:avoid}.pk label{display:flex;gap:14px;align-items:flex-start;padding:10px 0;cursor:pointer;line-height:1.35;font-weight:600}.pk input{appearance:none;width:28px;height:28px;flex:none;border:2.5px solid #12302c66;border-radius:9px;cursor:pointer;background:#fff;margin:-2px 0 0}.pk input:checked{background:var(--e) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/70% no-repeat;border-color:var(--e)}.pk input:checked+span{opacity:.5;text-decoration:line-through}.pk small{font-size:15px;font-weight:500;opacity:.75;display:block}#pc{font-size:22px;margin-top:16px}
 .end{background:var(--a);color:#2b1a05}.end h2{max-width:14ch}.end p{font-size:21px;max-width:44ch;margin-top:20px}
 footer{background:#0b2f2b;color:#fff;padding:28px clamp(20px,4vw,60px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media(max-width:820px){header a:not(.logo):not(.bt){display:none}.b{grid-template-columns:1fr}.tabs{gap:6px}.tabs button{padding:8px 13px;font-size:16px}.days li{grid-template-columns:96px 1fr;gap:16px;align-items:start}.days canvas{width:96px;height:96px}.days b{font-size:21px}}
+@media(max-width:820px){header a:not(.logo):not(.bt){display:none}.b{grid-template-columns:1fr}.pk ul{columns:1}.tabs{gap:6px}.tabs button{padding:8px 13px;font-size:16px}.days li{grid-template-columns:96px 1fr;gap:16px;align-items:start}.days canvas{width:96px;height:96px}.days b{font-size:21px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header><a class="logo" href="#hero" lang="bn">তেপান্তর</a><a href="#trip">Build a trip</a><a href="#why">How we travel</a><a class="bt" href="#trip">Start planning</a></header>
+<header><a class="logo" href="#hero" lang="bn">তেপান্তর</a><a href="#trip">Build a trip</a><a href="#pack">Packing list</a><a href="#why">How we travel</a><a class="bt" href="#trip">Start planning</a></header>
 <main>
 <section id="hero"><canvas id="cv" role="img" aria-label="Illustrated landscape"></canvas><canvas id="old" aria-hidden="true"></canvas><div class="tt"><h1 id="t"></h1><p id="p"></p></div><div class="tabs" id="tabs" role="group" aria-label="Choose a place"></div></section>
-<section class="tr" id="trip"><div><h2>Build your own trip</h2><div class="b"><div><h3>Where to?</h3><div class="pl" id="pl"></div><h3>How long?</h3><div class="dy"><button id="mi" aria-label="One day less">−</button><b id="dn" aria-live="polite"></b><button id="pu" aria-label="One day more">+</button></div></div><ol class="days" id="days"></ol></div></div></section>
+<section class="tr" id="trip"><div><h2>Build your own trip</h2><div class="b"><div><h3>Where to?</h3><div class="pl" id="pl"></div><h3>How long?</h3><div class="dy"><button id="mi" aria-label="One day less">−</button><b id="dn" aria-live="polite"></b><button id="pu" aria-label="One day more">+</button></div><div class="xt"><button id="sv">Save as a picture</button><button id="lk">Copy link to this trip</button></div></div><ol class="days" id="days"></ol></div></div></section>
+<section class="tr pk" id="pack"><div><h2>What goes in the bag</h2><p id="pc" role="status"></p><ul id="pu2"></ul></div></section>
 <section class="tr end" id="why"><div><h2>Go slow, go with someone local</h2><p>Tepantor is the endless field in every Bangla fairy tale, the one the prince has to cross. Our trips work the same way: fewer stops, longer evenings, and a guide who grew up there.</p></div></section>
 </main>
-<footer><span>Concept travel studio. No bookings are taken here.</span><span>Designed and built by <a href="https://shahriarevan.com">Shahriar Evan</a></span></footer>
+<footer><span>Concept travel studio. No bookings are taken here.</span><span>Designed and built by <a href="https://shahriarevan.com">Shahriar Nafiz Evan</a></span></footer>
 <script>
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,TAU=Math.PI*2;
 const rnd=s=>()=>{s=(s*16807)%2147483647;return s/2147483647};
@@ -92,20 +95,28 @@ const SC=[
 function scene(x,W,H,i,t,m,small){const g=x.createLinearGradient(0,0,0,H*.68);PL[i].sky.forEach((c,j)=>g.addColorStop(j/2,c));x.fillStyle=g;x.fillRect(0,0,W,H);SC[i](x,W,H,t,m,small)}
 const thumb=(c,i,w,h,cx=.55)=>{c.width=w*2;c.height=h*2;const x=c.getContext('2d'),H=h*2/.62;x.translate(-H*1.5*cx+w,-H*.3);scene(x,H*1.5,H,i,3,0,1)};
 // --- UI
-let cur=0,sel=[0,3],n=5;const cv=$('cv'),old=$('old');
+// what to bring: for everyone, then for each place
+const BG=[['Water bottle',''],['Power bank',''],['National ID or passport copy','hotels ask for it'],['Any medicine you take daily','']],PB=[[['Warm layer','the ridge is cold at night'],['Two photocopies of your ID','for the check posts']],[['Mosquito repellent',''],['Quiet, dull clothes','the deer notice red'],['Shoes that can get muddy','']],[['Sunscreen',''],['Sandals',''],['A dry bag for the phone','']],[['Raincoat','it rains when it likes'],['Leech socks','for the forest trail'],['Closed shoes','']],[['Swimming clothes',''],['Quick-dry towel',''],['Torch','for the roof at night']]];
+let cur=0,sel=[0,3],n=5;const th=location.hash.match(/trip=([0-4]{1,5})-(\d+)/);if(th){sel=[...new Set(th[1])].map(Number);n=+th[2]}let pkd={};try{pkd=JSON.parse(localStorage.tepantor||'{}')||{}}catch(e){}
+function pack(){const m=new Map(BG.map(b=>[b[0],[b[1],'']]));sel.forEach(s=>PB[s].forEach(b=>m.set(b[0],[b[1],PL[s].k])));const u=$('pu2');u.innerHTML='';m.forEach(([w,p],k)=>{const li=document.createElement('li');li.innerHTML=`<label><input type="checkbox"><span>${k}<small>${[p,w].filter(Boolean).join(', ')}</small></span></label>`;const i=li.querySelector('input');i.checked=!!pkd[k];i.onchange=()=>{pkd[k]=i.checked;try{localStorage.tepantor=JSON.stringify(pkd)}catch(e){}cnt()};u.append(li)});const cnt=()=>{const a=[...u.querySelectorAll('input')],d=a.filter(i=>i.checked).length;$('pc').textContent=d==a.length?'All packed. Go.':`${d} of ${a.length} packed`};cnt()}
+const cv=$('cv'),old=$('old');
 function size(){const d=Math.min(devicePixelRatio||1,1.5);for(const c of[cv,old]){c.width=innerWidth*d;c.height=$('hero').clientHeight*d}}
+$('lk').onclick=async()=>{const u=location.href.split('#')[0]+`#trip=${sel.join('')}-${n}`,b=$('lk');try{await navigator.clipboard.writeText(u);b.textContent='Link copied'}catch(e){history.replaceState(0,'',u);b.textContent='Link is in the address bar'}setTimeout(()=>b.textContent='Copy link to this trip',2000)};
+let days=[];$('sv').onclick=()=>{const o=document.createElement('canvas'),x=o.getContext('2d'),R=230,W=1200,H=560+days.length*R+90;o.width=W;o.height=H;x.fillStyle='#fff';x.fillRect(0,0,W,H);const p=document.createElement('canvas');p.width=W;p.height=470;scene(p.getContext('2d'),W,470,sel[0],3,0,1);x.drawImage(p,0,0);x.fillStyle=PL[sel[0]].hi;x.font='800 124px "Baloo Da 2"';x.fillText(n+(n==1?' day out':' days out'),56,150);x.font='600 38px "Baloo Da 2"';x.fillText(sel.map(s=>PL[s].k).join(', then '),60,206,1080);
+ days.forEach(([d,s,j],i)=>{const y=520+i*R,q=document.createElement('canvas');thumb(q,s,250,190,[.42,.66,.3][j]);x.save();x.beginPath();x.roundRect(56,y,250,190,26);x.clip();x.drawImage(q,56,y,250,190);x.restore();x.fillStyle='#12302c';x.font='800 40px "Baloo Da 2"';x.fillText(`Day ${d}, ${PL[s].k}`,340,y+42);x.font='600 30px "Baloo Da 2"';x.fillText(PL[s].d[j][0],340,y+84);x.font='500 26px "Baloo Da 2"';let l='',r=0;(PL[s].d[j][1]+' ').split(' ').forEach((w,k,a)=>{if(x.measureText(l+w).width>780||k==a.length-1){x.fillText(l,340,y+124+r++*34);l=''}l+=w+' '})});
+ x.fillStyle='#12302c';x.font='600 26px "Baloo Da 2"';x.fillText('Tepantor, a concept travel studio',60,H-36);const a=document.createElement('a');a.download='my-tepantor-trip.png';a.href=o.toDataURL('image/png');a.click()};
 let lw=0;addEventListener('resize',()=>{if(innerWidth!=lw){lw=innerWidth;size();draw(calm?3:performance.now()/1000)}});
 $('tabs').innerHTML=PL.map((p,i)=>`<button data-i="${i}">${p.k}</button>`).join('');
 function go(i,first){const r=document.documentElement.style;if(!first){old.getContext('2d').drawImage(cv,0,0);old.style.transition='none';old.style.opacity=1;void old.offsetWidth;old.style.transition='';old.style.opacity=0;$('hero').classList.add('sw')}cur=i;r.setProperty('--hi',PL[i].hi);r.setProperty('--e',PL[i].e);r.setProperty('--a',PL[i].a);[...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));const s=()=>{$('t').textContent=PL[cur].k;$('p').textContent=PL[cur].p;$('hero').classList.remove('sw')};first?s():setTimeout(s,340);if(calm)draw(3)}
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
 $('pl').innerHTML=PL.map((p,i)=>`<button data-i="${i}"><canvas></canvas><span>${p.k}</span><i></i></button>`).join('');[...$('pl').querySelectorAll('canvas')].forEach((c,i)=>thumb(c,i,86,62));
 function plan(){const mn=sel.length,mx=sel.length*3;n=Math.max(mn,Math.min(mx,n));[...$('pl').children].forEach((b,i)=>b.setAttribute('aria-pressed',sel.includes(i)));$('dn').textContent=n+(n==1?' day':' days');$('mi').disabled=n<=mn;$('pu').disabled=n>=mx;$('mi').style.opacity=n<=mn?.35:1;$('pu').style.opacity=n>=mx?.35:1;
- const per=sel.map((_,i)=>Math.floor(n/sel.length)+(i<n%sel.length?1:0));let d=0,h=[];sel.forEach((s,i)=>{for(let j=0;j<per[i];j++)h.push([++d,s,j])});
+ const per=sel.map((_,i)=>Math.floor(n/sel.length)+(i<n%sel.length?1:0));let d=0,h=[];sel.forEach((s,i)=>{for(let j=0;j<per[i];j++)h.push([++d,s,j])});days=h;pack();
  $('days').innerHTML=h.map(([d,s,j],i)=>`<li style="animation-delay:${i*50}ms"><canvas></canvas><div><b>Day ${d}, ${PL[s].k}</b><p><strong>${PL[s].d[j][0]}.</strong> ${PL[s].d[j][1]}</p></div></li>`).join('');[...$('days').querySelectorAll('canvas')].forEach((c,i)=>thumb(c,h[i][1],150,118,[.42,.66,.3][h[i][2]]))}
 $('pl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(sel.includes(i)){if(sel.length>1)sel=sel.filter(x=>x!=i)}else{sel.push(i);n+=2}plan()};
 $('mi').onclick=()=>{n--;plan()};$('pu').onclick=()=>{n++;plan()};
 function draw(t){const m=Math.min(1,scrollY/innerHeight);scene(cv.getContext('2d'),cv.width,cv.height,cur,t,m)}
-lw=innerWidth;size();go(0,true);plan();
+lw=innerWidth;size();go(0,true);plan();if(th)$('trip').scrollIntoView();
 if(calm)draw(3);else{let last=0;(function f(now){requestAnimationFrame(f);if(document.hidden||scrollY>innerHeight||now-last<30)return;last=now;draw(now/1000)})(0)}
 </script>
 <script defer src="/stats.js"></script>

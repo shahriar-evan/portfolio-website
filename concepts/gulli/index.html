@@ -27,7 +27,7 @@ header a:not(.logo){font-weight:700;text-decoration:none}header a:not(.logo):hov
 .view canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:pan-y;cursor:grab}
 .view .hint{position:absolute;right:24px;bottom:20px;z-index:3;color:#fff;font-weight:600}
 .panel{background:var(--w);border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:22px}
-.panel h2{font-size:42px}
+.panel h2{font-size:42px;margin-right:auto}.ph{display:flex;align-items:center;gap:10px}.ph button{white-space:nowrap;font-size:15px;padding:9px 11px!important}@media(max-width:420px){.ph{flex-wrap:wrap}.ph h2{width:100%}}.ph button,.xt button{border:2px solid var(--k);border-radius:10px;font-weight:700;padding:9px 14px}.ph button:hover,.xt button:hover{background:var(--k);color:#fff}.xt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel input[type=range]{padding:0;border:0;accent-color:var(--p);height:30px}
 fieldset{border:0;padding:0}legend{font-weight:700;margin-bottom:9px}
 .sws,.prs{display:flex;gap:9px;flex-wrap:wrap}
 .sws button{width:44px;height:44px;border-radius:50%;border:2px solid #14121030}
@@ -63,25 +63,26 @@ dialog h2{font-size:50px;margin-bottom:20px}.x{position:absolute;right:18px;top:
 <main>
 <div class="w" id="studio">
  <div class="view" id="view"><svg class="bg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="rays"></g></svg><h1>Paint<br>your<br>tee</h1><canvas id="gl" role="img" aria-label="3D T-shirt with your design, drag to turn"></canvas><span class="hint">Drag to turn</span></div>
- <form class="panel" onsubmit="return false"><h2>Studio</h2>
+ <form class="panel" onsubmit="return false"><div class="ph"><h2>Studio</h2><button type="button" id="rd">Surprise me</button><button type="button" id="fb">See the back</button></div>
  <fieldset><legend>Cloth</legend><div class="sws" id="col"></div></fieldset>
  <fieldset><legend>Rickshaw print</legend><div class="prs" id="pr"></div></fieldset>
- <div><label for="tx"><b>Your words, Bangla or English</b></label><input id="tx" maxlength="16" value="মায়ের দোয়া" style="margin-top:9px"></div>
+ <div class="two"><div><label for="tx"><b>Words on the front</b></label><input id="tx" maxlength="16" value="মায়ের দোয়া" style="margin-top:9px"></div><div><label for="bx"><b>Words on the back</b></label><input id="bx" maxlength="14" value="Gulli" style="margin-top:9px"></div></div>
+ <div><label for="zz"><b>Print size</b></label><input id="zz" type="range" min="60" max="120" value="100"></div>
  <fieldset><legend>Size</legend><div class="sz" id="sz"></div></fieldset>
- <button class="bt" id="add" type="button">Add to bag</button></form>
+ <div class="xt"><button type="button" id="sv">Save a picture</button><button type="button" id="lk">Copy link</button></div><button class="bt" id="add" type="button">Add to bag</button></form>
 </div>
 <div class="strip" aria-hidden="true"><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 1600 56"><defs><pattern id="tr" width="80" height="56" patternUnits="userSpaceOnUse"><path d="M0 56 40 0 80 56Z" fill="#e5006d"/><path d="M16 56 40 22 64 56Z" fill="#f5c400"/><circle cx="40" cy="47" r="7" fill="#009c8f"/><path d="M-20 0H20L0 28Z" fill="#fff"/><path d="M60 0H100L80 28Z" fill="#fff"/></pattern></defs><rect width="1600" height="56" fill="url(#tr)"/></svg></div>
 <section class="drop" id="drop"><div class="w"><h2>Ready prints</h2><p class="sub">Tap one and it goes straight onto the tee in the studio, ready for your own words.</p><div class="gr" id="gr"></div></div></section>
 <section class="art" id="art"><div class="w"><div><h2>Born on the back of a rickshaw</h2><p>Dhaka's rickshaw painters fill every spare inch: flowers, birds, cinema faces, blessings from mothers. Loud colour, thick outline, white dots to finish.</p><p>Gulli borrows those rules. Every print here is drawn in code, so it takes your words as easily as ours.</p></div><canvas id="big" width="900" height="900" role="img" aria-label="Lotus print in rickshaw-art style"></canvas></div></section>
 </main>
-<footer><div class="w"><span>Concept label. Nothing here is for sale.</span><span>Designed and built by <a href="https://shahriarevan.com">Md. Shahriar Nafiz Evan</a></span></div></footer>
+<footer><div class="w"><span>Concept label. Nothing here is for sale.</span><span>Designed and built by <a href="https://shahriarevan.com">Shahriar Nafiz Evan</a></span></div></footer>
 <dialog id="bag" aria-labelledby="bh"><button class="x" id="x" aria-label="Close bag">×</button><h2 id="bh">Bag</h2><div id="rows"></div></dialog>
 <script type="module">
 import {THREE,stage,panels,drag,damp,calm} from './lib/stage.js';
 const $=i=>document.getElementById(i),Y='#f5c400',P='#e5006d',T='#009c8f',K='#141210',W='#ffffff',O='#ff6a13',B='#1b3fd1';
 const COL=[['Ink black','#191715','#e5006d'],['Bone','#f3eee2','#009c8f'],['Hot pink','#e0106f','#1b3fd1'],['Signal yellow','#f2c10a','#141210'],['River teal','#0a8f84','#ff6a13']];
 const PR=['Lotus','Eye','Peacock','Wheel'],SZ=['S','M','L','XL'];
-let st8={c:0,p:0,s:1,t:"মায়ের দোয়া"},bag=[];try{bag=JSON.parse(localStorage.gulli||'[]')}catch(e){}
+let st8={c:0,p:0,s:1,t:"মায়ের দোয়া",z:100,b:"Gulli"},bag=[];const hm=location.hash.match(/tee=(\d)(\d)(\d)-(\d+)-([^\/]*)\/(.*)/);if(hm)try{st8={c:Math.min(4,+hm[1]),p:Math.min(3,+hm[2]),s:Math.min(3,+hm[3]),z:Math.max(60,Math.min(120,+hm[4])),t:decodeURIComponent(hm[5]).slice(0,16),b:decodeURIComponent(hm[6]).slice(0,14)}}catch(e){}try{bag=JSON.parse(localStorage.gulli||'[]')}catch(e){}
 $('rays').innerHTML=Array.from({length:18},(_,i)=>`<path d="M500 500 L${500+1100*Math.cos(i*Math.PI/9)} ${500+1100*Math.sin(i*Math.PI/9)} L${500+1100*Math.cos(i*Math.PI/9+.17)} ${500+1100*Math.sin(i*Math.PI/9+.17)}Z" fill="#000" fill-opacity=".13"/>`).join('');
 // ---- print drawing (centre 0,0, radius ~200)
 const fs=(x,f,l=7)=>{x.fillStyle=f;x.fill();x.strokeStyle=K;x.lineWidth=l;x.lineJoin='round';x.stroke()};
@@ -103,14 +104,18 @@ $('sz').innerHTML=SZ.map((s,i)=>`<button type="button" data-i="${i}">${s}</butto
 let paint=()=>{};
 function sync(){for(const [id,k] of [['col','c'],['pr','p'],['sz','s']])[...$(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i==st8[k]));$('view').style.background=COL[st8.c][2];paint()}
 for(const [id,k] of [['col','c'],['pr','p'],['sz','s']])$(id).onclick=e=>{const b=e.target.closest('button');if(b){st8[k]=+b.dataset.i;sync()}};
+$('tx').value=st8.t;$('bx').value=st8.b;$('zz').value=st8.z;$('bx').oninput=e=>{st8.b=e.target.value;face(1);paint()};$('zz').oninput=e=>{st8.z=+e.target.value;paint()};
+let back=0,shot=()=>{};const face=v=>{back=v;$('fb').textContent=v?'See the front':'See the back'};$('fb').onclick=()=>face(back?0:1);$('sv').onclick=()=>shot();
+const WD=['নজর','ঢাকা','চল মামা','ভালোবাসা','বৃষ্টি','No tension','Rickshaw club','পাগলা হাওয়া','মা','Dhaka 1205'];$('rd').onclick=()=>{const r=n=>Math.floor(Math.random()*n);st8.c=(st8.c+1+r(4))%5;st8.p=(st8.p+1+r(3))%4;st8.t=$('tx').value=WD.filter(w=>w!=st8.t)[r(WD.length-1)];st8.z=$('zz').value=80+r(35);st8.z=+st8.z;face(0);sync()};
+$('lk').onclick=async()=>{const u=location.href.split('#')[0]+`#tee=${st8.c}${st8.p}${st8.s}-${st8.z}-${encodeURIComponent(st8.t)}/${encodeURIComponent(st8.b)}`,b=$('lk');try{await navigator.clipboard.writeText(u);b.textContent='Link copied'}catch(e){history.replaceState(0,'',u);b.textContent='In the address bar'}setTimeout(()=>b.textContent='Copy link',2000)};
 $('tx').oninput=e=>{st8.t=e.target.value;paint()};
 const RD=[["Lotus, মা",0,P,0,'মা'],["Third eye, নজর",1,T,1,'নজর'],["Peacock, ঢাকা",2,Y,0,'ঢাকা'],["Wheel, চল",3,O,1,'চল'],["Lotus, ভালোবাসা",0,B,3,'ভালোবাসা']];
 $('gr').innerHTML=RD.map((r,i)=>`<button class="it" data-i="${i}" style="background:${r[2]}"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><foreignObject width="400" height="400"><canvas xmlns="http://www.w3.org/1999/xhtml" width="800" height="800" style="width:400px;height:400px"></canvas></foreignObject></svg><span lang="bn">${r[0]}</span></button>`).join('');
-$('gr').onclick=e=>{const b=e.target.closest('.it');if(!b)return;const r=RD[b.dataset.i];st8.p=r[1];st8.c=r[3];st8.t=$('tx').value=r[4];sync();$('studio').scrollIntoView()};
+$('gr').onclick=e=>{const b=e.target.closest('.it');if(!b)return;const r=RD[b.dataset.i];st8.p=r[1];st8.c=r[3];st8.t=$('tx').value=r[4];face(0);sync();$('studio').scrollIntoView()};
 function art(){[...$('gr').querySelectorAll('canvas')].forEach((c,i)=>{const x=c.getContext('2d');x.clearRect(0,0,800,800);print(x,400,RD[i][1]==2?370:350,1.35,RD[i][1]);words(x,400,650,RD[i][4],600,150,RD[i][2]==P?B:P)});const x=$('big').getContext('2d');x.fillStyle=P;x.fillRect(0,0,900,900);x.save();x.translate(450,450);ring(x,30,()=>{x.translate(0,-395);petal(x,34,44);fs(x,Y,5)});x.restore();print(x,450,420,1.5,0);words(x,450,745,'গলির ফুল',520,110,T)}
 function save(){localStorage.gulli=JSON.stringify(bag);$('n').textContent=bag.reduce((a,b)=>a+b.q,0);$('rows').innerHTML=bag.length?bag.map((b,i)=>`<div class="row"><canvas></canvas><div><b></b>${COL[b.c][0]}, ${PR[b.p]}, ${SZ[b.s]} × ${b.q}</div><button data-i="${i}">Remove</button></div>`).join('')+'<p style="margin-top:20px">Concept store, so there is no checkout. Screenshot your design and send it to a friend instead.</p>':'<p>Empty. Paint a tee first.</p>';[...$('rows').querySelectorAll('.row')].forEach((r,i)=>{thumb(r.querySelector('canvas'),bag[i].p,COL[bag[i].c][1]);r.querySelector('b').textContent=bag[i].t||'No words'})}
 $('rows').onclick=e=>{const i=e.target.dataset.i;if(i!=null){bag.splice(+i,1);save()}};
-$('add').onclick=()=>{const s=bag.find(b=>['c','p','s','t'].every(k=>b[k]===st8[k]));s?s.q++:bag.push({...st8,q:1});save();$('bag').showModal()};
+$('add').onclick=()=>{const s=bag.find(b=>['c','p','s','t','z','b'].every(k=>b[k]===st8[k]));s?s.q++:bag.push({...st8,q:1});save();$('bag').showModal()};
 $('bb').onclick=()=>$('bag').showModal();$('x').onclick=()=>$('bag').close();$('bag').onclick=e=>{if(e.target==$('bag'))$('bag').close()};save();
 // ---- 3D tee: silhouette puffed by distance to its edge, plus drawn-in folds
 const st=stage($('gl'),{fov:26,pos:[0,0,11],exposure:1});
@@ -137,11 +142,12 @@ if(st){const {scene,camera,renderer}=st;scene.environment=panels(renderer,[[-5,4
  const inn=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(cv.getPoints(60).map(p=>new THREE.Vector2(p.x,p.y)))),new THREE.MeshStandardMaterial({color:'#0a0908',roughness:1,side:2}));inn.position.z=-.1;tee.add(inn);
  scene.add(tee);
  const seam=(x,c)=>{const S=2048/4.5,q=(a,b)=>[(a+2.25)*S,2048-(b+2.25)*S];x.strokeStyle=c;x.lineWidth=5;x.setLineDash([12,7]);for(const s of[-1,1]){x.beginPath();x.moveTo(...q(s*.98,1.58));x.quadraticCurveTo(...q(s*.86,1),...q(s*1.16,.36));x.stroke();x.beginPath();x.moveTo(...q(s*2.07,.13));x.lineTo(...q(s*1.36,-.24));x.stroke()}x.beginPath();x.moveTo(...q(-1.22,-1.85));x.quadraticCurveTo(...q(0,-1.95),...q(1.22,-1.85));x.stroke();x.setLineDash([])};
- paint=()=>{const c=COL[st8.c],dark=st8.c!=1&&st8.c!=3,l=dark?'#ffffff2c':'#00000030';let x=tf.image.getContext('2d');x.fillStyle=c[1];x.fillRect(0,0,2048,2048);seam(x,l);print(x,1024,st8.p==2?900:850,1.62,st8.p);words(x,1024,1300,st8.t,860,210,st8.c==2?B:P);tf.needsUpdate=true;
-  x=tb.image.getContext('2d');x.fillStyle=c[1];x.fillRect(0,0,2048,2048);seam(x,l);print(x,1024,640,.62,st8.p);words(x,1024,850,'Gulli',500,150,st8.c==2?B:P);tb.needsUpdate=true;cm.color.set(c[1]).multiplyScalar(.82)};
+ paint=()=>{const c=COL[st8.c],dark=st8.c!=1&&st8.c!=3,l=dark?'#ffffff2c':'#00000030';let x=tf.image.getContext('2d');x.fillStyle=c[1];x.fillRect(0,0,2048,2048);seam(x,l);const z=st8.z/100;print(x,1024,(st8.p==2?900:850)+(1-z)*120,1.62*z,st8.p);words(x,1024,1300,st8.t,860,210*Math.min(1.1,z+.1),st8.c==2?B:P);tf.needsUpdate=true;
+  x=tb.image.getContext('2d');x.fillStyle=c[1];x.fillRect(0,0,2048,2048);seam(x,l);print(x,1024,640,.62,st8.p);words(x,1024,850,st8.b,700,150,st8.c==2?B:P);tb.needsUpdate=true;cm.color.set(c[1]).multiplyScalar(.82)};
  st.onsize=(w,h)=>{const a=w/h;camera.position.z=a<.95?11.4/Math.max(a,.6)*.95:10.6;tee.position.set(a>1.1?.55:0,a<.95?-.35:-.15,0)};
+ shot=()=>{const o=document.createElement('canvas'),x=o.getContext('2d'),G=$('gl');renderer.render(scene,camera);o.width=1400;o.height=1600;x.fillStyle=COL[st8.c][2];x.fillRect(0,0,1400,1600);x.fillStyle='#00000022';for(let i=0;i<18;i++){const a=i*Math.PI/9;x.beginPath();x.moveTo(700,760);x.lineTo(700+1500*Math.cos(a),760+1500*Math.sin(a));x.lineTo(700+1500*Math.cos(a+.17),760+1500*Math.sin(a+.17));x.fill()}const k=Math.max(1400/G.width,1250/G.height)*(G.width>G.height?.95:1);x.drawImage(G,700-G.width*k/2-(G.width>G.height*1.1?.55*G.height*k/4.9:0),760-G.height*k/2,G.width*k,G.height*k);x.textAlign='center';x.fillStyle='#fff';x.font='400 130px Galada';x.fillText('Gulli',700,1530);const a=document.createElement('a');a.download='my-gulli-tee.png';a.href=o.toDataURL('image/png');a.click()};
  let ry=-.45,vy=0;drag($('gl'),dx=>{vy=dx*.011});
- st.run((t,dt)=>{ry+=vy;vy*=Math.exp(-3.5*dt);if(Math.abs(vy)<.0008)ry=damp(ry,Math.round(ry/Math.PI)*Math.PI+(calm?-.25:Math.sin(t*.55)*.42),1.1,dt);tee.rotation.y=ry;tee.rotation.x=.04;if(!calm)tee.rotation.z=Math.sin(t*.8)*.018})}
+ let pb=0;st.run((t,dt)=>{if(back!=pb){vy=0;pb=back}else if(Math.abs(vy)>.004){const b=Math.abs(Math.round(ry/Math.PI))%2;if(b!=back){face(b);pb=b}}ry+=vy;vy*=Math.exp(-3.5*dt);if(Math.abs(vy)<.0008||back!=pb)ry=damp(ry,(Math.round((ry-back*Math.PI)/Math.PI/2)*2+back)*Math.PI+(calm?-.25:Math.sin(t*.55)*.42),2,dt);tee.rotation.y=ry;tee.rotation.x=.04;if(!calm)tee.rotation.z=Math.sin(t*.8)*.018})}
 sync();art();Promise.all([document.fonts.load('60px Galada','গলি'),document.fonts.load('60px Galada','Gulli')]).then(()=>{sync();art()});
 </script>
 <script defer src="/stats.js"></script>

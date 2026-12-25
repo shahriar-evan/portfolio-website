@@ -24,6 +24,7 @@ h1{font:400 clamp(3.8rem,7vw,6.2rem)/.78 var(--h);letter-spacing:-.01em}
 .g button[aria-pressed=true]{color:var(--hal)}.g button[aria-pressed=true]:after{content:"";position:absolute;left:-3px;right:-3px;bottom:0;height:5px;border-radius:50% 40% 60% 30%;background:var(--hal);transform:rotate(-1deg)}
 .tl{display:flex;gap:30px}.tl div{min-width:62px}.tl span{display:block;color:#ffdccb}.tl svg{height:34px;display:block;overflow:visible}.tl b{font:400 1.7rem/34px var(--h)}
 .act{display:flex;gap:9px;flex-wrap:wrap}.act button{padding:8px 16px;border-radius:9px;background:rgba(59,11,6,.42);font-weight:600}.act button:hover{background:rgba(59,11,6,.7)}.act button:disabled{opacity:.45;cursor:default}
+main{position:relative}.by{position:absolute;left:clamp(18px,4.5vw,72px);bottom:4px;font-size:15px;line-height:20px}
 .act .pri{background:var(--rice);color:var(--ink);font-weight:700}.act .pri:hover{background:#fff}
 .play{position:relative;display:grid;justify-items:center;gap:0}
 #al{position:absolute;width:calc(var(--b)*1.72);left:50%;top:calc(var(--b)/2);transform:translate(-50%,-50%);pointer-events:none;opacity:.94}
@@ -41,6 +42,7 @@ h1{font:400 clamp(3.8rem,7vw,6.2rem)/.78 var(--h);letter-spacing:-.01em}
 #st{position:relative;z-index:2;font:400 clamp(1.7rem,3vw,2.4rem)/1.1 var(--h);margin-top:18px;padding:5px 20px 8px;background:#8a2116;border-radius:20px;text-align:center;min-height:1.6em}
 @media(max-width:860px){:root{--b:min(88vw,46dvh,520px)}main{grid-template-columns:1fr;gap:16px;padding:16px 18px calc(28px + env(safe-area-inset-bottom));align-content:start}.side{display:contents}h1{font-size:3.5rem;order:1}h1 br{display:none}.home{order:0;justify-self:start}.ab{order:2;min-height:0;max-width:none;font-size:1rem;margin-top:-4px}.play{order:3;margin:calc(var(--b)*.14) 0 calc(var(--b)*.1)}.md{order:4}.op{order:5}.tl{order:6}.act{order:7}#st{margin-top:12px}.home,h1,.ab,.g,.tl,.act{position:relative;z-index:2}#al{width:calc(var(--b)*1.52)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:860px){.by{position:static;order:9}}
 </style>
 </head>
 <body>
@@ -51,6 +53,7 @@ h1{font:400 clamp(3.8rem,7vw,6.2rem)/.78 var(--h);letter-spacing:-.01em}
 <div class="tl" id="tl"></div>
 <div class="act"><button class="pri" id="nw" type="button">New round</button><button id="un" type="button">Undo</button><button id="hi" type="button">Hint</button><button id="cs" type="button">Clear score</button><button id="sd" type="button"></button></div></div>
 <div class="play"><svg id="al" viewBox="-300 -300 600 600" aria-hidden="true"></svg><div id="bd" role="group" aria-label="Board"></div><div id="st" role="status"></div></div>
+<p class="by">Designed and built by <a href="https://shahriarevan.com" style="color:inherit">Shahriar Nafiz Evan</a></p>
 </main>
 <script>
 "use strict";

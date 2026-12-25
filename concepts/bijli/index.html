@@ -36,9 +36,9 @@ section{height:130svh;padding:0 32px}
 .op{display:flex;gap:9px}.op button{height:44px;border-radius:6px;padding:0 15px;font-weight:600;background:#e9edf0}.op button:not([aria-pressed=true]):hover{background:#d6dde3}
 .op [aria-pressed=true]{background:var(--k);color:#fff}
 #pa button{width:44px;padding:0;border-radius:50%;border:1px solid #0002}#pa [aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--k)}
-.cf .bt{justify-self:end;height:44px;padding:0 22px}
+.cf .bt{height:44px;padding:0 20px}.xt{grid-column:1/-1;display:flex;gap:9px;flex-wrap:wrap;align-items:center;border-top:1px solid #10151b22;padding-top:14px}#sp{margin-left:auto;font-weight:850;font-style:italic;font-stretch:125%;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}#dv{background:var(--v);color:var(--k);touch-action:none;user-select:none;-webkit-user-select:none}#dv:hover,#dv.on{background:var(--k);color:var(--v)}.xt [aria-pressed=true]{background:var(--v);color:var(--k)}
 footer{position:relative;z-index:2;background:var(--k);color:#fff;padding:26px 32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media(max-width:820px){header{padding:16px 20px;gap:10px}header .bt{padding:11px 14px;font-size:15px;white-space:nowrap}section{padding:0 20px}#s0 .f{flex-direction:column;align-items:flex-start;gap:18px}.cf{grid-template-columns:1fr;padding:16px 18px;gap:12px}.cf div>b{margin-bottom:7px}.cf .bt{justify-self:stretch}.op button{flex:1;padding:0 8px}#pa button{flex:none}.in p{font-size:17px}}
+@media(max-width:820px){header{padding:16px 20px;gap:10px}header .bt{padding:11px 14px;font-size:15px;white-space:nowrap}section{padding:0 20px}#s0 .f{flex-direction:column;align-items:flex-start;gap:18px}.cf{grid-template-columns:1fr;padding:12px 14px;gap:9px}.cf div>b{margin-bottom:7px}.cf>div:not(.xt){display:flex;align-items:center;gap:10px}.cf div>b{width:58px;margin:0!important;flex:none}.cf .op{flex:1;gap:6px}.op button{height:38px;font-size:15px}#pa button{width:36px;height:36px}.cf .bt{padding:0 12px;font-size:14px;height:40px;line-height:40px}.xt{gap:6px;padding-top:10px}#sp{font-size:20px;width:100%;order:-1}.op button{flex:1;padding:0 8px}#pa button{flex:none}.in p{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -50,9 +50,9 @@ footer{position:relative;z-index:2;background:var(--k);color:#fff;padding:26px 3
 <section id="s1"><div class="in"><h2>One line, nose to tail</h2><p>The roof never stops falling. It leaves the windscreen, passes over two seats and lands on the tail light.</p></div></section>
 <section id="s2"><div class="in"><h2>Seen in the rain</h2><p>A single bar of light runs the full width of the tail, so the car reads as one shape through heavy monsoon.</p></div></section>
 <section id="s3"><div class="in"><h2>Quiet face</h2><p>No grille, because there is no engine to feed. Two thin lamps and a clean nose.</p></div></section>
-<section id="s4"><div class="in"><h2 id="nm"></h2><div class="cf"><div><b>Paint</b><div class="op" id="pa"></div></div><div><b>Wheels</b><div class="op" id="wh"></div></div><div><b>Sky</b><div class="op" id="sk"></div></div><button class="bt" id="cp">Copy link to this car</button></div></div></section>
+<section id="s4"><div class="in"><h2 id="nm"></h2><div class="cf"><div><b>Paint</b><div class="op" id="pa"></div></div><div><b>Wheels</b><div class="op" id="wh"></div></div><div><b>Sky</b><div class="op" id="sk"></div></div><div class="xt"><button class="bt" id="dv">Hold to drive</button><button class="bt" id="rn" aria-pressed="false">Rain</button><button class="bt" id="sv">Save picture</button><button class="bt" id="cp">Copy link</button><span id="sp">0 km/h</span></div></div></div></section>
 </main>
-<footer><span>Concept car. It does not exist, yet.</span><span>Designed and built by <a href="https://shahriarevan.com">Shahriar Evan</a></span></footer>
+<footer><span>Concept car. It does not exist, yet.</span><span>Designed and built by <a href="https://shahriarevan.com">Shahriar Nafiz Evan</a></span></footer>
 <script type="module">
 import {THREE,stage,panels,drag,damp,calm} from './lib/stage.js';
 const $=i=>document.getElementById(i);
@@ -66,7 +66,11 @@ function sync(){for(const k in S)[...$(k).children].forEach((b,i)=>b.setAttribut
 for(const k in S)$(k).onclick=e=>{const b=e.target.closest('button');if(b){S[k]=+b.dataset.i;if(k=='sk'&&S.sk==2)lamp(true);sync()}};
 function lamp(v){lights=v;$('lt').textContent=v?'Lights off':'Lights on';$('lt').setAttribute('aria-pressed',v)}
 $('lt').onclick=()=>{lamp(!lights);if(lights&&!calm){document.body.classList.remove('fl');void document.body.offsetWidth;document.body.classList.add('fl')}};
-$('cp').onclick=async()=>{const u=location.href.split('#')[0]+`#car=${S.pa}${S.wh}${S.sk}`;try{await navigator.clipboard.writeText(u);$('cp').textContent='Link copied'}catch(e){history.replaceState(0,'',u);$('cp').textContent='Link is in the address bar'}setTimeout(()=>$('cp').textContent='Copy link to this car',2200)};
+$('cp').onclick=async()=>{const u=location.href.split('#')[0]+`#car=${S.pa}${S.wh}${S.sk}`;try{await navigator.clipboard.writeText(u);$('cp').textContent='Link copied'}catch(e){history.replaceState(0,'',u);$('cp').textContent='Link is in the address bar'}setTimeout(()=>$('cp').textContent='Copy link',2200)};
+// hold to drive: motor hum follows the speed
+let go=false,kmh=0,rain=false,shot=()=>{},ac,mo,mg;const drv=v=>{go=v;$('dv').classList.toggle('on',v);if(v)try{if(!ac){ac=new AudioContext();mg=ac.createGain();mg.gain.value=0;mo=[1,2.01,3.98].map((m,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=i?'sine':'triangle';g.gain.value=[.5,.35,.12][i];o.connect(g).connect(mg);o.start();return[o,m]});mg.connect(ac.destination)}ac.resume()}catch(e){}};
+$('dv').onpointerdown=e=>{e.preventDefault();$('dv').setPointerCapture(e.pointerId);drv(true)};$('dv').onpointerup=$('dv').onpointercancel=$('dv').onblur=()=>drv(false);$('dv').onkeydown=e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();drv(true)}};$('dv').onkeyup=()=>drv(false);$('dv').oncontextmenu=e=>e.preventDefault();
+$('rn').onclick=()=>{rain=!rain;$('rn').setAttribute('aria-pressed',rain)};$('sv').onclick=()=>shot();
 const st=stage($('gl'),{fov:24,pos:[6,2,8],exposure:1});
 if(st){const {scene,camera,renderer}=st;
  const env=(d)=>panels(renderer,d==0?[[0,6,0,9,2.6,'#fff',7],[-7,2.6,0,8,1.2,'#fff',5],[7,2.6,0,8,1.2,'#fff',5],[0,2.4,8,14,1.1,'#fff',4.5],[0,2.4,-8,14,1.1,'#fff',4.5]]:d==1?[[0,6,0,9,2,'#ffd6bd',5],[-7,1.6,0,10,1.5,'#ff8a55',7],[0,2.4,8,14,.9,'#ffb48e',5],[0,2.4,-8,14,1,'#9d95ff',4]]:[[0,6,0,9,.9,'#dbe8ff',7],[-7,2.6,0,8,.5,'#9cc4ff',6],[0,2.6,8,14,.45,'#eaf2ff',7],[0,2.4,-8,14,.5,'#9cc4ff',6]],[0x5f6a74,0x3a2f3c,0x0a0f17][d]);
@@ -133,20 +137,29 @@ if(st){const {scene,camera,renderer}=st;
  const bm=new THREE.Mesh(new THREE.PlaneGeometry(6,3.6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(bc),transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,color:'#dfeaff'}));bm.rotation.x=-Math.PI/2;bm.position.set(5.2,.004,0);bm.renderOrder=2;root.add(bm);
  const pc=new THREE.Color(PA[S.pa][1]);
  apply=()=>{pc.set(PA[S.pa][1]);envs[S.sk]||(envs[S.sk]=env(S.sk));scene.environment=envs[S.sk];scene.environmentIntensity=[1,1.15,2][S.sk];fl.material.color.set(['#93a0ab','#5d4d5c','#0f1722'][S.sk]);[...W,...mir.children.filter(c=>c.userData.sets)].forEach(w=>{const k=w.children.filter(c=>c.isGroup);k.forEach((h,i)=>h.visible=i==S.wh)})};
+ // road streaks and rain
+ const SX=[];for(let i=0;i<26;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(1,.022),new THREE.MeshBasicMaterial({color:'#fff',transparent:true,opacity:0,depthWrite:false}));m.rotation.x=-Math.PI/2;const s=Math.sin(i*91.7)*43758.5,r=s-Math.floor(s);m.position.set(r*22-11,.006,(i%2?1:-1)*(1.25+(i*.37)%3.4));m.renderOrder=2;scene.add(m);SX.push(m)}
+ const RN=520,rp=new Float32Array(RN*6),rs=[];for(let i=0;i<RN;i++)rs.push([Math.random()*18-9,Math.random()*6,Math.random()*14-7,8+Math.random()*5]);const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.BufferAttribute(rp,3));const rl=new THREE.LineSegments(rg,new THREE.LineBasicMaterial({color:'#eef4fa',transparent:true,opacity:0,depthWrite:false}));rl.frustumCulled=false;rl.renderOrder=5;scene.add(rl);let ra=0,spin=0;const MW=mir.children.filter(c=>c.userData.sets);
+ const drive=(t,dt)=>{kmh=damp(kmh,go?240:0,go?.5:.9,dt);if(kmh<.4&&!go)kmh=0;const v=kmh/3.6;$('sp').textContent=Math.round(kmh)+' km/h';spin+=v*dt/.365;[...W,...MW].forEach(w=>w.rotation.z=-spin*w.userData.s);SX.forEach((m,i)=>{m.position.x-=v*dt*(calm?.1:.55);if(m.position.x<-11)m.position.x+=22;m.scale.x=.3+kmh/34;m.material.opacity=Math.min(1,kmh/90)*(S.sk==2?.3:.55)});car.position.y=kmh?Math.sin(t*31)*.0016*Math.min(1,kmh/60):0;car.rotation.z=damp(car.rotation.z,go?.012*(1-kmh/260):kmh>8?-.01:0,4,dt);
+  if(mo){const q=ac.currentTime;mo.forEach(([o,m])=>o.frequency.setTargetAtTime((70+kmh*3.1)*m,q,.05));mg.gain.setTargetAtTime(kmh>1?.03+kmh/4200:0,q,.08)}
+  ra=damp(ra,rain?1:0,3,dt);rl.material.opacity=ra*.42;rl.visible=ra>.01;if(rl.visible){const sl=.05+v*.006;rs.forEach((r,i)=>{r[1]-=r[3]*dt*(calm?.3:1);r[0]-=v*dt*.12;if(r[1]<0){r[1]=6;r[0]=Math.random()*18-9}if(r[0]<-9)r[0]+=18;rp.set([r[0],r[1],r[2],r[0]+sl,r[1]+.26,r[2]],i*6)});rg.attributes.position.needsUpdate=true}
+  fl.material.opacity=.86-ra*.3};
+ shot=()=>{renderer.render(scene,camera);const G=$('gl'),o=document.createElement('canvas'),x=o.getContext('2d');o.width=G.width;o.height=G.height;const g=x.createLinearGradient(0,0,0,o.height),q=[...SK[S.sk][1].matchAll(/(#\w+)(?: (\d+)%)?/g)];q.forEach((m,i)=>g.addColorStop(m[2]?m[2]/100:i?1:0,m[1]));x.fillStyle=g;x.fillRect(0,0,o.width,o.height);x.drawImage(G,0,0);x.fillStyle=S.sk==2?'#fff':'#10151b';x.font=`italic 850 ${o.width*.06}px Archivo`;x.fillText('Bijli One',o.width*.04,o.width*.09);x.font=`600 ${o.width*.018}px Archivo`;x.fillText(PA[S.pa][0]+', '+WH[S.wh]+' wheels',o.width*.042,o.width*.125);const a=document.createElement('a');a.download='bijli-one.png';a.href=o.toDataURL('image/png');a.click()};
  // camera path: [angle, height, distance, look x, look y]
  const CAM=[[.62,1.15,11.2,0,.55],[1.571,.75,10.4,0,.62],[3.75,1.25,8.6,-.5,.62],[-.42,.8,8.4,.6,.55],[.78,1.5,10.6,0,.62]];
  let yaw=0,vy=0,cur=0,asp=1.6;drag($('stage'),dx=>{vy=dx*.006});addEventListener('pointerdown',()=>{});
  let px=0,dn=false;addEventListener('pointerdown',e=>{if(!e.target.closest('button,a,.cf')){dn=true;px=e.clientX}});addEventListener('pointermove',e=>{if(dn){vy=(e.clientX-px)*.006;px=e.clientX}});addEventListener('pointerup',()=>dn=false);addEventListener('pointercancel',()=>dn=false);
  st.onsize=(w,h)=>{asp=w/h};
  const secs=[0,1,2,3,4].map(i=>$('s'+i));
- st.run((t,dt)=>{let g=0;for(let i=0;i<4;i++){const a=secs[i].offsetTop,b=secs[i+1].offsetTop;if(scrollY>=a)g=i+Math.min(1,Math.max(0,((scrollY-a)/(b-a)-.25)/.75))}
+ st.run((t,dt)=>{drive(t,dt);let g=0;for(let i=0;i<4;i++){const a=secs[i].offsetTop,b=secs[i+1].offsetTop;if(scrollY>=a)g=i+Math.min(1,Math.max(0,((scrollY-a)/(b-a)-.25)/.75))}
   cur=calm?Math.round(g):damp(cur,g,5,dt);const i=Math.min(3,Math.floor(cur)),f=cur-i,e=f*f*(3-2*f),c=CAM[i].map((q,j)=>q+(CAM[i+1][j]-q)*e);
   secs.forEach((s,i)=>{if(i==4)return;const r=s.getBoundingClientRect(),h=innerHeight,out=Math.max(0,h-r.bottom)/h,inn=i?Math.max(0,r.top)/h:0;s.firstElementChild.style.opacity=Math.max(0,1-Math.max(out*3.2,inn*2.2))});
   document.querySelector('header').style.transform=`translateY(${-Math.max(0,scrollY-secs[4].offsetTop)}px)`;
   yaw+=vy;vy*=Math.exp(-4*dt);if(!dn&&Math.abs(vy)<.0005&&cur<3.7)yaw=damp(yaw,0,1.2,dt);
   const a=c[0]-yaw+(calm?0:Math.sin(t*.25)*.05),fit=Math.max(1,1.62/asp)*(asp<.8?.82:1),d=c[2]*fit;camera.position.set(c[3]+Math.cos(a)*d,c[1]*(1+(fit-1)*.7),Math.sin(a)*d);camera.lookAt(c[3],c[4]+(asp<.8?0:.12),0);
-  {const W=1000*asp,o=asp<.8?(cur>3?130*(cur-3):0):-95+Math.max(0,cur-3)*165;camera.setViewOffset(W,1000,0,o,W,1000)}
+  {const W=1000*asp,o=asp<.8?(cur>3?205*(cur-3):0):-95+Math.max(0,cur-3)*165;camera.setViewOffset(W,1000,0,o,W,1000)}
   paint.color.lerp(pc,1-Math.exp(-5*dt));U.uL.value=damp(U.uL.value,lights?1:0,9,dt);bm.material.opacity=U.uL.value*(S.sk==2?.55:.2)})}
+window.__t={get kmh(){return kmh},get rain(){return rain}};
 sync();
 </script>
 <script defer src="/stats.js"></script>

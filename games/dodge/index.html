@@ -42,7 +42,7 @@ h1{font-weight:900;font-style:italic;font-size:clamp(4rem,11vw,8.4rem);line-heig
 <div class="hud" id="hud" hidden><div><div id="m">0<small>m</small></div><div id="place"></div></div><div class="rt"><div class="k" id="tk">৳0</div><div class="hp" id="hp" role="img"></div><button class="ic" id="snd" type="button">Sound on</button><button class="ic" id="ps" type="button">Pause</button></div></div>
 <div id="combo" role="status"></div><div id="pw"></div>
 <div class="ov" id="ov"><a class="home" href="../../#games">Back to portfolio</a><h1 id="h">Neon<b>Dodge</b></h1><div class="res" id="res" hidden></div><p id="p">One rickshaw, no brakes, and all of Dhaka in the way.</p><button class="go" id="go" type="button">Ride</button>
-<div class="shop" id="shop"><h2 id="sh"></h2><div id="skins"></div></div><div class="how" id="how"><b>Arrow keys, A and D, or drag</b> to steer. <b>P</b> to pause.<br>Squeeze past traffic without touching it to build a combo.</div></div>
+<div class="shop" id="shop"><h2 id="sh"></h2><div id="skins"></div></div><div class="how" id="how"><b>Arrow keys, A and D, or drag</b> to steer. <b>P</b> to pause.<br>Squeeze past traffic without touching it to build a combo.<br><span style="display:inline-block;margin-top:12px">Designed and built by <a href="https://shahriarevan.com" style="color:inherit">Shahriar Nafiz Evan</a></span></div></div>
 <script type="module">
 import * as THREE from '../../concepts/bijli/lib/three.module.min.js';
 const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,R=Math.random,pick=a=>a[R()*a.length|0],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
