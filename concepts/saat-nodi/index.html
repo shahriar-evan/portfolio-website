@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saat Nodi · Seven rivers, one seat</title>
+<meta name="description" content="A concept fantasy series set on the rivers of Bengal. Seven houses, seven cloth banners you can touch, and a workshop to sew your own.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M6 2h20v28l-10-7-10 7z' fill='%23b01e2e'/><path d='M8 15q8-9 14 0q-6 9-14 0z' fill='%23ffd27a'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=Grenze:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--k:#1d1030;--p:#f3c9a5;--r:#b01e2e}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--k);color:#ffe9d6;font:400 21px/1.5 Grenze,serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Grenze Gotisch",serif;font-weight:500;line-height:.9}button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}a{color:inherit}:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+.w{width:min(1240px,100% - 40px);margin-inline:auto}
+#hero{position:relative;height:100svh;min-height:680px;overflow:hidden;background:linear-gradient(#2a1547,#8c2f55 58%,#ef8b56 86%,#ffc57a)}#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:pointer}
+.riv{position:absolute;left:0;right:0;bottom:0;height:30%}.riv svg{width:100%;height:100%;display:block}
+.t{position:absolute;left:0;right:0;bottom:5vh;pointer-events:none}.t .w{display:flex;justify-content:space-between;align-items:end;gap:30px}.t h1{font-size:clamp(84px,14vw,220px)}.t p{max-width:30ch;padding-bottom:1vw}
+#card{position:absolute;right:max(20px,calc(50vw - 620px));top:50%;transform:translateY(-50%);width:min(400px,100% - 40px);background:var(--k);padding:30px 34px 34px;visibility:hidden;opacity:0;transition:.3s}#card.on{visibility:visible;opacity:1}#card h2{font-size:58px}#card q{display:block;font-size:26px;line-height:1.2;margin:10px 0 14px;color:var(--c);quotes:none;font-weight:600}#card .x{position:absolute;right:12px;top:10px;width:44px;height:44px;font-size:28px}
+section{padding:clamp(70px,9vw,130px) 0}section h2{font-size:clamp(56px,8vw,120px)}
+.mk{background:var(--p);color:var(--k)}.mk .w{display:grid;grid-template-columns:minmax(260px,400px) 1fr;gap:70px;align-items:center}.mk canvas{width:100%;display:block;filter:drop-shadow(0 18px 14px #1d103044)}.mk fieldset{border:0;padding:0;margin-top:24px}.mk legend{font-weight:600;margin-bottom:8px}
+.o{display:flex;flex-wrap:wrap;gap:9px}.o button{width:52px;height:52px;border:2px solid #1d103055}.o button[aria-pressed=true]{outline:4px solid var(--k);outline-offset:2px}.o canvas{filter:none;pointer-events:none}.mk input{border:0;border-bottom:3px solid var(--k);background:none;width:min(360px,100%);font-size:28px;padding:4px 0}
+.bt{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}.bt button{background:var(--k);color:#ffe9d6;padding:13px 26px;font-weight:600}.bt button:hover{background:var(--r)}
+.ep ol{list-style:none;padding:0;margin-top:40px;columns:2;column-gap:60px}.ep li{break-inside:avoid;padding:14px 0 20px}.ep h3{font-size:40px}.ep li p{max-width:46ch}
+footer{padding:28px 0;font-size:18px}footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.nogl #gl{display:none}
+@media(max-width:820px){.t .w{display:block}.t p{margin-top:8px;font-size:19px}#card{right:20px;top:auto;bottom:20px;transform:none;z-index:2}.mk .w{grid-template-columns:1fr;gap:40px}.mk canvas#mk{max-width:270px;margin:auto}.ep ol{columns:1}}
+</style></head><body>
+<main><div id="hero"><div class="riv"><svg viewBox="0 0 1440 300" preserveAspectRatio="none"><path d="M0 40Q360 0 720 34T1440 24V300H0z" fill="#6b2450"/><path d="M0 100Q400 60 800 100T1440 84V300H0z" fill="#40193f"/><path d="M0 170Q360 130 760 170T1440 150V300H0z" fill="#1d1030"/></svg></div><canvas id="gl" aria-label="Seven cloth banners moving in the wind. Use the list below to read about each house."></canvas>
+<div class="t"><div class="w"><h1>Saat Nodi</h1><p>The delta has seven rivers, seven houses and one seat. Touch a banner to hear what its house believes.</p></div></div>
+<div id="card" role="dialog" aria-labelledby="cn"><button class="x" id="cx" aria-label="Close">×</button><h2 id="cn"></h2><q id="cq"></q><p id="cp"></p></div></div>
+<section class="mk"><div class="w"><canvas id="mk" width="600" height="960" role="img" aria-label="Your banner"></canvas><div><h2>Sew the eighth</h2>
+<fieldset><legend>Cloth</legend><div class="o" id="o0"></div></fieldset><fieldset><legend>Thread</legend><div class="o" id="o1"></div></fieldset><fieldset><legend>Animal or sign</legend><div class="o" id="o2"></div></fieldset><fieldset><legend>Border</legend><div class="o" id="o3"></div></fieldset>
+<fieldset><legend><label for="nm">House name</label></legend><input id="nm" maxlength="14" value="Amar Ghor"></fieldset><div class="bt"><button id="hg">Hang it with the others</button><button id="sv">Save as a picture</button></div></div></div></section>
+<section class="ep"><div class="w"><h2>The first season</h2><ol id="ep"></ol></div></section></main>
+<footer><div class="w"><span>Concept series. The rivers are real, the houses are invented.</span><span>Designed and built by <a href="https://shahriarevan.com">Shahriar Evan</a></span></div></footer>
+<script type="module">
+import {THREE,stage,calm} from './lib/stage.js';
+const $=i=>document.getElementById(i);
+// signs, drawn in a 100 by 100 box. c = canvas, a = thread colour, b = cloth colour
+const el=(c,x,y,a,b,r=0)=>{c.beginPath();c.ellipse(x,y,a,b,r,0,7);c.fill()},P=(c,s)=>c.fill(new Path2D(s)),ST=(c,s,w)=>{c.lineWidth=w;c.lineCap=c.lineJoin='round';c.stroke(new Path2D(s))};
+const SG=[
+ ['Hilsa',(c,a,b)=>{P(c,'M6 50Q34 18 72 44L94 26Q88 50 94 74L72 56Q34 82 6 50z');c.fillStyle=c.strokeStyle=b;el(c,20,47,3.4,3.4);ST(c,'M30 35Q38 50 30 65M42 36Q48 50 42 64M53 38Q58 50 53 62M63 42Q66 50 63 58',2.6)}],
+ ['Tiger',(c,a,b)=>{P(c,'M18 30Q14 8 32 16Q50 8 68 16Q86 8 82 30Q92 56 74 76Q50 98 26 76Q8 56 18 30z');c.fillStyle=c.strokeStyle=b;P(c,'M27 46Q36 38 43 50Q34 54 27 46zM73 46Q64 38 57 50Q66 54 73 46zM42 62H58L50 71z');ST(c,'M50 71V78M50 78Q42 86 36 78M50 78Q58 86 64 78M50 18V34M40 20L43 32M60 20L57 32M14 56L26 58M15 66L27 65M86 56L74 58M85 66L73 65',3)}],
+ ['Heron',(c,a,b)=>{P(c,'M22 58Q44 34 78 58Q86 66 96 70Q62 82 40 72Q26 68 22 58z');ST(c,'M28 60Q8 42 24 30Q34 22 24 12',7);P(c,'M28 7L2 17L25 17z');ST(c,'M46 72V96M58 73V96M46 96H38M58 96H50',3);c.strokeStyle=b;ST(c,'M44 56Q60 52 76 62M42 63Q56 60 70 67',2.4)}],
+ ['Crocodile',(c,a,b)=>{P(c,'M2 58L34 46L40 38L48 44Q72 36 98 62Q74 58 66 70L60 70L58 62H38L34 70H28L28 62L4 66z');P(c,'M50 43l4-7 4 6 5-6 3 7 6-5 2 8z');c.fillStyle=c.strokeStyle=b;el(c,38,46,2.4,2.4);ST(c,'M6 61L30 56',2.2)}],
+ ['Boat',(c,a,b)=>{P(c,'M4 60Q50 84 96 48Q86 88 50 88Q18 88 4 60z');P(c,'M30 60Q34 40 56 42Q68 44 70 60Q50 70 30 60z');ST(c,'M22 64V14',3.4);P(c,'M25 14Q62 22 58 38Q40 34 25 40z');c.strokeStyle=b;ST(c,'M42 43V64M55 43V64',2.4)}],
+ ['Elephant',(c,a,b)=>{P(c,'M34 28Q62 12 84 30Q96 44 90 88H76V66H58V88H44V66Q36 66 32 58Q28 80 16 82Q6 80 10 70Q18 74 20 58Q14 34 34 28z');c.fillStyle=c.strokeStyle=b;el(c,27,43,2.6,2.6);ST(c,'M38 32Q54 38 44 56Q38 58 34 50',2.8);ST(c,'M90 40Q97 50 94 60',2)}],
+ ['Lotus',(c,a,b)=>{for(const r of[-1.15,-.62,.62,1.15,-.3,.3,0]){c.save();c.translate(50,76);c.rotate(r);c.fillStyle=a;c.strokeStyle=b;c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(-18,-32,0,-62);c.quadraticCurveTo(18,-32,0,0);c.fill();c.lineWidth=2.4;c.stroke();c.restore()}c.fillStyle=a;el(c,50,80,30,6)}],
+ ['Kite',(c,a,b)=>{P(c,'M50 6L88 42L50 78L12 42z');P(c,'M50 78L66 94H34z');c.strokeStyle=b;ST(c,'M50 8V76M14 42Q50 14 86 42',2.6);c.fillStyle=b;el(c,50,46,8,8)}]];
+const BR=['Waves','Teeth','Vines','Dots'];
+function border(c,k,w,h,a){c.save();c.strokeStyle=c.fillStyle=a;c.lineWidth=6;c.strokeRect(26,26,w-52,h+60);c.lineWidth=2.5;c.strokeRect(74,74,w-148,h+60);const N=Math.round((h-50)/40),pt=(x,y,r)=>{c.save();c.translate(x,y);c.rotate(r);if(k==0){c.lineWidth=5;c.beginPath();c.moveTo(-20,6);c.bezierCurveTo(-10,-18,4,-14,2,2);c.bezierCurveTo(2,12,12,12,20,6);c.stroke()}else if(k==1){c.beginPath();c.moveTo(-18,14);c.lineTo(0,-14);c.lineTo(18,14);c.fill()}else if(k==2){c.lineWidth=4;c.beginPath();c.moveTo(-20,0);c.quadraticCurveTo(0,10,20,0);c.stroke();c.beginPath();c.ellipse(-4,-7,11,5,-.7,0,7);c.ellipse(8,9,9,4,.6,0,7);c.fill()}else{c.beginPath();c.arc(0,0,9,0,7);c.fill();c.beginPath();c.arc(20,0,4,0,7);c.fill()}c.restore()};for(let i=0;i<12;i++)pt(50+(i+.5)*(w-100)/12,50,0);for(let i=1;i<=N;i++){pt(50,50+i*40,-1.571);pt(w-50,50+i*40,1.571)}c.restore()}
+function banner(cv,o){const c=cv.getContext('2d'),w=600,h=960;c.clearRect(0,0,w,h);c.save();c.beginPath();c.moveTo(0,0);c.lineTo(w,0);c.lineTo(w,h);c.lineTo(w/2,h-130);c.lineTo(0,h);c.closePath();c.clip();c.fillStyle=o.b;c.fillRect(0,0,w,h);c.fillStyle='#ffffff0c';for(let i=0;i<w;i+=4)c.fillRect(i,0,1.4,h);c.fillStyle='#0000000e';for(let i=0;i<h;i+=4)c.fillRect(0,i,w,1.4);border(c,o.k,w,h,o.a);
+ c.save();c.translate(130,250);c.scale(3.4,3.4);c.fillStyle=c.strokeStyle=o.a;SG[o.s][1](c,o.a,o.b);c.restore();
+ // running stitch round the edge of the sign
+ c.strokeStyle=o.a;c.lineWidth=4;c.setLineDash([13,10]);c.beginPath();c.arc(300,420,206,0,7);c.stroke();c.setLineDash([]);
+ c.fillStyle=o.a;c.textAlign='center';let z=92;do{c.font=`700 ${z}px "Grenze Gotisch"`;z-=4}while(c.measureText(o.n).width>400);c.fillText(o.n,300,745);c.restore()}
+const HS=[{n:'Padma',b:'#a5182b',a:'#ffcf83',s:0,k:0,q:'What the river takes, it owes.',p:'The richest house, and the one that loses land every monsoon. Their capital has moved nine times. They keep the keys to all nine.'},
+{n:'Rupsha',b:'#e07b1c',a:'#2c1026',s:1,k:1,q:'Ask before you enter.',p:'Keepers of the tide forest. They have no wall, no army and no unpaid debts, because nobody has ever gone in to collect.'},
+{n:'Surma',b:'#12605c',a:'#f6ead0',s:2,k:3,q:'Stand still longest.',p:'Lake people from the north-east. They won their last war by waiting on one leg of land until the enemy ran out of rice.'},
+{n:'Meghna',b:'#1b2f6b',a:'#bfe3ff',s:3,k:1,q:'We were here before the water.',p:'The oldest name in the delta. Their oaths are sworn at low tide and must be kept by the next one.'},
+{n:'Jamuna',b:'#efe3cf',a:'#8e1c3a',s:4,k:0,q:'There is always another bank.',p:'Ferrymen who became kings by charging everyone the same fare. They still row their own barge at every coronation.'},
+{n:'Karnaphuli',b:'#31512a',a:'#ffd34f',s:5,k:2,q:'The hill does not hurry.',p:'Hill lords who send one elephant to every council. It votes by leaving.'},
+{n:'Teesta',b:'#c42d74',a:'#fff0d8',s:6,k:2,q:'Bloom anyway.',p:'A river half its old size and a house to match. The youngest heir, Nodi, is fourteen and has the best claim of all.'}];
+const EP=[['Low tide','The old king dies with the seat empty and all seven rivers at their lowest in memory.'],['Nine keys','Padma opens a gate that has been under water for sixty years.'],['The fare','Jamuna refuses to carry an army. Then it names a price.'],['One leg of land','Surma waits. So does everybody else, until somebody coughs.'],['No road back','Three heirs walk into the tide forest of Rupsha. Two agree on what they saw.'],['Seven rivers','The flood arrives a month early, and it has not picked a side.']];
+$('ep').innerHTML=EP.map(e=>`<li><h3>${e[0]}</h3><p>${e[1]}</p></li>`).join('');
+const CL=['#a5182b','#e07b1c','#12605c','#1b2f6b','#31512a','#c42d74','#1d1030','#efe3cf'],TH=['#ffcf83','#f6ead0','#ffd34f','#bfe3ff','#2c1026','#8e1c3a'];
+const my={b:CL[6],a:TH[2],s:7,k:0,n:'Amar Ghor'};
+const btn=(id,arr,key,val,html)=>{const e=$(id);e.innerHTML=arr.map((v,i)=>`<button data-i="${i}" ${html(v,i)}</button>`).join('');const s=()=>[...e.children].forEach((b,i)=>b.setAttribute('aria-pressed',my[key]==val(i)));e.onclick=v=>{const b=v.target.closest('button');if(b){my[key]=val(+b.dataset.i);s();draw()}};s()};
+const CN=['Red','Orange','Teal','Blue','Green','Pink','Night','Cream'],TN=['Gold','Cream','Yellow','Pale blue','Dark','Wine'];
+btn('o0',CL,'b',i=>CL[i],(v,i)=>`aria-label="${CN[i]}" title="${CN[i]}" style="background:${v}">`);btn('o1',TH,'a',i=>TH[i],(v,i)=>`aria-label="${TN[i]}" title="${TN[i]}" style="background:${v}">`);btn('o2',SG,'s',i=>i,(v)=>`aria-label="${v[0]}" title="${v[0]}"><canvas width="96" height="96"></canvas>`);btn('o3',BR,'k',i=>i,(v)=>`aria-label="${v}" title="${v}"><canvas width="96" height="96"></canvas>`);
+$('o2').querySelectorAll('canvas').forEach((e,i)=>{const c=e.getContext('2d');c.translate(10,10);c.scale(.76,.76);c.fillStyle=c.strokeStyle='#1d1030';SG[i][1](c,'#1d1030','#f3c9a5')});$('o3').querySelectorAll('canvas').forEach((e,i)=>{const c=e.getContext('2d');c.translate(-30,-2);c.scale(1,1);border(c,i,600,960,'#1d1030')});
+function draw(){banner($('mk'),my)}$('nm').oninput=e=>{my.n=e.target.value.trim()||'No name';draw()};
+$('sv').onclick=()=>{const a=document.createElement('a');a.download='my-house-banner.png';a.href=$('mk').toDataURL('image/png');a.click()};
+let hang=()=>{},open=-1;
+const show=i=>{open=i;$('card').classList.toggle('on',i>=0);if(i<0)return;const h=i<7?HS[i]:{n:my.n,a:my.a,q:'We sewed it ourselves.',p:'The eighth house. No river of its own yet, but a very good banner.'};$('cn').textContent=i<7?'House '+h.n:h.n;$('cq').textContent=h.q;$('cq').style.setProperty('--c',i<7&&(i==1||i==4)?'#ffb27a':'#ffd27a');$('cp').textContent=h.p};$('cx').onclick=()=>show(-1);addEventListener('keydown',e=>{if(e.key=='Escape')show(-1)});
+$('hg').onclick=()=>{hang();$('hero').scrollIntoView({behavior:calm?'auto':'smooth'});show(7)};
+await Promise.race([document.fonts.load('700 92px "Grenze Gotisch"'),new Promise(r=>setTimeout(r,2500))]);draw();
+const st=stage($('gl'),{fov:30,pos:[0,0,14],exposure:1.15});
+if(st){const {scene,camera,renderer}=st;renderer.shadowMap.enabled=false;const L=new THREE.DirectionalLight('#ffd9b0',3);L.position.set(-5,4,7);scene.add(L,new THREE.HemisphereLight('#ffc9e0','#6a2a50',1.5));
+ const pole=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,60,12),new THREE.MeshStandardMaterial({color:'#2b0f22',roughness:.6}));pole.rotation.z=Math.PI/2;pole.position.set(0,2.66,-.02);scene.add(pole);
+ const nx=14,ny=24,BW=1.62,BH=2.6,all=[];const mkB=(o)=>{const cv=document.createElement('canvas');cv.width=600;cv.height=960;banner(cv,o);const tx=new THREE.CanvasTexture(cv);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=8;const g=new THREE.PlaneGeometry(BW,BH,nx,ny);g.translate(0,-BH/2,0);const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:tx,side:2,transparent:true,alphaTest:.5,roughness:.8}));scene.add(m);const n=(nx+1)*(ny+1),b={m,cv,tx,p:g.attributes.position,b:g.attributes.position.array.slice(),z:new Float32Array(n),v:new Float32Array(n),i:all.length};m.userData.b=b;all.push(b);return b};HS.forEach(mkB);
+ hang=()=>{if(all.length<8)mkB(my);else{banner(all[7].cv,my);all[7].tx.needsUpdate=true}lay()};
+ let as=1.6;const lay=()=>{const n=all.length,narrow=as<1;const per=narrow?4:n;camera.position.z=narrow?14.8:14;const vis=2*Math.tan(.2618)*camera.position.z*as,gap=Math.min(2.1,vis/(per+.1));all.forEach((b,i)=>{const row=narrow?Math.floor(i/per):0,c=narrow?Math.min(per,n-row*per):n,k=i-row*per,s=Math.min(1.08,gap/BW*.88)*(narrow?1.06:1);b.m.scale.setScalar(s);b.m.position.set((k-(c-1)/2)*gap,narrow?2.75-row*1.75*(gap/1.05):2.62,row*.1)});pole.position.y=narrow?3.1:2.66;pole.visible=!narrow;$('gl').dataset.n=n};
+ st.onsize=(w,h)=>{as=w/h;lay()};const rc=new THREE.Raycaster(),m2=new THREE.Vector2();let hx=0,hy=0,px=0,has=false,hit=null;const pt=e=>{const r=$('gl').getBoundingClientRect();m2.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);rc.setFromCamera(m2,camera);hit=rc.intersectObjects(all.map(b=>b.m))[0]};
+ $('hero').addEventListener('pointermove',e=>{pt(e);if(hit){const b=hit.object.userData.b,q=b.m.worldToLocal(hit.point.clone()),s=Math.min(1,Math.hypot(e.movementX,e.movementY)/18);for(let i=0;i<b.p.count;i++){const d=(b.b[i*3]-q.x)**2+(b.b[i*3+1]-q.y)**2;b.v[i]-=Math.exp(-d*5)*s*2.6}}});$('gl').addEventListener('click',e=>{pt(e);show(hit?hit.object.userData.b.i:-1)});
+ st.run((t,dt)=>{const k=nx+1;for(const b of all){const {z,v}=b,g=calm?.2:.55+.45*Math.sin(t*.5+b.i*.6);for(let r=0;r<2;r++){const h=Math.min(.016,dt/2);for(let j=1;j<=ny;j++)for(let i=0;i<=nx;i++){const q=j*k+i,u=z[q-k],d=j<ny?z[q+k]:u,l=i?z[q-1]:z[q],R=i<nx?z[q+1]:z[q],y=j/ny;const w=Math.sin(t*1.9-y*4.2+i*.42+b.i*1.3)*g*(.5+y)*1.5;v[q]+=((u+d+l+R-4*z[q])*190-z[q]*9+w-v[q]*2.3)*h}for(let q=k;q<z.length;q++)z[q]+=v[q]*h}
+  for(let q=0;q<z.length;q++){b.p.array[q*3+2]=z[q]+Math.sin(b.b[q*3]*8+b.i)*.035*(1-b.b[q*3+1]/-BH*.4);b.p.array[q*3]=b.b[q*3]+z[q]*.1}b.p.needsUpdate=true;b.m.geometry.computeVertexNormals();const tz=open==b.i?.9:0;b.m.position.z+=(tz+0-b.m.position.z)*(1-Math.exp(-6*dt))}})}
+window.__t={get open(){return open},my};
+</script></body></html>
