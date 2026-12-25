@@ -152,9 +152,9 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--gold);outline-offse
   <div class="rv"><span class="mono k">// What I built</span><h2>For students and for the team</h2></div>
   <div class="parts">
    <div class="part rv" style="--d:0ms"><div class="ic"><i class="fas fa-earth-asia"></i></div><span class="mono who">For students</span><h3>Choosing a place</h3>
-    <ul><li>Countries as cards with a flag and region</li><li>University, city, degree and intake in one table</li><li>Fees per year in the same format everywhere</li><li>Minimum test scores beside each university</li></ul></div>
+    <ul><li>A budget slider that lists every university within reach</li><li>Countries as stamps, with search, region and lowest fee first</li><li>Fees in the local currency or in taka, at the day’s rate</li><li>A shortlist of up to four universities, side by side</li></ul></div>
    <div class="part rv" style="--d:100ms"><div class="ic"><i class="fas fa-file-signature"></i></div><span class="mono who">Applying</span><h3>The application</h3>
-    <ul><li>Starts with the country and university already chosen</li><li>University list follows the chosen country</li><li>Phone and WhatsApp asked separately</li><li>Clear message after sending</li></ul></div>
+    <ul><li>Three short steps, with a check before sending</li><li>Starts with the country and university already chosen</li><li>Mistakes are explained next to the field</li><li>If sending fails, the answers stay in the form</li></ul></div>
    <div class="part rv" style="--d:200ms"><div class="ic"><i class="fas fa-user-shield"></i></div><span class="mono who">For the team</span><h3>Admin dashboard</h3>
     <ul><li>Add and edit countries and universities</li><li>Update fees, intakes and test scores</li><li>Read new applications and set their status</li><li>Email for every new application</li></ul></div>
   </div>
@@ -169,7 +169,7 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--gold);outline-offse
    <div class="prob rv"><span class="n">02</span><div><h3>An application must never disappear</h3><p>Email is the weak link. If the mail service fails while a student is applying, the team could lose that student.</p><p class="how"><b>How</b>The application is saved first and the email goes out after. If the email fails, the student still sees the right message and the application is waiting in the dashboard.</p></div></div>
    <div class="prob rv"><span class="n">03</span><div><h3>Counts that tell the truth</h3><p>A card saying “5 universities” is easy to write and easy to forget when one is removed.</p><p class="how"><b>How</b>The number is not stored anywhere. It is counted from the universities that are listed, so it changes when the list changes.</p></div></div>
    <div class="prob rv"><span class="n">04</span><div><h3>Starting from an empty database</h3><p>A new dashboard with nothing in it is hard to judge and slow to fill by hand.</p><p class="how"><b>How</b>A starter tool in the dashboard adds a first set of countries and universities. It skips any country that already exists, so running it twice does no harm.</p></div></div>
-   <div class="prob rv"><span class="n">05</span><div><h3>A travel feeling, not a table</h3><p>Fee lists look like spreadsheets, and spreadsheets do not make anyone want to study abroad.</p><p class="how"><b>How</b>Country cards are drawn like boarding passes, with a tear line and a stub. Fees use a typewriter-like typeface, as on a ticket.</p></div></div>
+   <div class="prob rv"><span class="n">05</span><div><h3>A travel feeling, not a table</h3><p>Fee lists look like spreadsheets, and spreadsheets do not make anyone want to study abroad.</p><p class="how"><b>How</b>The site looks like airmail. Each country is a stamp with its own landmark drawn in code, and the price on the stamp is the lowest yearly fee listed there.</p></div></div>
   </div>
  </div>
 </section>
@@ -181,7 +181,7 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--gold);outline-offse
   <div class="tbl"><table>
    <thead><tr><th>Part</th><th>Today</th></tr></thead>
    <tbody>
-    <tr><td>Country fee sheets</td><td>Eight open, more destinations named on the home page</td></tr>
+    <tr><td>Country fee sheets</td><td>Eight open, more can be added from the dashboard</td></tr>
     <tr><td>Applications</td><td>Saved to the dashboard, with an email to the team</td></tr>
     <tr><td>Who edits it</td><td>The team, without code</td></tr>
     <tr><td>Replies to students</td><td>By the team, on WhatsApp or email</td></tr>
