@@ -19,8 +19,8 @@ export function stadium(scene){
  const key=dls[0],kd=key.position.clone().normalize();key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.bias=-.0006;key.shadow.normalBias=.03;const sc=key.shadow.camera;sc.near=5;sc.far=110;let half=0;
  // Sky with soft clouds by day and stars at night
  const sky=new T.Mesh(new T.SphereGeometry(320,32,20),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{a:{value:new T.Color},b:{value:new T.Color},cl:{value:0},cc:{value:new T.Color},st:{value:0},t:{value:0}},vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:`varying vec3 p;uniform vec3 a,b,cc;uniform float cl,st,t;float h(vec2 q){return fract(sin(dot(q,vec2(41.3,289.1)))*43758.5);}float n(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-  void main(){float y=clamp(p.y*1.6,0.,1.);vec3 c=mix(a,b,pow(y,.55));if(p.y>.02){vec2 q=p.xz/(p.y+.18)*1.7+t*.004;float f=n(q)*.5+n(q*2.1)*.28+n(q*4.3)*.14+n(q*9.)*.08;c=mix(c,cc,smoothstep(.48,.78,f)*cl*smoothstep(.02,.22,p.y));vec2 s=floor(p.xz/(p.y+.3)*190.);c+=step(.9975,h(s))*st*h(s+3.)*.8;}gl_FragColor=vec4(c,1.);}`}));scene.add(sky);
+  fragmentShader:`varying vec3 p;uniform vec3 a,b,cc;uniform float cl,st,t;float h(vec2 q){return fract(sin(dot(q,vec2(41.3,289.1)))*43758.5);}float g(vec2 q){vec3 r=fract(vec3(q.xyx)*.1031);r+=dot(r,r.yzx+33.33);return fract((r.x+r.y)*r.z);}float n(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  void main(){float y=clamp(p.y*1.6,0.,1.);vec3 c=mix(a,b,pow(y,.55));if(p.y>.02){vec2 q=p.xz/(p.y+.18)*1.7+t*.004;float f=n(q)*.5+n(q*2.1)*.28+n(q*4.3)*.14+n(q*9.)*.08;c=mix(c,cc,smoothstep(.48,.78,f)*cl*smoothstep(.02,.22,p.y));vec2 s=floor(p.xz/(p.y+.3)*190.);c+=step(.9985,g(s))*st*g(s+7.)*.6;}gl_FragColor=vec4(c,1.);}`}));scene.add(sky);
  // Grass: the mowing pattern is a picture, the blades near the camera are drawn in the shader
  const S=1024,gc=document.createElement('canvas');gc.width=gc.height=S;const gt=new T.CanvasTexture(gc);gt.colorSpace=T.SRGBColorSpace;gt.anisotropy=8;
  const mow=k=>{const c=gc.getContext('2d'),u=S/152,D='rgba(16,54,24,.32)',B='rgba(160,200,104,.13)';c.setTransform(1,0,0,1,0,0);c.setLineDash([]);c.fillStyle='#3f7f3a';c.fillRect(0,0,S,S);
@@ -93,7 +93,9 @@ export function stadium(scene){
  function paint(t1,t2){last=[t1,t2];const a=cg.attributes.color,q=t1.concat(t2).map(c=>new T.Color(c));for(let i=0;i<dim.length;i++){const c=random()<.62?q[random()*q.length|0]:pal[random()*pal.length|0],d=dim[i];a.setXYZ(i,c.r*d+.02,c.g*d+.02,c.b*d+.02)}a.needsUpdate=true}
  function look(k){now=k;const o=LOOK[k],u=sky.material.uniforms;u.a.value.setRGB(...o.a);u.b.value.setRGB(...o.b);u.cl.value=o.cl;u.cc.value.setRGB(...o.cc);u.st.value=o.star;scene.fog.color.set(o.fog);scene.fog.near=o.near;scene.fog.far=o.near+230;hemi.color.set(o.h[0]);hemi.groundColor.set(o.h[1]);hemi.intensity=o.h[2];dls.forEach((l,i)=>{l.color.set(o.l[0]);l.intensity=o.l[i+1]});key.shadow.intensity=o.sh;st.color.set(o.st);G.seatM.color.set(G.seat).multiplyScalar(o.dim);cm.uniforms.gain.value=o.gain;glows.forEach(s=>{s.visible=o.glow>0;s.material.opacity=o.glow});ss.material.color.set(o.ss)}
  set('arena');
- return{set,look,paint,get ground(){return id},wear(v){wp.material.opacity=v*.95;wp.visible=v>.01},
+ return{set,look,paint,get ground(){return id},
+  /** Height of the seats at this distance from the middle, or -1 where there are none */
+  seats(r){let h=-1;for(const[r0,y0,r1,y1]of GROUNDS[id].tiers)if(r>=r0)h=r<=r1?y0+(y1-y0)*(r-r0)/(r1-r0):y1;return r>GROUNDS[id].tiers.at(-1)[2]?-1:h},wear(v){wp.material.opacity=v*.95;wp.visible=v>.01},
   /** The real shadow follows the play. r: how much of the field it covers */
   focus(x,z,r=13){x=Math.round(x*2)/2;z=Math.round(z*2)/2;key.target.position.set(x,0,z);key.position.set(x+kd.x*50,kd.y*50,z+kd.z*50);if(r!==half){half=r;sc.left=sc.bottom=-r;sc.right=sc.top=r;sc.updateProjectionMatrix()}},
   tick(t,joy){b1.offset.x=-t*.012;b2.offset.x=t*.012;cm.uniforms.t.value=t;sky.material.uniforms.t.value=t;cm.uniforms.joy.value=joy},px(h,f){cm.uniforms.px.value=h/2/Math.tan(f*PI/360)},

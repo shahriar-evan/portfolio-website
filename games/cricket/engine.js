@@ -26,10 +26,10 @@ export const TYPES={
  pace:[['Fast',136,146,0,0],['In swing',130,138,.24,0],['Out swing',130,138,-.24,0],['Slower',104,113,0,0],['Cutter',122,130,0,-1.1]],
  off:[['Off break',80,90,0,-1.35],['Arm ball',90,98,-.1,.1],['Flighted',72,78,0,-1.7]],
  leg:[['Leg break',78,88,0,1.35],['Googly',78,86,0,-1.1],['Flighted',72,78,0,1.7]]};
-/** A ball aimed by the person. miss: 0 = perfect release, 1 = poor */
-export function aimBall(r,style,type,L,xb,miss,wear=0,pace=.5,mv=1){
+/** A ball aimed by the person. miss: 0 = perfect release, 1 = poor. sp: share of the full speed */
+export function aimBall(r,style,type,L,xb,miss,wear=0,pace=.5,mv=1,sp=1){
  const t=TYPES[style].find(a=>a[0]===type)||TYPES[style][0],kind=style==='pace'?'pace':'spin',spin=kind==='spin',g=()=>(r()+r()+r()-1.5)*1.15;
- const kmh=mix(r,t[1],t[2])+(pace-.5)*6-miss*5,v=kmh/3.6*.93;
+ const kmh=(mix(r,t[1],t[2])+(pace-.5)*6)*sp,v=kmh/3.6*.93;
  return build({name:type,kind,kmh:Math.round(kmh),L:clamp(L+g()*(.35+miss*3.2),.6,12.5),xb:xb+g()*(.05+miss*.42),v,v2:v*(spin?.82:.88),x0:.48,h0:spin?2.15:2.2,e:(spin?.62:.55)+g()*.07*wear,sw:t[3]*mv*(1-miss*.6),dev:(t[4]*mv*(1-miss*.4)+g()*.25)*(1+(spin?.75:.35)*wear)})}
 export function makeBall(r,kind='pace',level=1,wear=0,style='off'){
  let k=r(),plan;for(plan of PLANS[kind]){k-=plan[3];if(k<0)break}
