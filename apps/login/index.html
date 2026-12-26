@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html data-theme="light" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AuthFlow: sign in</title>
+  <meta name="description" content="Email and Google sign-in with Firebase: verified accounts, sign-in history, password tools and full control of your data.">
+  <meta name="theme-color" content="#0d3a33">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || "light"; } catch { /* storage blocked */ }</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Hanken+Grotesk:wght@400..700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="gate">
+  <p class="offline" id="offline" hidden>You are offline. Signing in needs a connection.</p>
+  <aside class="note">
+    <canvas id="art" aria-hidden="true"></canvas>
+    <a class="brand" href="./">AuthFlow</a>
+    <div class="say"><p class="big">No two accounts look the same.</p><p>This pattern is drawn from your email. A stronger password adds more lines.</p></div>
+  </aside>
+
+  <main>
+    <div class="top"><a class="brand small" href="./">AuthFlow</a><button class="icon" id="theme" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500a8.500 8.500 0 0 1 0 17z" fill="currentColor"/></svg></button></div>
+    <div class="sheet">
+      <h1 id="title">Sign in</h1>
+      <p class="lead" id="lead">Welcome back.</p>
+      <p class="caps" id="caps" role="status" hidden>Caps Lock is on.</p>
+
+      <div id="others">
+        <button class="btn line" id="google" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M22.560 12.250c0-.78-.07-1.530-.2-2.250H12v4.260h5.920a5.060 5.060 0 0 1-2.200 3.320v2.770h3.570c2.080-1.920 3.270-4.740 3.270-8.100z"/><path fill="#34A853" d="M12 23c2.970 0 5.460-.98 7.280-2.660l-3.570-2.770c-.98.66-2.230 1.060-3.710 1.060-2.860 0-5.290-1.930-6.160-4.530H2.180v2.840A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.840 14.090a6.600 6.600 0 0 1 0-4.180V7.070H2.180a11 11 0 0 0 0 9.860z"/><path fill="#EA4335" d="M12 5.380c1.620 0 3.060.56 4.210 1.640l3.150-3.150A11 11 0 0 0 2.180 7.070l3.660 2.840C6.710 7.310 9.140 5.380 12 5.380z"/></svg> Continue with Google</button>
+        <p class="or"><span>or use your email</span></p>
+      </div>
+
+      <form id="signin" novalidate>
+        <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" inputmode="email" required></div>
+        <div class="field"><label for="pass">Password</label><div class="pw"><input id="pass" type="password" autocomplete="current-password" required><button class="eye" type="button" data-for="pass" aria-label="Show password">Show</button></div></div>
+        <div class="split"><label class="check"><input id="remember" type="checkbox"> Keep me signed in</label><a href="#reset">Forgot password?</a></div>
+        <p class="error" id="signinError" role="alert"></p>
+        <button class="btn main" type="submit">Sign in</button>
+      </form>
+
+      <form id="create" novalidate hidden>
+        <div class="field"><label for="name">Name</label><input id="name" type="text" autocomplete="name" maxlength="60"></div>
+        <div class="field"><label for="newEmail">Email</label><input id="newEmail" type="email" autocomplete="email" inputmode="email" required></div>
+        <div class="field"><label for="newPass">Password</label><div class="pw"><input id="newPass" type="password" autocomplete="new-password" required><button class="eye" type="button" data-for="newPass" aria-label="Show password">Show</button></div><div class="meter" id="newPassMeter"></div></div>
+        <p class="error" id="createError" role="alert"></p>
+        <button class="btn main" type="submit">Create account</button>
+        <p class="fine">Your name, email and sign-in history are kept in Firebase. You can download or delete them at any time.</p>
+      </form>
+
+      <form id="reset" novalidate hidden>
+        <div class="field"><label for="resetEmail">Email</label><input id="resetEmail" type="email" autocomplete="email" inputmode="email" required></div>
+        <p class="error" id="resetError" role="alert"></p>
+        <button class="btn main" type="submit">Send reset link</button>
+      </form>
+
+      <div class="done" id="done" hidden><p id="doneText"></p><a class="btn main" href="#signin">Back to sign in</a></div>
+
+      <p class="swap" id="swap"></p>
+      <div class="demo" id="demoBox"><p><b>Just looking?</b> Open a sample account. No sign-up needed.</p><button class="btn line" id="demo" type="button">Try the demo</button></div>
+    </div>
+    <footer>Built by <a href="https://shahriarevan.com">Shahriar Nafiz Evan</a></footer>
+  </main>
+  <div id="toasts" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+<script defer src="/stats.js"></script>
+</body>
+</html>

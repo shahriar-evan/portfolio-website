@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Hishab · Calculator with a paper tape</title>
+<meta name="description" content="A shop-counter calculator for the browser: paper tape, scientific keys, unit and money converters, and lakh and crore in words.">
+<meta name="theme-color" content="#f4a81c">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500&family=Chivo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{var m=localStorage.getItem("hishab-mode")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"");if(m)document.documentElement.dataset.mode=m}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="./">Hishab</a>
+ <nav role="tablist" aria-label="Tools"><button role="tab" id="t-calc" aria-controls="p-calc" aria-selected="true">Calculate</button><button role="tab" id="t-unit" aria-controls="p-unit" aria-selected="false">Units</button><button role="tab" id="t-money" aria-controls="p-money" aria-selected="false">Money</button></nav>
+ <button type="button" id="mode"></button>
+</header>
+<main>
+ <section class="machine" aria-label="Calculator">
+  <div class="tape-wrap" aria-label="Tape"><ol id="tape" class="tape" tabindex="0" aria-label="Past results"></ol><div class="slot"></div></div>
+  <div class="body" id="p-calc" role="tabpanel" aria-labelledby="t-calc">
+   <div class="lcd"><div class="flags"><span id="f-m" class="off">M</span><span id="f-a"></span><span id="f-g"></span></div>
+    <input id="ex" aria-label="Calculation" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0">
+    <output id="out" for="ex">0</output></div>
+   <div class="words" id="words"></div>
+   <div class="sci" id="sci"></div>
+   <div class="keys" id="keys"></div>
+  </div>
+  <div class="body conv" id="p-unit" role="tabpanel" aria-labelledby="t-unit" hidden>
+   <div class="kinds" id="kinds" role="radiogroup" aria-label="Kind of unit"></div>
+   <div class="pair"><label>From<select id="u1"></select></label><button type="button" class="swap" id="us" aria-label="Swap units"><svg viewBox="0 0 24 24"><path d="M7 4v15m0 0-3.500-3.500M7 19l3.500-3.500M17 20V5m0 0-3.500 3.500M17 5l3.500 3.500"/></svg></button><label>To<select id="u2"></select></label></div>
+   <div class="lcd two"><input id="uv" aria-label="Amount to convert" inputmode="decimal" autocomplete="off" value="1"><output id="uo" for="uv"></output></div>
+   <p class="note" id="un"></p><ul class="all" id="ul"></ul>
+  </div>
+  <div class="body conv" id="p-money" role="tabpanel" aria-labelledby="t-money" hidden>
+   <div class="pair"><label>From<select id="c1"></select></label><button type="button" class="swap" id="cs" aria-label="Swap currencies"><svg viewBox="0 0 24 24"><path d="M7 4v15m0 0-3.500-3.500M7 19l3.500-3.500M17 20V5m0 0-3.500 3.500M17 5l3.500 3.500"/></svg></button><label>To<select id="c2"></select></label></div>
+   <div class="lcd two"><input id="cv" aria-label="Amount of money" inputmode="decimal" autocomplete="off" value="100"><output id="co" for="cv"></output></div>
+   <p class="note" id="cn"></p><ul class="all" id="cl"></ul>
+  </div>
+ </section>
+ <aside class="side">
+  <h1>Every sum stays on the tape.</h1>
+  <p id="tip">Click a line on the tape to use its result again.</p>
+  <div class="opts">
+   <button type="button" id="grp" aria-pressed="true"></button>
+   <button type="button" id="snd" aria-pressed="false"></button>
+   <button type="button" id="cp">Copy the tape</button>
+   <button type="button" id="pr">Print the tape</button>
+   <button type="button" id="tear">Tear it off</button>
+  </div>
+ </aside>
+</main>
+<footer>Built by <a href="https://shahriarevan.com" rel="noopener">Md. Shahriar Nafiz Evan</a></footer>
+<div id="toast" role="status"><span></span><button type="button" hidden>Undo</button></div>
+<script src="engine.js"></script><script src="script.js"></script>
+<script defer src="/stats.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>To-Do App</title>
+<meta name="description" content="A fast to-do app that understands plain typing: dates, times, priorities and lists. Works offline, no account.">
+<meta name="theme-color" content="#14161f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("todo.v2")).theme||"dark"}catch(e){}</script>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <a class="brand" href="./"><img src="icon.svg" alt="" width="34" height="34">To-Do</a>
+    <label class="search"><span class="sr">Search tasks</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="Search" autocomplete="off"><kbd>/</kbd></label>
+    <button id="more" class="ib" aria-label="Theme and backup" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.4"/></svg></button>
+    <nav id="views" aria-label="Views"></nav>
+    <div class="lists"><div class="lh"><h2>Lists</h2><button id="newList" class="ib" aria-label="New list"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div><div id="lists"></div>
+      <form id="listForm" hidden><input id="listName" maxlength="24" placeholder="List name" aria-label="List name"><button class="btn">Add</button></form></div>
+    <div class="tools"><button id="theme"></button><button id="export">Back up</button><button id="import">Restore</button><input id="file" type="file" accept="application/json" hidden></div>
+    <p class="credit">© 2026 <a href="https://shahriarevan.com">shahriarevan.com</a></p>
+  </aside>
+
+  <main>
+    <header class="top"><div><h1 id="title"></h1><p id="sub"></p></div><div class="day" id="day" role="img"></div></header>
+    <div id="week" class="week" hidden></div>
+    <form id="add" class="add" autocomplete="off">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <input id="new" aria-label="Add a task" placeholder="Pay rent tomorrow 6pm !high #home" enterkeyhint="done">
+      <button class="btn">Add</button>
+      <div class="hint" id="hint" aria-live="polite"></div>
+    </form>
+    <div id="out"></div>
+    <p style="margin-top:48px;font-size:14px">Designed and built by <a href="https://shahriarevan.com" style="color:inherit">Shahriar Nafiz Evan</a></p>
+  </main>
+
+  <aside class="panel" id="panel" aria-label="Task details" hidden></aside>
+</div>
+<div class="toast" id="toast" role="status" hidden><span></span><button>Undo</button></div>
+<script src="script.js"></script>
+<script defer src="/stats.js"></script>
+</body>
+</html>

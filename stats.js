@@ -12,7 +12,7 @@
     if (h.indexOf("mailto:") === 0) return hit("contact-email", "Email link");
     if (h.indexOf("wa.me") > 0) return hit("contact-whatsapp", "WhatsApp link");
     if (/\.pdf$/i.test(h)) return hit("cv-download", "CV download");
-    if (a.hostname !== location.hostname) hit("open-" + a.hostname + (a.hostname.indexOf("github.io") > 0 ? a.pathname : ""), "Opened " + a.hostname);
+    if (a.hostname !== location.hostname) hit("open-" + a.hostname, "Opened " + a.hostname);
   }, true);
   document.addEventListener("submit", function () { hit("form-sent", "Form sent"); }, true);
 })("");
