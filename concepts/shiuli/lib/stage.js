@@ -37,7 +37,7 @@ export function stage(canvas, { fov = 30, pos = [0, 0, 8], alpha = true, exposur
     const tick = (now) => {
       requestAnimationFrame(tick);
       const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
-      if (!on || document.hidden) return;
+      if (!on || document.hidden || (o.hold && o.hold())) return;
       t += dt; fn(t, dt); renderer.render(scene, camera);
     };
     requestAnimationFrame(tick);
