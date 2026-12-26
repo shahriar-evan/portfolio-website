@@ -2,116 +2,287 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Memory Match · Sew a nakshi kantha, pair by pair</title>
-<meta name="description" content="A memory game about nakshi kantha. Find matching patches, sew them into a quilt and save the finished cloth as a picture. Daily cloth, two players and four sizes.">
-<meta name="theme-color" content="#16325c">
+<meta name="description" content="Memory Match is a puzzle game about nakshi kantha: find matching patches and sew them into a quilt. Play it in your browser; coming soon on Google Play.">
+<meta name="theme-color" content="#060608">
+<link rel="canonical" href="https://shahriarevan.com/games/memory/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shahriarevan.com/games/memory/">
+<meta property="og:title" content="Memory Match">
+<meta property="og:description" content="Memory Match is a puzzle game about nakshi kantha: find matching patches and sew them into a quilt. Play it in your browser; coming soon on Google Play.">
+<meta property="og:image" content="https://shahriarevan.com/games/memory/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atma:wght@500;600;700&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
-:root{--in:#16325c;--deep:#0f2547;--cl:#fff8ea;--re:#d92b3a;--ma:#f5b21d;--gr:#1f8a5b;--sk:#8fd0ee;--d:"Atma",system-ui,sans-serif}
-body{min-height:100dvh;color:var(--cl);font:400 17px/1.5 "Mukta",system-ui,sans-serif;background-color:var(--in);background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px);-webkit-tap-highlight-color:transparent}
-button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none}:focus-visible{outline:3px solid var(--ma);outline-offset:3px;border-radius:8px}
-main{min-height:100dvh;display:grid;grid-template-columns:minmax(290px,370px) 1fr;gap:clamp(24px,4vw,70px);padding:26px clamp(18px,4vw,64px);align-items:center;max-width:1440px;margin:auto}
-aside{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
-.home{text-decoration:underline;text-underline-offset:5px;color:#c9dcf4}
-h1{font:700 clamp(3.2rem,6vw,5.2rem)/.86 var(--d);letter-spacing:-.02em}
-.sub{font-size:1.12rem;max-width:27ch;color:#dbe7f7;margin-top:-6px}
-.g{display:flex;flex-wrap:wrap;gap:8px}
-.b{padding:7px 15px;border-radius:10px;border:2px dashed rgba(255,248,234,.42);font-weight:600;transition:background .2s,color .2s}
-.b:hover{background:rgba(255,248,234,.12)}.b[aria-pressed=true]{background:var(--cl);color:var(--deep);border-color:var(--cl)}
-.b:disabled{opacity:.45;cursor:default}
-.nums{display:flex;gap:28px;font-variant-numeric:tabular-nums}.nums b{display:block;font:700 2.3rem/1 var(--d)}.nums span{color:#bcd0ea}
-.nums .on b{color:var(--ma)}.nums .on span{color:#fff}
-#msg{min-height:1.5em;color:#ffdc8a;font-weight:600}
-.cloth{justify-self:center;padding:clamp(10px,1.5vw,20px);background:var(--re);border-radius:12px;position:relative;box-shadow:0 26px 50px -20px #061530;transition:background .6s}
-.cloth:before{content:"";position:absolute;inset:5px;border:2px dashed rgba(255,248,234,.75);border-radius:8px;pointer-events:none}
-#bd{display:grid;gap:var(--gp,7px);perspective:1200px;transition:gap .7s}
-.c{position:relative;width:var(--s);height:var(--s);transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.8,.3,1);border-radius:7px;display:block}
-.c svg{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:7px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:border-radius .7s}
-.c .f{transform:rotateY(180deg)}.c.up{transform:rotateY(180deg)}.c:not(.up):hover{transform:translateY(-4px)}
-.c.ok{cursor:default}.c.ok .f{animation:sew .6s}.c.no{animation:no .4s .1s}
-.c.ok .f .m{stroke-dashoffset:0}
-@keyframes sew{40%{transform:rotateY(180deg) scale(1.09) rotate(-2deg)}}@keyframes no{25%{transform:rotateY(180deg) translateX(5px)}75%{transform:rotateY(180deg) translateX(-5px)}}
-.done #bd{--gp:0px}.done .c svg{border-radius:0}.done.cloth{background:var(--ma)}
-.c:focus-visible{outline-offset:-1px;z-index:2}
-#end{display:flex;flex-direction:column;gap:14px;align-items:flex-start}#end h2{font:700 2.3rem/1 var(--d);color:var(--ma)}#end p{max-width:30ch}
-.pri{background:var(--ma);color:#33200a;border:0;padding:10px 22px;border-radius:10px;font:700 1.25rem/1.3 var(--d);box-shadow:0 4px 0 #b57c07}.pri:active{transform:translateY(3px);box-shadow:0 1px 0 #b57c07}
-@media(max-width:860px){main{grid-template-columns:1fr;gap:16px;padding:16px 14px calc(26px + env(safe-area-inset-bottom));align-content:start}aside{display:contents}.home{order:0}.hd{order:0}.cloth{order:3}#info{order:2}#modes{order:4}#end{order:2}#act{order:5}h1{font-size:2.7rem}h1 br{display:none}.sub{margin-top:6px;max-width:none;font-size:1rem}.nums{gap:26px}.nums b{font-size:1.7rem}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:root{--bg:#060608;--tx:#eeebe6;--mu:#97919d;--dim:#5f5a66;--ac:#ef4444;--ac2:#a78bfa;--chalk:#f5b21d;--gold:#f5b21d;--ln:rgba(255,255,255,.09);--ln2:rgba(255,255,255,.18);--card:rgba(17,15,21,.85)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 "Manrope",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.mono{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:1px solid var(--ac);outline-offset:3px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;backdrop-filter:blur(12px);background:rgba(6,6,8,.72);border-bottom:1px solid var(--ln)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.bar a{color:var(--mu);transition:color .2s}.bar a:hover{color:var(--tx)}
+.logo{font-family:"Archivo";font-weight:800;font-size:1.35rem;color:var(--tx)!important;letter-spacing:-.02em}
+.logo b{color:var(--ac)}
+
+/* hero */
+.hero{position:relative;padding:72px 0 56px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(60% 50% at 70% 40%,rgba(143,208,238,.17),transparent 70%),radial-gradient(40% 40% at 10% 10%,rgba(217,43,58,.09),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.kicker{display:inline-flex;gap:10px;align-items:center;padding:8px 16px;border:1px solid var(--ln2);border-radius:999px;color:var(--mu)}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--ac);display:inline-block}
+h1{font-family:"Archivo";font-stretch:112%;font-weight:850;font-size:clamp(2.9rem,7.6vw,5.7rem);line-height:.88;letter-spacing:-.035em;text-transform:uppercase;margin:22px 0 22px}
+h1 span{color:transparent;-webkit-text-stroke:1.5px var(--tx)}
+.lead{font-size:1.15rem;color:var(--mu);max-width:520px}
+.lead strong{color:var(--tx);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0 22px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;border:1px solid var(--tx);background:var(--tx);color:var(--bg);font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+.pill:hover{background:transparent;color:var(--tx)}
+.pill.ghost{background:transparent;color:var(--tx);border-color:var(--ln2)}
+.pill.ghost:hover{border-color:var(--tx)}
+.gp{display:inline-flex;align-items:center;gap:12px;padding:10px 22px 10px 18px;border-radius:14px;border:1px solid var(--ln2);background:#000;color:var(--tx);min-height:52px}
+.gp i{font-size:1.6rem;color:var(--chalk)}
+.gp small{display:block;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);line-height:1.2}
+.gp b{display:block;font-family:"Archivo";font-weight:700;font-size:1.05rem;line-height:1.2}
+.gp.soon{cursor:default;opacity:.8}
+.gp.live:hover{border-color:var(--tx)}
+.meta{display:flex;flex-wrap:wrap;gap:18px;color:var(--dim)}
+.meta span{display:flex;gap:8px;align-items:center}
+.meta i{color:var(--mu)}
+
+/* phone with live demo */
+.phone{justify-self:center;width:min(340px,100%);aspect-ratio:9/19;border-radius:44px;padding:12px;background:linear-gradient(160deg,#2a2730,#0d0c10);border:1px solid var(--ln2);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 6px rgba(255,255,255,.02)}
+.screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#0d0c10}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.poster{position:absolute;inset:0;background:url(img/0.webp) center/cover;display:grid;place-items:center;cursor:pointer}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,6,8,.12),rgba(6,6,8,.42))}
+.poster button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;background:none;border:0;color:var(--tx);cursor:pointer}
+.poster .play{width:78px;height:78px;border-radius:50%;background:var(--tx);color:var(--bg);display:grid;place-items:center;font-size:1.6rem;box-shadow:0 0 0 10px rgba(238,235,230,.15);transition:transform .2s}
+.poster .mono{padding:7px 14px;border-radius:999px;background:rgba(6,6,8,.82)}
+.poster:hover .play{transform:scale(1.07)}
+.phone-note{text-align:center;color:var(--dim);margin-top:14px}
+.phone-note a{color:var(--mu);text-decoration:underline;text-underline-offset:3px}
+
+/* sections */
+section{padding:72px 0;border-top:1px solid var(--ln)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.sh .mono{color:var(--ac2)}
+h2{font-family:"Archivo";font-stretch:108%;font-weight:800;font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:-.03em;line-height:1;margin-top:10px}
+.sh p{color:var(--mu);max-width:420px}
+
+.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.shots img{flex:0 0 auto;width:220px;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:22px;border:1px solid var(--ln2);scroll-snap-align:start}
+
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.f{padding:26px;border:1px solid var(--ln);border-radius:22px;background:var(--card)}
+.f i{font-size:1.2rem;color:var(--chalk);width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(143,208,238,.1);margin-bottom:18px}
+.f h3{font-family:"Archivo";font-weight:700;font-size:1.15rem;margin-bottom:6px}
+.f p{color:var(--mu);font-size:.95rem}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.st{padding:26px;border-radius:22px;border:1px dashed var(--ln2)}
+.st::before{counter-increment:s;content:"0" counter(s);font-family:"JetBrains Mono";color:var(--gold);font-size:.8rem;letter-spacing:.14em}
+.st h3{font-family:"Archivo";font-weight:700;margin:10px 0 6px}
+.st p{color:var(--mu);font-size:.95rem}
+
+.tech{display:flex;flex-wrap:wrap;gap:10px}
+.tech span{padding:9px 14px;border:1px solid var(--ln2);border-radius:10px;font-family:"JetBrains Mono";font-size:.78rem;color:var(--mu)}
+
+.final{text-align:center}
+.final h2{margin:10px auto 14px;max-width:700px}
+.final p{color:var(--mu);margin-bottom:28px}
+.final .cta{justify-content:center}
+
+footer{border-top:1px solid var(--ln);padding:28px 0;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer a{color:var(--mu)}footer a:hover{color:var(--tx)}
+
+@media (max-width:900px){
+  .hero{padding-top:48px}
+  .hero .wrap{grid-template-columns:1fr;gap:44px}
+  .feat,.steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .feat,.steps{grid-template-columns:1fr}
+  .shots img{width:180px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="/">Evan<b>.</b></a>
+    <a class="mono" href="/#games">← All games</a>
+  </div>
+</header>
+
 <main>
-<aside><a class="home" href="../../#games">Back to portfolio</a>
-<div class="hd"><h1>Memory<br> Match</h1><p class="sub" style="margin-top:14px">Turn two patches. A pair gets sewn into the kantha.</p></div>
-<div id="modes" style="display:grid;gap:12px"><div class="g" id="lv" role="group" aria-label="Cloth size"></div><div class="g" id="md" role="group" aria-label="Who plays"></div></div>
-<div id="info"><div class="nums" id="nm"></div><p id="msg" role="status"></p></div>
-<div id="end" hidden><h2 id="eh"></h2><p id="ep"></p><div class="g"><button class="pri" id="ag" type="button">New cloth</button><button class="b" id="sv" type="button">Save the kantha</button></div></div>
-<div class="g" id="act"><button class="b" id="pk" type="button"></button><button class="b" id="re" type="button">Start over</button><button class="b" id="sd" type="button"></button></div><p style="font-size:15px;order:9">Designed and built by <a href="https://shahriarevan.com" style="color:inherit">Shahriar Nafiz Evan</a></p></aside>
-<div class="cloth" id="cl"><div id="bd" role="group" aria-label="Patches"></div></div>
+<section class="hero" style="border-top:0">
+  <div class="wrap">
+    <div>
+      <span class="kicker mono"><i></i>Game 04 · Puzzle</span>
+      <h1>Memory<br><span>Match</span></h1>
+      <p class="lead"><strong>Turn two patches. Sew the pair.</strong> A memory game that ends with a finished nakshi kantha you can save as a picture.</p>
+      <div class="cta">
+        <a class="pill" href="play/" target="_blank" rel="noopener" id="playBtn"><i class="fas fa-play"></i>Play in browser</a>
+        <a class="gp soon" id="gpBtn" aria-disabled="true">
+          <i class="fab fa-google-play"></i>
+          <span><small id="gpSmall">Coming soon on</small><b>Google Play</b></span>
+        </a>
+      </div>
+      <div class="meta mono">
+        <span><i class="fas fa-border-all"></i>4 cloth sizes</span>
+        <span><i class="fas fa-user-group"></i>1 or 2 players</span>
+        <span><i class="fas fa-calendar-day"></i>Daily cloth</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="phone">
+        <div class="screen" id="screen">
+          <div class="poster" id="poster">
+            <button type="button" aria-label="Play Memory Match here">
+              <span class="play"><i class="fas fa-play"></i></span>
+              <span class="mono">Tap to play</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <p class="phone-note mono">Plays in your browser · <a href="play/" target="_blank" rel="noopener">open full screen ↗</a></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="mono">// Screenshots</span><h2>See it in action</h2></div>
+      <p>Eighteen embroidered pictures, from lotus to peacock, all drawn in code.</p>
+    </div>
+    <div class="shots">
+      <img src="img/1.webp" width="540" height="960" alt="A large cloth with five pairs sewn" loading="lazy">
+      <img src="img/2.webp" width="540" height="960" alt="A small cloth to start with" loading="lazy">
+      <img src="img/3.webp" width="540" height="960" alt="Two players taking turns" loading="lazy">
+      <img src="img/4.webp" width="540" height="960" alt="The largest cloth" loading="lazy">
+      <img src="img/5.webp" width="540" height="960" alt="A finished kantha" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="mono">// How to play</span><h2>Turn, match, save</h2></div>
+    </div>
+    <div class="steps">
+      <div class="st"><h3>Turn</h3><p>Tap two patches to see what is stitched on them.</p></div>
+      <div class="st"><h3>Match</h3><p>The same picture twice? The pair stays sewn to the cloth.</p></div>
+      <div class="st"><h3>Save</h3><p>Finish the kantha and keep it as a picture.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="mono">// Features</span><h2>One cloth, many stitches</h2></div>
+    </div>
+    <div class="feat">
+      <div class="f"><i class="fas fa-image"></i><h3>Save your kantha</h3><p>Every finished quilt downloads as a picture.</p></div>
+      <div class="f"><i class="fas fa-calendar-day"></i><h3>Cloth of the day</h3><p>One new cloth each day, the same for everyone, with a streak to keep.</p></div>
+      <div class="f"><i class="fas fa-user-group"></i><h3>Two players</h3><p>Take turns on one screen and count the pairs.</p></div>
+      <div class="f"><i class="fas fa-border-all"></i><h3>Four sizes</h3><p>From a small cloth to a huge one.</p></div>
+      <div class="f"><i class="fas fa-eye"></i><h3>Peek</h3><p>Stuck? See every patch for a moment. It costs two moves.</p></div>
+      <div class="f"><i class="fas fa-star"></i><h3>Your best</h3><p>The game keeps your fewest moves and best time for each size.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="mono">// Built with</span><h2>Under the hood</h2></div>
+      
+    </div>
+    <div class="tech">
+      <span>JavaScript</span><span>SVG</span><span>CSS 3D</span><span>Web Audio</span>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <span class="mono" style="color:var(--ac2)">// Ready?</span>
+    <h2>Thread the needle.</h2>
+    <p>Play it now in your browser. The app is coming to Google Play.</p>
+    <div class="cta">
+      <a class="pill" href="play/" target="_blank" rel="noopener" id="playBtn2"><i class="fas fa-play"></i>Play in browser</a>
+      <a class="gp soon" id="gpBtn2" aria-disabled="true">
+        <i class="fab fa-google-play"></i>
+        <span><small class="gpSmall">Coming soon on</small><b>Google Play</b></span>
+      </a>
+    </div>
+  </div>
+</section>
 </main>
+
+<footer>
+  <div class="wrap mono">
+    <span>Designed and built by Shahriar Nafiz Evan</span>
+    <span><a href="/#message">Send a message</a> · <a href="/">Portfolio</a></span>
+  </div>
+</footer>
+
 <script>
-"use strict";
-const $=s=>document.querySelector(s),TH={r:'#d92b3a',b:'#1d4e9e',g:'#1f8a5b',y:'#eda80c',p:'#b5267a',k:'#22304a',w:'#fff8ea'};
-/* Each patch: name, cloth colour, then shapes [colour, path]. f = filled, s = stitched line only. */
-const petal=(n,r,l,w,o=0)=>Array.from({length:n},(_,i)=>{const a=(i/n)*2*Math.PI+o,c=Math.cos(a),s=Math.sin(a),p=(x,y)=>(50+x*c-y*s).toFixed(1)+' '+(50+x*s+y*c).toFixed(1);return`M${p(r,0)}Q${p(r+l/2,w)} ${p(r+l,0)}Q${p(r+l/2,-w)} ${p(r,0)}`}).join('');
-const circ=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;
-const M=[
-['Lotus','#fff8ea',[['p','M50 74Q20 62 24 40Q40 46 50 74Q60 46 76 40Q80 62 50 74'],['r','M50 74Q30 48 50 22Q70 48 50 74'],['g','M22 78Q50 90 78 78','s']]],
-['Fish','#8fd0ee',[['r','M20 50Q42 24 70 50Q42 76 20 50M70 50L86 34L82 50L86 66Z'],['k',circ(33,47,3)],['w','M46 38Q54 50 46 62M55 42Q61 50 55 58','s']]],
-['Sun','#d92b3a',[['y',petal(12,20,16,5)],['y',circ(50,50,15)],['r',circ(50,50,8),'s']]],
-['Kalka','#f5b21d',[['r','M60 20Q32 26 28 54Q28 80 52 80Q74 78 72 56Q68 44 56 46Q62 34 60 20'],['w',circ(50,62,9)],['g','M22 54Q22 86 52 87','s']]],
-['Boat','#fff8ea',[['k','M16 60Q50 82 84 54Q76 80 50 80Q26 80 16 60'],['r','M48 20Q74 36 72 56L48 62Z'],['k','M46 16L46 66','s'],['b','M14 88Q24 82 34 88T54 88T74 88T88 86','s']]],
-['Peacock','#1f8a5b',[['y',petal(7,16,24,8,-Math.PI*.93).replace(/50/g,'50')],['b',circ(50,56,13)],['w',circ(46,52,3)]]],
-['Tree','#f7d9c4',[['g',circ(50,38,21)],['r',circ(42,34,4)+circ(58,32,4)+circ(51,46,4)],['k','M47 58L53 58L56 84L44 84Z'],['g','M26 86L74 86','s']]],
-['Kite','#1d4e9e',[['y','M50 16L76 44L50 72L24 44Z'],['r','M50 16L50 72L24 44Z'],['w','M50 72Q60 80 50 86Q42 90 52 94','s']]],
-['Butterfly','#fff8ea',[['b','M48 48Q18 16 18 44Q22 58 48 50'],['b','M52 48Q82 16 82 44Q78 58 52 50'],['y','M48 52Q22 60 32 78Q44 80 49 54M52 52Q78 60 68 78Q56 80 51 54'],['k','M50 32L50 74M50 34Q44 22 38 22M50 34Q56 22 62 22','s']]],
-['Pot','#f5b21d',[['r','M36 34Q16 52 28 72Q50 90 72 72Q84 52 64 34Z'],['r','M34 24L66 24L62 34L38 34Z'],['w','M26 58L34 50L42 58L50 50L58 58L66 50L74 58','s']]],
-['Moon','#22304a',[['y','M60 18Q28 22 28 52Q32 82 64 80Q42 68 44 48Q46 28 60 18'],['w',petal(5,0,9,3).replace(/(-?[\d.]+) (-?[\d.]+)/g,(_,x,y)=>`${(+x+20).toFixed(1)} ${(+y-8).toFixed(1)}`)]]],
-['Hand fan','#8fd0ee',[['r',circ(50,40,25)],['y',circ(50,40,15)],['g',circ(50,40,6)],['k','M50 65L50 92','s']]],
-['Elephant','#f7d9c4',[['k','M24 74L24 46Q30 28 52 30Q72 30 76 46Q82 52 80 70L74 70Q76 58 70 58L66 74L56 74L56 62L38 62L38 74Z'],['r','M34 34Q48 26 58 34L54 52L36 52Z'],['w',circ(68,43,2)]]],
-['Mango','#1f8a5b',[['y','M56 28Q26 30 26 56Q32 82 58 76Q82 66 72 42Q66 30 56 28'],['r','M34 58Q38 72 54 70','s'],['w','M56 28Q58 16 72 16Q70 28 56 28']]],
-['Star flower','#b5267a',[['w',petal(8,4,30,9)],['y',circ(50,50,8)]]],
-['Bird','#fff8ea',[['g','M22 42Q34 24 50 36Q60 58 84 58Q70 78 46 72Q28 66 30 48Z'],['y','M44 48Q54 60 68 60Q54 68 42 58'],['k',circ(35,40,2.5)],['r','M46 72L44 86M54 72L54 86','s']]],
-['House','#d92b3a',[['y','M50 18L84 46L16 46Z'],['w','M24 46L76 46L76 82L24 82Z'],['b','M42 58L58 58L58 82L42 82Z']]],
-['Leaf','#eef0c9',[['g','M50 14Q82 40 50 86Q18 40 50 14'],['y','M50 22L50 80M50 40L62 32M50 54L65 44M50 40L38 32M50 54L35 44','s']]]];
-const face=i=>{const[,c,sh]=M[i],dk=/^#(d92|1d4|1f8|223|b52)/.test(c);return`<rect width="100" height="100" fill="${c}"/><rect x="6" y="6" width="88" height="88" rx="4" fill="none" stroke="${dk?'#fff8ea':'#22304a'}" stroke-width="1.6" stroke-dasharray="5 3.4" opacity=".75"/>`+sh.map(([k,d,s])=>s?`<path d="${d}" fill="none" stroke="${TH[k]}" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 4.6"/>`:`<path d="${d}" fill="${TH[k]}" stroke="${TH[k]}" stroke-width="1"/><path d="${d}" fill="url(#h)"/><path d="${d}" fill="none" stroke="${k==='w'?'#d92b3a':'#fff8ea'}" stroke-width="1.5" stroke-dasharray="4 3" stroke-linecap="round"/>`).join('')};
-const HA='<pattern id="h" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0V3.4" stroke="#000" stroke-opacity=".17" stroke-width="1.5"/></pattern>';
-document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${HA}</defs></svg>`);
-const BACK='<rect width="100" height="100" fill="#24508c"/>'+[8,18,28,38].map((k,i)=>`<rect x="${k}" y="${k}" width="${100-2*k}" height="${100-2*k}" rx="5" fill="none" stroke="${['#fff8ea','#8fd0ee','#f5b21d','#fff8ea'][i]}" stroke-width="1.7" stroke-dasharray="5 3.8" stroke-linecap="round" opacity="${i%2?.55:.8}"/>`).join('')+'<path d="M50 44L56 50L50 56L44 50Z" fill="#d92b3a"/>';
-const SZ=[['Small',6],['Medium',8],['Large',12],['Huge',18]],KEY='mm-2',today=()=>{const d=new Date();return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};
-let sv={best:{},lv:1,mute:false,sewn:0,day:0,streak:0};try{sv.best=JSON.parse(localStorage.getItem('mm-best'))||{};Object.assign(sv,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}if(!SZ[sv.lv])sv.lv=1;if(!sv.best||typeof sv.best!=='object')sv.best={};
-const save=()=>{if(location.search==='?demo')return;try{localStorage.setItem(KEY,JSON.stringify(sv))}catch(e){}};
-let mode='solo',deck,first,lock,mv,found,t0,tk,peeks,who,sc,run,busy=[];
-const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0'),secs=()=>t0?Math.floor((Date.now()-t0)/1000):0;
-const rng=s=>()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const mix=(a,r)=>{for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-let ac;const tone=(f,l=.16,v=.12,d=0,ty='triangle')=>{if(sv.mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+d,o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+l);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+l)}catch(e){}};
-const pairs=()=>mode==='day'?12:SZ[sv.lv][1];
-function cols(){const n=pairs()*2,tall=innerWidth<=860;return n===12?(tall?3:4):n===16?4:n===24?(tall?4:6):6}
-function fit(){const c=cols(),r=pairs()*2/c,m=innerWidth<=860,w=m?innerWidth-56:innerWidth-Math.min(370,innerWidth*.3)-190,h=m?Math.max(300,innerHeight-250):innerHeight-110;const s=Math.floor(Math.min((w-(c-1)*7)/c,(h-(r-1)*7)/r,150));$('#bd').style.gridTemplateColumns=`repeat(${c},${s}px)`;$('#bd').style.setProperty('--s',s+'px')}
-function nums(){const two=mode==='two',b=sv.best[sv.lv];$('#nm').innerHTML=(two?[[sc[0],'Player 1',who===0],[sc[1],'Player 2',who===1],[mv,'turns']]:[[mv,mv===1?'move':'moves'],[fmt(secs()),'time'],mode==='day'?[sv.streak,sv.streak===1?'day in a row':'days in a row']:[b?b.m:'–',b?'best, '+fmt(b.t):'best']]).map(x=>`<div class="${x[2]?'on':''}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}
-function ui(){$('#lv').innerHTML=SZ.map((s,i)=>`<button class="b" type="button" data-l="${i}" aria-pressed="${mode!=='day'&&i===sv.lv}">${s[0]}</button>`).join('');$('#md').innerHTML=[['solo','Alone'],['two','Two players'],['day','Cloth of the day']].map(m=>`<button class="b" type="button" data-m="${m[0]}" aria-pressed="${m[0]===mode}">${m[1]}</button>`).join('');$('#sd').textContent=sv.mute?'Sound off':'Sound on';$('#pk').textContent=`Peek (${peeks} left)`;$('#pk').disabled=!peeks||!run;$('#pk').hidden=mode==='two'}
-function start(){busy.forEach(clearTimeout);busy=[];clearInterval(tk);const r=mode==='day'?rng(today()):Math.random,p=mix(M.map((_,i)=>i),r).slice(0,pairs());deck=mix([...p,...p],r);first=null;lock=false;mv=found=0;t0=0;peeks=mode==='two'?0:3;who=0;sc=[0,0];run=true;
-$('#cl').className='cloth';$('#end').hidden=true;$('#msg').textContent=mode==='day'?'Everyone gets this same cloth today.':mode==='two'?'Player 1 starts. A pair means another turn.':'';
-$('#bd').innerHTML=deck.map((m,i)=>`<button class="c" type="button" data-i="${i}" aria-label="Patch ${i+1}, face down"><svg viewBox="0 0 100 100" aria-hidden="true">${BACK}</svg><svg class="f" viewBox="0 0 100 100" aria-hidden="true">${face(m)}</svg></button>`).join('');fit();ui();nums()}
-const el=i=>$('#bd').children[i],turn=(i,u)=>{el(i).classList.toggle('up',u);el(i).setAttribute('aria-label',`Patch ${i+1}, ${u?M[deck[i]][0]:'face down'}`)},later=(f,t)=>busy.push(setTimeout(f,t));
-$('#bd').onclick=e=>{const b=e.target.closest('.c');if(!b||lock||!run)return;const i=+b.dataset.i;if(b.classList.contains('up'))return;if(!t0){t0=Date.now();tk=setInterval(nums,500)}turn(i,true);tone(520,.07,.06);if(first===null){first=i;return}
-const a=first;first=null;mv++;if(deck[a]===deck[i]){[a,i].forEach(k=>el(k).classList.add('ok'));found++;if(mode==='two')sc[who]++;tone(659,.2,.12,.05);tone(988,.3,.1,.15);$('#msg').textContent=M[deck[i]][0]+' sewn in.';if(found===pairs())win()}
-else{lock=true;later(()=>[a,i].forEach(k=>el(k).classList.add('no')),260);tone(196,.2,.08,.2);later(()=>{[a,i].forEach(k=>{el(k).classList.remove('no');turn(k,false)});lock=false;if(mode==='two'){who=1-who;$('#msg').textContent=`Player ${who+1}, your turn.`;nums()}},950)}nums()};
-$('#bd').onkeydown=e=>{const i=+e.target.dataset?.i,c=cols(),d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-c,ArrowDown:c}[e.key];if(d&&el(i+d)){e.preventDefault();el(i+d).focus()}};
-function win(){run=false;clearInterval(tk);const s=secs(),p=pairs();sv.sewn++;let h,t;
-if(mode==='two'){h=sc[0]===sc[1]?'A shared cloth':`Player ${sc[0]>sc[1]?1:2} wins`;t=`${Math.max(...sc)} pairs to ${Math.min(...sc)}.`}
-else{const st=mv<=p*1.6?3:mv<=p*2.3?2:1;h=['Finished','Neat stitching','Master’s hand'][st-1];t=`${p} pairs in ${mv} moves and ${fmt(s)}.`;if(mode==='day'){if(sv.day!==today()){const y=new Date();y.setDate(y.getDate()-1);const yy=y.getFullYear()*1e4+(y.getMonth()+1)*100+y.getDate();sv.streak=sv.day===yy?sv.streak+1:1;sv.day=today()}t+=' Come back tomorrow for a new one.'}else{const o=sv.best[sv.lv];if(!o||mv<o.m||mv===o.m&&s<o.t){sv.best[sv.lv]={m:mv,t:s};t+=o?' That beats your best.':' Your first best for this size.'}}}
-save();later(()=>{$('#cl').classList.add('done');[523,659,784,1047].forEach((f,i)=>tone(f,.4,.1,i*.11));$('#eh').textContent=h;$('#ep').textContent=t+` You have sewn ${sv.sewn} ${sv.sewn===1?'kantha':'kanthas'}.`;$('#end').hidden=false;$('#msg').textContent='';nums();ui();$('#ag').focus({preventScroll:true})},750)}
-$('#pk').onclick=()=>{if(!peeks||lock||!run)return;peeks--;mv+=2;if(!t0){t0=Date.now();tk=setInterval(nums,500)}lock=true;const h=deck.map((_,i)=>i).filter(i=>!el(i).classList.contains('up'));h.forEach(i=>el(i).classList.add('up'));$('#msg').textContent='A peek costs 2 moves.';ui();nums();later(()=>{h.forEach(i=>el(i).classList.remove('up'));lock=false},1300)};
-$('#lv').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;sv.lv=+b.dataset.l;if(mode==='day')mode='solo';save();start();$(`[data-l="${sv.lv}"]`).focus()};$('#md').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;start();$(`[data-m="${mode}"]`).focus()};
-$('#re').onclick=$('#ag').onclick=()=>start();$('#sd').onclick=()=>{sv.mute=!sv.mute;save();ui()};addEventListener('resize',fit);
-$('#sv').onclick=()=>{const c=cols(),r=deck.length/c,w=c*100+60,h=r*100+60,q=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w*3}" height="${h*3}"><defs>${HA}</defs><rect width="${w}" height="${h}" fill="#f5b21d"/><rect x="10" y="10" width="${w-20}" height="${h-20}" fill="none" stroke="#d92b3a" stroke-width="5" stroke-dasharray="12 7"/>${deck.map((m,i)=>`<g transform="translate(${30+i%c*100} ${30+(i/c|0)*100})">${face(m)}</g>`).join('')}</svg>`,im=new Image();im.onload=()=>{const k=document.createElement('canvas');k.width=w*3;k.height=h*3;k.getContext('2d').drawImage(im,0,0);k.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-kantha.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3);$('#msg').textContent='Saved as my-kantha.png'})};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(q)};
-if(location.search==='?demo'){sv.lv=2;start();const s={};let n=0;deck.forEach((m,i)=>{if(s[m]!==undefined&&n<5){n++;[s[m],i].forEach(k=>{turn(k,true);el(k).classList.add('ok')});found++}s[m]=i})}else start();window.__mm={get deck(){return deck}};
+// When the game is live on Google Play, set this to its store URL: the buttons switch on automatically.
+var PLAY_URL = "";
+
+var $ = function (s) { return document.querySelector(s); };
+
+["#gpBtn", "#gpBtn2"].forEach(function (id) {
+  var a = $(id);
+  if (!PLAY_URL) return;
+  a.href = PLAY_URL;
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.classList.remove("soon");
+  a.classList.add("live");
+  a.removeAttribute("aria-disabled");
+  a.querySelector("small").textContent = "Get it on";
+});
+
+function startDemo() {
+  // On phones the framed demo is small, so open the game full screen instead.
+  if (window.matchMedia("(max-width: 900px)").matches) {
+    location.href = "play/";
+    return;
+  }
+  var screen = $("#screen");
+  if (!screen.querySelector("iframe")) {
+    var f = document.createElement("iframe");
+    f.src = "play/";
+    f.title = "Memory Match";
+    f.allow = "autoplay; fullscreen";
+    screen.innerHTML = "";
+    screen.appendChild(f);
+  }
+  screen.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+$("#poster").addEventListener("click", startDemo);
+// "Play in browser" links open the full-screen game in a new tab (plain links).
 </script>
 <script defer src="/stats.js"></script>
 </body>

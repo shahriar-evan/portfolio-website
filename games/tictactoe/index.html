@@ -2,119 +2,287 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Tic-Tac-Toe AI · Three games painted on a red floor</title>
-<meta name="description" content="Classic, Vanishing and Ultimate tic-tac-toe on a red Bengali floor with alpona. Play three strengths of AI or a friend, with hints and undo.">
-<meta name="theme-color" content="#8f2318">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tic-Tac-Toe AI · Three games on a red alpona floor</title>
+<meta name="description" content="Tic-Tac-Toe AI has three games in one: Classic, Vanishing and Ultimate, against an AI or a friend. Play it in your browser; coming soon on Google Play.">
+<meta name="theme-color" content="#060608">
+<link rel="canonical" href="https://shahriarevan.com/games/tictactoe/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shahriarevan.com/games/tictactoe/">
+<meta property="og:title" content="Tic-Tac-Toe AI">
+<meta property="og:description" content="Tic-Tac-Toe AI has three games in one: Classic, Vanishing and Ultimate, against an AI or a friend. Play it in your browser; coming soon on Google Play.">
+<meta property="og:image" content="https://shahriarevan.com/games/tictactoe/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Cabin:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
-:root{--fl:#96271b;--rice:#fff6e4;--hal:#ffc62e;--ink:#3b0b06;--b:min(66dvh,46vw,600px);--h:"Caveat Brush",cursive}
-html{background:#96271b}
-body{min-height:100dvh;color:var(--rice);font:500 17px/1.5 "Cabin",system-ui,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent;background:radial-gradient(90% 75% at 68% 40%,#b53a27,transparent 70%),radial-gradient(60% 50% at 10% 100%,#741a10,transparent),#96271b}
-button,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none}:focus-visible{outline:3px solid var(--hal);outline-offset:3px;border-radius:10px}
-main{min-height:100dvh;display:grid;grid-template-columns:minmax(290px,360px) 1fr;align-items:center;gap:60px;padding:28px clamp(18px,4.5vw,72px);max-width:1500px;margin:auto}
-.side{position:relative;z-index:2;display:grid;gap:22px;justify-items:start}
-.home{text-decoration:underline;text-underline-offset:5px;color:#ffdccb}
-h1{font:400 clamp(3.8rem,7vw,6.2rem)/.78 var(--h);letter-spacing:-.01em}
-.ab{max-width:25ch;font-size:1.1rem;color:#ffe6d6;min-height:3em}
-.g{display:flex;flex-wrap:wrap;gap:4px 20px}.g button{font:400 1.55rem/1.35 var(--h);padding:2px 2px 5px;color:#ffc9b3;position:relative}.g button:hover{color:var(--rice)}
-.g button[aria-pressed=true]{color:var(--hal)}.g button[aria-pressed=true]:after{content:"";position:absolute;left:-3px;right:-3px;bottom:0;height:5px;border-radius:50% 40% 60% 30%;background:var(--hal);transform:rotate(-1deg)}
-.tl{display:flex;gap:30px}.tl div{min-width:62px}.tl span{display:block;color:#ffdccb}.tl svg{height:34px;display:block;overflow:visible}.tl b{font:400 1.7rem/34px var(--h)}
-.act{display:flex;gap:9px;flex-wrap:wrap}.act button{padding:8px 16px;border-radius:9px;background:rgba(59,11,6,.42);font-weight:600}.act button:hover{background:rgba(59,11,6,.7)}.act button:disabled{opacity:.45;cursor:default}
-main{position:relative}.by{position:absolute;left:clamp(18px,4.5vw,72px);bottom:4px;font-size:15px;line-height:20px}
-.act .pri{background:var(--rice);color:var(--ink);font-weight:700}.act .pri:hover{background:#fff}
-.play{position:relative;display:grid;justify-items:center;gap:0}
-#al{position:absolute;width:calc(var(--b)*1.72);left:50%;top:calc(var(--b)/2);transform:translate(-50%,-50%);pointer-events:none;opacity:.94}
-#al .rot{transform-origin:0 0;animation:sp 240s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-#bd{position:relative;z-index:1;width:var(--b);height:var(--b);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
-.gl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.gl path,.mk path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.q{position:relative;display:block;min-width:0;min-height:0;border-radius:14px;transition:background .15s}
-.q:not(.t):not([aria-disabled=true]):hover{background:rgba(255,246,228,.15)}.q[aria-disabled=true]{cursor:default}
-.mk{position:absolute;inset:9%;width:82%;height:82%;overflow:visible;pointer-events:none}.mk path{stroke-width:13;stroke-dasharray:1;stroke-dashoffset:0}
-.X path{stroke:var(--hal)}.O path{stroke:var(--rice)}.new path{animation:dr .3s ease-out both}.new path+path{animation-delay:.2s}@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.fade{opacity:.36}.hint{background:rgba(255,198,46,.34)!important;animation:hb .8s 3 alternate}@keyframes hb{to{background:rgba(255,198,46,.08)}}
-.sb{position:relative;margin:5%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);border-radius:12px;transition:background .25s,opacity .25s}.sb.can{background:rgba(255,246,228,.15)}.sb.off{opacity:.62}.sb.w{opacity:1}.sb.w .q,.sb.w>.gl{opacity:.2}.sb>.mk{inset:4%;width:92%;height:92%}.sb .q{border-radius:6px}.sb .mk path{stroke-width:16}.sb>.mk path{stroke-width:12}
-#wl{z-index:3}#wl path{stroke:var(--ink);stroke-width:2.6;opacity:.88;stroke-dasharray:1;animation:dr .5s .15s both}
-#st{position:relative;z-index:2;font:400 clamp(1.7rem,3vw,2.4rem)/1.1 var(--h);margin-top:18px;padding:5px 20px 8px;background:#8a2116;border-radius:20px;text-align:center;min-height:1.6em}
-@media(max-width:860px){:root{--b:min(88vw,46dvh,520px)}main{grid-template-columns:1fr;gap:16px;padding:16px 18px calc(28px + env(safe-area-inset-bottom));align-content:start}.side{display:contents}h1{font-size:3.5rem;order:1}h1 br{display:none}.home{order:0;justify-self:start}.ab{order:2;min-height:0;max-width:none;font-size:1rem;margin-top:-4px}.play{order:3;margin:calc(var(--b)*.14) 0 calc(var(--b)*.1)}.md{order:4}.op{order:5}.tl{order:6}.act{order:7}#st{margin-top:12px}.home,h1,.ab,.g,.tl,.act{position:relative;z-index:2}#al{width:calc(var(--b)*1.52)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-width:860px){.by{position:static;order:9}}
+:root{--bg:#060608;--tx:#eeebe6;--mu:#97919d;--dim:#5f5a66;--ac:#ef4444;--ac2:#a78bfa;--chalk:#ffc62e;--gold:#ffc62e;--ln:rgba(255,255,255,.09);--ln2:rgba(255,255,255,.18);--card:rgba(17,15,21,.85)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 "Manrope",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.mono{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:1px solid var(--ac);outline-offset:3px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;backdrop-filter:blur(12px);background:rgba(6,6,8,.72);border-bottom:1px solid var(--ln)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.bar a{color:var(--mu);transition:color .2s}.bar a:hover{color:var(--tx)}
+.logo{font-family:"Archivo";font-weight:800;font-size:1.35rem;color:var(--tx)!important;letter-spacing:-.02em}
+.logo b{color:var(--ac)}
+
+/* hero */
+.hero{position:relative;padding:72px 0 56px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(60% 50% at 70% 40%,rgba(214,74,48,.17),transparent 70%),radial-gradient(40% 40% at 10% 10%,rgba(255,198,46,.09),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.kicker{display:inline-flex;gap:10px;align-items:center;padding:8px 16px;border:1px solid var(--ln2);border-radius:999px;color:var(--mu)}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--ac);display:inline-block}
+h1{font-family:"Archivo";font-stretch:112%;font-weight:850;font-size:clamp(2.9rem,8vw,6rem);line-height:.88;letter-spacing:-.035em;text-transform:uppercase;margin:22px 0 22px}
+h1 span{color:transparent;-webkit-text-stroke:1.5px var(--tx)}
+.lead{font-size:1.15rem;color:var(--mu);max-width:520px}
+.lead strong{color:var(--tx);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0 22px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;border:1px solid var(--tx);background:var(--tx);color:var(--bg);font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+.pill:hover{background:transparent;color:var(--tx)}
+.pill.ghost{background:transparent;color:var(--tx);border-color:var(--ln2)}
+.pill.ghost:hover{border-color:var(--tx)}
+.gp{display:inline-flex;align-items:center;gap:12px;padding:10px 22px 10px 18px;border-radius:14px;border:1px solid var(--ln2);background:#000;color:var(--tx);min-height:52px}
+.gp i{font-size:1.6rem;color:var(--chalk)}
+.gp small{display:block;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);line-height:1.2}
+.gp b{display:block;font-family:"Archivo";font-weight:700;font-size:1.05rem;line-height:1.2}
+.gp.soon{cursor:default;opacity:.8}
+.gp.live:hover{border-color:var(--tx)}
+.meta{display:flex;flex-wrap:wrap;gap:18px;color:var(--dim)}
+.meta span{display:flex;gap:8px;align-items:center}
+.meta i{color:var(--mu)}
+
+/* phone with live demo */
+.phone{justify-self:center;width:min(340px,100%);aspect-ratio:9/19;border-radius:44px;padding:12px;background:linear-gradient(160deg,#2a2730,#0d0c10);border:1px solid var(--ln2);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 6px rgba(255,255,255,.02)}
+.screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#0d0c10}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.poster{position:absolute;inset:0;background:url(img/0.webp) center/cover;display:grid;place-items:center;cursor:pointer}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,6,8,.12),rgba(6,6,8,.42))}
+.poster button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;background:none;border:0;color:var(--tx);cursor:pointer}
+.poster .play{width:78px;height:78px;border-radius:50%;background:var(--tx);color:var(--bg);display:grid;place-items:center;font-size:1.6rem;box-shadow:0 0 0 10px rgba(238,235,230,.15);transition:transform .2s}
+.poster .mono{padding:7px 14px;border-radius:999px;background:rgba(6,6,8,.82)}
+.poster:hover .play{transform:scale(1.07)}
+.phone-note{text-align:center;color:var(--dim);margin-top:14px}
+.phone-note a{color:var(--mu);text-decoration:underline;text-underline-offset:3px}
+
+/* sections */
+section{padding:72px 0;border-top:1px solid var(--ln)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.sh .mono{color:var(--ac2)}
+h2{font-family:"Archivo";font-stretch:108%;font-weight:800;font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:-.03em;line-height:1;margin-top:10px}
+.sh p{color:var(--mu);max-width:420px}
+
+.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.shots img{flex:0 0 auto;width:220px;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:22px;border:1px solid var(--ln2);scroll-snap-align:start}
+
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.f{padding:26px;border:1px solid var(--ln);border-radius:22px;background:var(--card)}
+.f i{font-size:1.2rem;color:var(--chalk);width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(214,74,48,.1);margin-bottom:18px}
+.f h3{font-family:"Archivo";font-weight:700;font-size:1.15rem;margin-bottom:6px}
+.f p{color:var(--mu);font-size:.95rem}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.st{padding:26px;border-radius:22px;border:1px dashed var(--ln2)}
+.st::before{counter-increment:s;content:"0" counter(s);font-family:"JetBrains Mono";color:var(--gold);font-size:.8rem;letter-spacing:.14em}
+.st h3{font-family:"Archivo";font-weight:700;margin:10px 0 6px}
+.st p{color:var(--mu);font-size:.95rem}
+
+.tech{display:flex;flex-wrap:wrap;gap:10px}
+.tech span{padding:9px 14px;border:1px solid var(--ln2);border-radius:10px;font-family:"JetBrains Mono";font-size:.78rem;color:var(--mu)}
+
+.final{text-align:center}
+.final h2{margin:10px auto 14px;max-width:700px}
+.final p{color:var(--mu);margin-bottom:28px}
+.final .cta{justify-content:center}
+
+footer{border-top:1px solid var(--ln);padding:28px 0;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer a{color:var(--mu)}footer a:hover{color:var(--tx)}
+
+@media (max-width:900px){
+  .hero{padding-top:48px}
+  .hero .wrap{grid-template-columns:1fr;gap:44px}
+  .feat,.steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .feat,.steps{grid-template-columns:1fr}
+  .shots img{width:180px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rg" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4.5"/></filter></svg>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="/">Evan<b>.</b></a>
+    <a class="mono" href="/#games">← All games</a>
+  </div>
+</header>
+
 <main>
-<div class="side"><a class="home" href="../../#games">Back to portfolio</a><h1>Tic <br>Tac <br>Toe</h1><p class="ab" id="ab"></p>
-<div class="g md" id="vr" role="group" aria-label="Game"></div><div class="g op" id="op" role="group" aria-label="Opponent"></div>
-<div class="tl" id="tl"></div>
-<div class="act"><button class="pri" id="nw" type="button">New round</button><button id="un" type="button">Undo</button><button id="hi" type="button">Hint</button><button id="cs" type="button">Clear score</button><button id="sd" type="button"></button></div></div>
-<div class="play"><svg id="al" viewBox="-300 -300 600 600" aria-hidden="true"></svg><div id="bd" role="group" aria-label="Board"></div><div id="st" role="status"></div></div>
-<p class="by">Designed and built by <a href="https://shahriarevan.com" style="color:inherit">Shahriar Nafiz Evan</a></p>
+<section class="hero" style="border-top:0">
+  <div class="wrap">
+    <div>
+      <span class="kicker mono"><i></i>Game 05 · Strategy</span>
+      <h1>Tic-Tac<br><span>Toe AI</span></h1>
+      <p class="lead"><strong>Three games on one red floor.</strong> Classic, Vanishing and Ultimate tic-tac-toe, against an AI or the friend beside you.</p>
+      <div class="cta">
+        <a class="pill" href="play/" target="_blank" rel="noopener" id="playBtn"><i class="fas fa-play"></i>Play in browser</a>
+        <a class="gp soon" id="gpBtn" aria-disabled="true">
+          <i class="fab fa-google-play"></i>
+          <span><small id="gpSmall">Coming soon on</small><b>Google Play</b></span>
+        </a>
+      </div>
+      <div class="meta mono">
+        <span><i class="fas fa-layer-group"></i>3 games in one</span>
+        <span><i class="fas fa-robot"></i>3 AI strengths</span>
+        <span><i class="fas fa-user-group"></i>Play a friend</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="phone">
+        <div class="screen" id="screen">
+          <div class="poster" id="poster">
+            <button type="button" aria-label="Play Tic-Tac-Toe AI here">
+              <span class="play"><i class="fas fa-play"></i></span>
+              <span class="mono">Tap to play</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <p class="phone-note mono">Plays in your browser · <a href="play/" target="_blank" rel="noopener">open full screen ↗</a></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="mono">// Screenshots</span><h2>See it in action</h2></div>
+      <p>The board is painted like alpona, rice paste on a red floor.</p>
+    </div>
+    <div class="shots">
+      <img src="img/1.webp" width="540" height="960" alt="Ultimate, with nine boards in one" loading="lazy">
+      <img src="img/2.webp" width="540" height="960" alt="Classic" loading="lazy">
+      <img src="img/3.webp" width="540" height="960" alt="Vanishing, where old marks fade" loading="lazy">
+      <img src="img/4.webp" width="540" height="960" alt="A win on the classic board" loading="lazy">
+      <img src="img/5.webp" width="540" height="960" alt="A hint for the next move" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="mono">// How to play</span><h2>Pick, place, win</h2></div>
+    </div>
+    <div class="steps">
+      <div class="st"><h3>Pick</h3><p>Choose Classic, Vanishing or Ultimate.</p></div>
+      <div class="st"><h3>Place</h3><p>Put your mark down. In Ultimate, your square decides the next board.</p></div>
+      <div class="st"><h3>Win</h3><p>Three in a row takes it. The next round starts with one tap.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="mono">// Features</span><h2>Harder than it looks</h2></div>
+    </div>
+    <div class="feat">
+      <div class="f"><i class="fas fa-robot"></i><h3>Three AI strengths</h3><p>The hard one looks ahead before every move. On Classic, a draw is a good result.</p></div>
+      <div class="f"><i class="fas fa-hourglass-half"></i><h3>Vanishing</h3><p>Only three marks each. The oldest fades when you place a fourth.</p></div>
+      <div class="f"><i class="fas fa-table-cells"></i><h3>Ultimate</h3><p>Nine small boards make one big one.</p></div>
+      <div class="f"><i class="fas fa-user-group"></i><h3>Two players</h3><p>Pass the phone, or share the keyboard.</p></div>
+      <div class="f"><i class="fas fa-lightbulb"></i><h3>Hints</h3><p>Ask for the best move when you are stuck.</p></div>
+      <div class="f"><i class="fas fa-rotate-left"></i><h3>Undo</h3><p>Take a move back and try another plan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="mono">// Built with</span><h2>Under the hood</h2></div>
+      
+    </div>
+    <div class="tech">
+      <span>JavaScript</span><span>Alpha-beta AI</span><span>SVG</span><span>Web Audio</span>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <span class="mono" style="color:var(--ac2)">// Ready?</span>
+    <h2>Your move first.</h2>
+    <p>Play it now in your browser. The app is coming to Google Play.</p>
+    <div class="cta">
+      <a class="pill" href="play/" target="_blank" rel="noopener" id="playBtn2"><i class="fas fa-play"></i>Play in browser</a>
+      <a class="gp soon" id="gpBtn2" aria-disabled="true">
+        <i class="fab fa-google-play"></i>
+        <span><small class="gpSmall">Coming soon on</small><b>Google Play</b></span>
+      </a>
+    </div>
+  </div>
+</section>
 </main>
+
+<footer>
+  <div class="wrap mono">
+    <span>Designed and built by Shahriar Nafiz Evan</span>
+    <span><a href="/#message">Send a message</a> · <a href="/">Portfolio</a></span>
+  </div>
+</footer>
+
 <script>
-"use strict";
-/* ---------- rules and AI (no page access, so it can be tested alone) ---------- */
-const T3=(()=>{
-const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],INF=1e9;
-const line=(b,o=0)=>{for(const l of L){const a=b[o+l[0]];if((a==='X'||a==='O')&&a===b[o+l[1]]&&a===b[o+l[2]])return l}return null};
-const fresh=(v,t='X')=>({v,t,b:Array(v==='ultimate'?81:9).fill(''),q:{X:[],O:[]},m:Array(9).fill(''),go:-1,win:'',line:null,n:0});
-function moves(s){if(s.win)return[];const r=[];if(s.v!=='ultimate'){for(let i=0;i<9;i++)if(!s.b[i])r.push(i);return r}for(let g=0;g<9;g++){if(s.m[g]||s.go>=0&&g!==s.go)continue;for(let c=0;c<9;c++)if(!s.b[g*9+c])r.push(g*9+c)}return r}
-function play(s,i){const p=s.t,n={v:s.v,t:p==='X'?'O':'X',b:s.b.slice(),q:s.q,m:s.m,go:-1,win:'',line:null,n:s.n+1,last:i};n.b[i]=p;
- if(s.v==='endless'){const k=[...s.q[p],i];if(k.length>3)n.b[k.shift()]='';n.q={...s.q,[p]:k}}
- if(s.v==='ultimate'){const g=i/9|0,c=i%9;let e=false;if(line(n.b,g*9)){n.m=s.m.slice();n.m[g]=p;e=true}else{e=true;for(let k=0;k<9;k++)if(!n.b[g*9+k]){e=false;break}if(e){n.m=s.m.slice();n.m[g]='D'}}n.go=n.m[c]?-1:c;const l=e&&line(n.m);if(l){n.win=p;n.line=l}else if(n.m.every(Boolean))n.win='D'}
- else{const l=line(n.b);if(l){n.win=p;n.line=l}else if(!n.b.includes(''))n.win='D'}return n}
-const ln=(b,o,me,w)=>{let t=0;for(const l of L){let a=0,z=0,d=0;for(const k of l){const c=b[o+k];if(c===me)a++;else if(c==='D')d=1;else if(c)z++}if(d||a&&z)continue;t+=(a===2?5:a)-(z===2?5:z)}return t*w};
-function score(s){const me=s.t;if(s.v!=='ultimate')return ln(s.b,0,me,1);let t=ln(s.m,0,me,60);for(let g=0;g<9;g++){const w=g===4?1.5:g%2?1:1.25;if(s.m[g]===me)t+=45*w;else if(s.m[g]==='X'||s.m[g]==='O')t-=45*w;else if(!s.m[g])t+=ln(s.b,g*9,me,w*1.6)}if(s.go<0)t+=8;return t}
-const ord=(s,ms)=>s.v==='ultimate'?ms:ms.slice().sort((a,b)=>(b===4)-(a===4)||a%2-b%2);
-function nega(s,d,a,z,end){if(s.win)return s.win==='D'?0:-(1e6+d);if(!d)return score(s);if(end&&Date.now()>end)throw 0;let best=-INF;for(const i of ord(s,moves(s))){const r=-nega(play(s,i),d-1,-z,-a,end);if(r>best)best=r;if(r>a)a=r;if(a>=z)break}return best}
-function rank(s,d,end){return moves(s).map(i=>[i,-nega(play(s,i),d-1,-INF,INF,end)]).sort((a,b)=>b[1]-a[1])}
-function think(s,lv='hard',rnd=Math.random,ms=420){const all=moves(s);if(!all.length)return-1;
- if(lv==='easy'&&rnd()<.55||lv==='medium'&&rnd()<.14)return all[rnd()*all.length|0];
- let r;if(lv!=='hard')r=rank(s,lv==='easy'?1:2);else if(s.v==='classic')r=rank(s,9);else if(s.v==='endless')r=rank(s,7);
- else{const end=Date.now()+ms;r=rank(s,2);for(let d=3;d<9;d++){try{const o=r.map(x=>x[0]),q=[];let a=-INF;for(const i of o){const v=-nega(play(s,i),d-1,-INF,-a+1,end);q.push([i,v]);if(v>a)a=v}r=q.sort((x,y)=>y[1]-x[1]);if(Math.abs(r[0][1])>=1e6)break}catch(e){break}}}
- const top=r.filter(x=>x[1]===r[0][1]);return top[rnd()*top.length|0][0]}
-return{fresh,moves,play,think,line}})();
-if(typeof module!=='undefined')module.exports=T3;
-</script>
-<script>
-"use strict";
-const $=s=>document.querySelector(s),V={classic:['Classic','Three in a row on nine squares. On Hard the AI never loses.'],endless:['Vanishing','You only ever have three marks. Place a fourth and your oldest one fades away, so nobody draws.'],ultimate:['Ultimate','Nine boards in one. The square you pick decides which board your opponent must play in.']},P={easy:'Easy',medium:'Medium',hard:'Hard',friend:'A friend'};
-let sv={v:'classic',op:'medium',sc:{},mute:false};try{Object.assign(sv,JSON.parse(localStorage.getItem('ttt-2'))||{})}catch(e){}if(!V[sv.v])sv.v='classic';if(!P[sv.op])sv.op='medium';if(!sv.sc||typeof sv.sc!=='object')sv.sc={};
-const DEMO=location.search==='?demo',save=()=>{if(DEMO)return;try{localStorage.setItem('ttt-2',JSON.stringify(sv))}catch(e){}},ai=()=>sv.op!=='friend',sc=()=>sv.sc[sv.v+sv.op]=sv.sc[sv.v+sv.op]||{X:0,O:0,D:0};
-let s,hist,first='X',tm,hint=-1,ac;
-const tone=(f,l,v=.12,d=0)=>{if(sv.mute)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+d,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.7,t+l);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+l);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+l)}catch(e){}};
-const mark=(m,c='')=>`<svg class="mk ${m} ${c}" viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#rg)">${m==='X'?'<path pathLength="1" d="M17 15Q46 44 84 86"/><path pathLength="1" d="M85 17Q54 48 15 83"/>':'<path pathLength="1" d="M56 13C26 8 9 34 13 57C18 84 48 94 70 83C94 70 94 34 74 20C66 14 58 13 50 14"/>'}</g></svg>`;
-const grid=(w,c='#fff6e4')=>`<svg class="gl" viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#rg2)" stroke="${c}" stroke-width="${w}"><path d="M33.6 2Q32.6 40 33.4 98"/><path d="M66.4 3Q67.4 55 66.5 97"/><path d="M2 33.2Q50 34.3 98 33.1"/><path d="M3 66.7Q42 65.7 97 66.6"/></g></svg>`;
-/* alpona: rings of petals painted around the board */
-{const ring=(n,f)=>Array.from({length:n},(_,i)=>`<g transform="rotate(${i*360/n})">${f(i)}</g>`).join('');
-$('#al').innerHTML=`<g class="rot" fill="none" stroke="#fff6e4" stroke-linecap="round" stroke-linejoin="round" filter="url(#rg)">
-<circle r="233" stroke-width="3"/><circle r="240" stroke-width="1.4"/>
-${ring(24,i=>`<path d="M0 -243C-17 -252 -19 -270 0 -291C19 -270 17 -252 0 -243Z" ${i%2?'fill="#ffc62e" stroke="#ffc62e"':'fill="#fff6e4"'} stroke-width="2"/><path d="M0 -250Q0 -266 0 -277" stroke="#96271b" stroke-width="2.4"/><circle cx="0" cy="-296" r="2.6" fill="#fff6e4" stroke="none" transform="rotate(7.5)"/><path d="M-9 -243Q0 -256 9 -243" transform="rotate(7.5)" stroke-width="2.4"/>`)}
-${ring(48,()=>'<circle cx="0" cy="-226" r="2.3" fill="#fff6e4" stroke="none"/>')}</g>
-<g fill="none" stroke="#fff6e4" stroke-linecap="round" filter="url(#rg)">${ring(4,()=>'<path d="M0 -176C-30 -178 -40 -196 -26 -208C-14 -217 -3 -206 -10 -198M0 -176C30 -178 40 -196 26 -208C14 -217 3 -206 10 -198" stroke-width="3.4"/><path d="M0 -180C-9 -192 -7 -204 0 -216C7 -204 9 -192 0 -180Z" fill="#ffc62e" stroke="none"/><path d="M-44 -180Q-62 -186 -78 -176M44 -180Q62 -186 78 -176" stroke-width="3"/><circle cx="-88" cy="-174" r="3" fill="#fff6e4" stroke="none"/><circle cx="88" cy="-174" r="3" fill="#fff6e4" stroke="none"/>')}</g>`}
-const f2=document.querySelector('#rg').cloneNode(true);f2.id='rg2';f2.querySelector('feTurbulence').setAttribute('baseFrequency','.09');f2.querySelector('feDisplacementMap').setAttribute('scale','1.3');document.querySelector('#rg').after(f2);
-function tally(n,c){if(n>10)return`<b style="color:${c}">${n}</b>`;let d='';for(let i=0;i<n;i++){const g=(i/5|0)*46,k=i%5;d+=k===4?`M${g-3} 27L${g+31} 7`:`M${g+k*8+2} 4L${g+k*8+1} 31`}return n?`<svg viewBox="-4 0 92 34" aria-hidden="true"><path d="${d}" stroke="${c}" stroke-width="3.6" stroke-linecap="round" fill="none"/></svg>`:'<b>0</b>'}
-function side(){$('#ab').textContent=V[sv.v][1];$('#vr').innerHTML=Object.keys(V).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===sv.v}">${V[k][0]}</button>`).join('');$('#op').innerHTML=Object.keys(P).map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===sv.op}">${P[k]}</button>`).join('');const c=sc();$('#tl').innerHTML=[[c.X,ai()?'You':'Yellow','#ffc62e'],[c.O,ai()?'AI':'White','#fff6e4'],[c.D,'Draws','#ffb399']].map(x=>`<div aria-label="${x[1]}: ${x[0]}"><span>${x[1]}</span>${tally(x[0],x[2])}</div>`).join('');$('#sd').textContent=sv.mute?'Sound off':'Sound on'}
-const mine=()=>!s.win&&(!ai()||s.t==='X');
-function draw(nw=-1){const ok=new Set(mine()?T3.moves(s):[]),old=s.v==='endless'&&!s.win&&s.q[s.t].length===3?s.q[s.t][0]:-1;
- const cell=i=>`<button class="q ${s.b[i]?'t':''} ${i===hint?'hint':''}" type="button" data-i="${i}" aria-disabled="${!ok.has(i)}" aria-label="${s.v==='ultimate'?`Board ${(i/9|0)+1}, square ${i%9+1}`:`Square ${i+1}`}, ${s.b[i]||'empty'}">${s.b[i]?mark(s.b[i],(i===nw?'new ':'')+(i===old?'fade':'')):''}</button>`;
- let h=grid(s.v==='ultimate'?1.7:2.1);if(s.v==='ultimate')for(let g=0;g<9;g++){const can=!s.win&&!s.m[g]&&(s.go<0||s.go===g),w=/[XO]/.test(s.m[g]);h+=`<div class="sb ${can?'can':'off'} ${s.m[g]?'w':''}">${grid(1.8,'#ffcdb5')}${Array.from({length:9},(_,c)=>cell(g*9+c)).join('')}${w?mark(s.m[g],nw>=0&&(nw/9|0)===g?'new':''):''}</div>`}else for(let i=0;i<9;i++)h+=cell(i);
- if(s.line){const a=s.line[0],b=s.line[2],c=k=>[k%3*33.3+16.7,(k/3|0)*33.3+16.7],[x,y]=c(a),[u,v]=c(b),e=.16;h+=`<svg class="gl" id="wl" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M${x-(u-x)*e} ${y-(v-y)*e}L${u+(u-x)*e} ${v+(v-y)*e}"/></svg>`}
- $('#bd').innerHTML=h;$('#st').textContent=s.win?s.win==='D'?'Nobody wins this one':ai()?s.win==='X'?'You win!':'The AI wins':(s.win==='X'?'Yellow':'White')+' wins!':ai()?s.t==='X'?s.v==='ultimate'&&s.go<0&&s.n?'Your turn, any open board':'Your turn':'The AI is thinking':(s.t==='X'?'Yellow':'White')+' to play';
- $('#un').disabled=!hist.length||!!s.win||ai()&&s.t==='O'||ai()&&hist.length<2;$('#hi').disabled=!mine()}
-function go(i){hint=-1;hist.push(s);const p=s.t;s=T3.play(s,i);tone(p==='X'?330:247,.12);draw(i);if(s.win){sc()[s.win]++;save();side();const w=s.win==='D'?[330,294]:ai()&&s.win==='O'?[330,277,220]:[392,494,587,784];w.forEach((f,k)=>tone(f,.3,.1,.25+k*.12));return}bot()}
-function bot(){clearTimeout(tm);if(ai()&&s.t==='O'&&!s.win)tm=setTimeout(()=>go(T3.think(s,sv.op)),480)}
-function round(sw){clearTimeout(tm);hint=-1;hist=[];if(sw)first=first==='X'?'O':'X';s=T3.fresh(sv.v,first);side();draw();bot()}
-$('#bd').onclick=e=>{const q=e.target.closest('.q');if(!q)return;if(s.win)return round(1);if(q.getAttribute('aria-disabled')==='true')return;const i=q.dataset.i;go(+i);$(`#bd [data-i="${i}"]`).focus({preventScroll:true})};
-$('#bd').onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key],q=e.target.closest('.q');if(!d||!q)return;e.preventDefault();const i=+q.dataset.i,u=s.v==='ultimate',n=u?9:3,x=u?(i/9|0)%3*3+i%3:i%3,y=u?(i/27|0)*3+(i%9/3|0):i/3|0,X=x+d[0],Y=y+d[1];if(X<0||Y<0||X>=n||Y>=n)return;$(`#bd [data-i="${u?((Y/3|0)*3+(X/3|0))*9+Y%3*3+X%3:Y*3+X}"]`).focus()};
-$('#vr').onclick=e=>{const k=e.target.dataset.k;if(!k)return;sv.v=k;first='X';save();round();$(`#vr [data-k="${k}"]`).focus()};$('#op').onclick=e=>{const k=e.target.dataset.k;if(!k)return;sv.op=k;first='X';save();round();$(`#op [data-k="${k}"]`).focus()};
-$('#nw').onclick=()=>round(1);$('#cs').onclick=()=>{delete sv.sc[sv.v+sv.op];save();side()};$('#sd').onclick=()=>{sv.mute=!sv.mute;save();side()};
-$('#un').onclick=()=>{hint=-1;s=hist.pop();if(ai()&&hist.length&&s.t==='O')s=hist.pop();draw()};$('#hi').onclick=()=>{hint=T3.think(s,'hard');draw()};
-round();if(DEMO){sv={v:'ultimate',op:'friend',sc:{ultimatefriend:{X:4,O:2,D:1}},mute:true};let k=5;const rnd=()=>(k=(k*16807)%2147483647)/2147483647;do{round();for(let i=0;i<34&&!s.win;i++)s=T3.play(s,T3.think(s,'easy',rnd))}while(s.win||s.m.filter(m=>/[XO]/.test(m)).length<3);draw()}
+// When the game is live on Google Play, set this to its store URL: the buttons switch on automatically.
+var PLAY_URL = "";
+
+var $ = function (s) { return document.querySelector(s); };
+
+["#gpBtn", "#gpBtn2"].forEach(function (id) {
+  var a = $(id);
+  if (!PLAY_URL) return;
+  a.href = PLAY_URL;
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.classList.remove("soon");
+  a.classList.add("live");
+  a.removeAttribute("aria-disabled");
+  a.querySelector("small").textContent = "Get it on";
+});
+
+function startDemo() {
+  // On phones the framed demo is small, so open the game full screen instead.
+  if (window.matchMedia("(max-width: 900px)").matches) {
+    location.href = "play/";
+    return;
+  }
+  var screen = $("#screen");
+  if (!screen.querySelector("iframe")) {
+    var f = document.createElement("iframe");
+    f.src = "play/";
+    f.title = "Tic-Tac-Toe AI";
+    f.allow = "autoplay; fullscreen";
+    screen.innerHTML = "";
+    screen.appendChild(f);
+  }
+  screen.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+$("#poster").addEventListener("click", startDemo);
+// "Play in browser" links open the full-screen game in a new tab (plain links).
 </script>
 <script defer src="/stats.js"></script>
 </body>

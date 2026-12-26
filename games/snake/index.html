@@ -1,49 +1,289 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Snake · A hungry snake in a Bengal scroll painting</title>
-  <meta name="description" content="Snake, painted like a Bengal patachitra scroll. Four ways to play, five fruits with their own effects, and six snakes to unlock. Works offline.">
-  <meta name="theme-color" content="#0b5f59">
-  <link rel="canonical" href="https://shahriarevan.com/games/snake/">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Karla:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snake · A hungry snake in a scroll painting</title>
+<meta name="description" content="Snake, painted like a Bengal patachitra scroll. Four ways to play, five fruits and six snakes to unlock. Play it in your browser; coming soon on Google Play.">
+<meta name="theme-color" content="#060608">
+<link rel="canonical" href="https://shahriarevan.com/games/snake/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shahriarevan.com/games/snake/">
+<meta property="og:title" content="Snake">
+<meta property="og:description" content="Snake, painted like a Bengal patachitra scroll. Four ways to play, five fruits and six snakes to unlock. Play it in your browser; coming soon on Google Play.">
+<meta property="og:image" content="https://shahriarevan.com/games/snake/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--bg:#060608;--tx:#eeebe6;--mu:#97919d;--dim:#5f5a66;--ac:#ef4444;--ac2:#a78bfa;--chalk:#ffc61a;--gold:#ffc61a;--ln:rgba(255,255,255,.09);--ln2:rgba(255,255,255,.18);--card:rgba(17,15,21,.85)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 "Manrope",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.mono{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:1px solid var(--ac);outline-offset:3px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;backdrop-filter:blur(12px);background:rgba(6,6,8,.72);border-bottom:1px solid var(--ln)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.bar a{color:var(--mu);transition:color .2s}.bar a:hover{color:var(--tx)}
+.logo{font-family:"Archivo";font-weight:800;font-size:1.35rem;color:var(--tx)!important;letter-spacing:-.02em}
+.logo b{color:var(--ac)}
+
+/* hero */
+.hero{position:relative;padding:72px 0 56px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(60% 50% at 70% 40%,rgba(41,190,175,.17),transparent 70%),radial-gradient(40% 40% at 10% 10%,rgba(216,50,31,.09),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.kicker{display:inline-flex;gap:10px;align-items:center;padding:8px 16px;border:1px solid var(--ln2);border-radius:999px;color:var(--mu)}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--ac);display:inline-block}
+h1{font-family:"Archivo";font-stretch:112%;font-weight:850;font-size:clamp(3rem,8vw,6rem);line-height:.88;letter-spacing:-.035em;text-transform:uppercase;margin:22px 0 22px}
+h1 span{color:transparent;-webkit-text-stroke:1.5px var(--tx)}
+.lead{font-size:1.15rem;color:var(--mu);max-width:520px}
+.lead strong{color:var(--tx);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0 22px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;border:1px solid var(--tx);background:var(--tx);color:var(--bg);font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+.pill:hover{background:transparent;color:var(--tx)}
+.pill.ghost{background:transparent;color:var(--tx);border-color:var(--ln2)}
+.pill.ghost:hover{border-color:var(--tx)}
+.gp{display:inline-flex;align-items:center;gap:12px;padding:10px 22px 10px 18px;border-radius:14px;border:1px solid var(--ln2);background:#000;color:var(--tx);min-height:52px}
+.gp i{font-size:1.6rem;color:var(--chalk)}
+.gp small{display:block;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);line-height:1.2}
+.gp b{display:block;font-family:"Archivo";font-weight:700;font-size:1.05rem;line-height:1.2}
+.gp.soon{cursor:default;opacity:.8}
+.gp.live:hover{border-color:var(--tx)}
+.meta{display:flex;flex-wrap:wrap;gap:18px;color:var(--dim)}
+.meta span{display:flex;gap:8px;align-items:center}
+.meta i{color:var(--mu)}
+
+/* phone with live demo */
+.phone{justify-self:center;width:min(340px,100%);aspect-ratio:9/19;border-radius:44px;padding:12px;background:linear-gradient(160deg,#2a2730,#0d0c10);border:1px solid var(--ln2);box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 6px rgba(255,255,255,.02)}
+.screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#0d0c10}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.poster{position:absolute;inset:0;background:url(img/0.webp) center/cover;display:grid;place-items:center;cursor:pointer}
+.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,6,8,.12),rgba(6,6,8,.42))}
+.poster button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;background:none;border:0;color:var(--tx);cursor:pointer}
+.poster .play{width:78px;height:78px;border-radius:50%;background:var(--tx);color:var(--bg);display:grid;place-items:center;font-size:1.6rem;box-shadow:0 0 0 10px rgba(238,235,230,.15);transition:transform .2s}
+.poster .mono{padding:7px 14px;border-radius:999px;background:rgba(6,6,8,.82)}
+.poster:hover .play{transform:scale(1.07)}
+.phone-note{text-align:center;color:var(--dim);margin-top:14px}
+.phone-note a{color:var(--mu);text-decoration:underline;text-underline-offset:3px}
+
+/* sections */
+section{padding:72px 0;border-top:1px solid var(--ln)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.sh .mono{color:var(--ac2)}
+h2{font-family:"Archivo";font-stretch:108%;font-weight:800;font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:-.03em;line-height:1;margin-top:10px}
+.sh p{color:var(--mu);max-width:420px}
+
+.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.shots img{flex:0 0 auto;width:220px;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:22px;border:1px solid var(--ln2);scroll-snap-align:start}
+
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.f{padding:26px;border:1px solid var(--ln);border-radius:22px;background:var(--card)}
+.f i{font-size:1.2rem;color:var(--chalk);width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(41,190,175,.1);margin-bottom:18px}
+.f h3{font-family:"Archivo";font-weight:700;font-size:1.15rem;margin-bottom:6px}
+.f p{color:var(--mu);font-size:.95rem}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.st{padding:26px;border-radius:22px;border:1px dashed var(--ln2)}
+.st::before{counter-increment:s;content:"0" counter(s);font-family:"JetBrains Mono";color:var(--gold);font-size:.8rem;letter-spacing:.14em}
+.st h3{font-family:"Archivo";font-weight:700;margin:10px 0 6px}
+.st p{color:var(--mu);font-size:.95rem}
+
+.tech{display:flex;flex-wrap:wrap;gap:10px}
+.tech span{padding:9px 14px;border:1px solid var(--ln2);border-radius:10px;font-family:"JetBrains Mono";font-size:.78rem;color:var(--mu)}
+
+.final{text-align:center}
+.final h2{margin:10px auto 14px;max-width:700px}
+.final p{color:var(--mu);margin-bottom:28px}
+.final .cta{justify-content:center}
+
+footer{border-top:1px solid var(--ln);padding:28px 0;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer a{color:var(--mu)}footer a:hover{color:var(--tx)}
+
+@media (max-width:900px){
+  .hero{padding-top:48px}
+  .hero .wrap{grid-template-columns:1fr;gap:44px}
+  .feat,.steps{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .feat,.steps{grid-template-columns:1fr}
+  .shots img{width:180px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
 <body>
-  <main>
-    <section class="stage">
-      <canvas id="game" tabindex="0" aria-label="Snake game field"></canvas>
-      <div id="toast" role="status"></div>
-      <div id="paused" hidden><strong>Paused</strong><button class="pri" id="resume" type="button">Carry on</button></div>
-    </section>
-    <section class="side">
-      <div id="menu">
-        <h1 id="title">Snake</h1>
-        <p id="lead">He is hungry, and the garden is full of fruit.</p>
-        <div id="modes" role="group" aria-label="How to play"></div>
-        <button class="pri big" id="play" type="button">Play</button>
-        <h2 id="skinTitle"></h2>
-        <div id="skins" role="group" aria-label="Snake"></div>
-        <p class="keys">Arrow keys, WASD or swipe to turn. Space to pause.</p>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="/">Evan<b>.</b></a>
+    <a class="mono" href="/#games">← All games</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="border-top:0">
+  <div class="wrap">
+    <div>
+      <span class="kicker mono"><i></i>Game 06 · Arcade</span>
+      <h1>Snake<br><span>Game</span></h1>
+      <p class="lead"><strong>He is hungry, and the garden is full of fruit.</strong> The old snake game, painted like a Bengal patachitra scroll.</p>
+      <div class="cta">
+        <a class="pill" href="play/" target="_blank" rel="noopener" id="playBtn"><i class="fas fa-play"></i>Play in browser</a>
+        <a class="gp soon" id="gpBtn" aria-disabled="true">
+          <i class="fab fa-google-play"></i>
+          <span><small id="gpSmall">Coming soon on</small><b>Google Play</b></span>
+        </a>
       </div>
-      <div id="hud" hidden>
-        <div class="score"><b id="score">0</b><span id="best"></span></div>
-        <div id="info"></div>
-        <div id="effect" hidden><span></span><i></i></div>
-        <ul id="fruit"></ul>
-        <div class="row"><button class="ghost" id="pause" type="button">Pause</button><button class="ghost" id="quit" type="button">End game</button></div>
+      <div class="meta mono">
+        <span><i class="fas fa-gamepad"></i>4 ways to play</span>
+        <span><i class="fas fa-lock-open"></i>6 snakes</span>
+        <span><i class="fas fa-wifi"></i>Works offline</span>
       </div>
-      <div class="row foot"><button class="ghost" id="sound" type="button"></button><a href="https://shahriarevan.com" rel="author">Built by Md. Shahriar Nafiz Evan</a></div>
-    </section>
-  </main>
-  <script src="logic.js"></script>
-  <script src="script.js"></script>
+    </div>
+
+    <div>
+      <div class="phone">
+        <div class="screen" id="screen">
+          <div class="poster" id="poster">
+            <button type="button" aria-label="Play Snake here">
+              <span class="play"><i class="fas fa-play"></i></span>
+              <span class="mono">Tap to play</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <p class="phone-note mono">Plays in your browser · <a href="play/" target="_blank" rel="noopener">open full screen ↗</a></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="mono">// Screenshots</span><h2>See it in action</h2></div>
+      <p>Thick ink lines, flat colour and a border of petals.</p>
+    </div>
+    <div class="shots">
+      <img src="img/1.webp" width="540" height="960" alt="The snake in the garden" loading="lazy">
+      <img src="img/2.webp" width="540" height="960" alt="River, where the edges join" loading="lazy">
+      <img src="img/3.webp" width="540" height="960" alt="Bamboo fences in the way" loading="lazy">
+      <img src="img/4.webp" width="540" height="960" alt="One minute against the clock" loading="lazy">
+      <img src="img/5.webp" width="540" height="960" alt="Four ways to play and six snakes" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="mono">// How to play</span><h2>Turn, eat, grow</h2></div>
+    </div>
+    <div class="steps">
+      <div class="st"><h3>Turn</h3><p>Swipe, or use the arrow keys.</p></div>
+      <div class="st"><h3>Eat</h3><p>Each fruit does something different. Eat fast for a combo.</p></div>
+      <div class="st"><h3>Grow</h3><p>Beat your best score to unlock the next snake.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="mono">// Features</span><h2>Same snake, new tricks</h2></div>
+    </div>
+    <div class="feat">
+      <div class="f"><i class="fas fa-apple-whole"></i><h3>Five fruits</h3><p>Chilli speeds him up for double points. Coconut slows him down. Lime makes him shorter.</p></div>
+      <div class="f"><i class="fas fa-water"></i><h3>River</h3><p>Leave on one side and come back on the other.</p></div>
+      <div class="f"><i class="fas fa-bars-staggered"></i><h3>Bamboo</h3><p>New fences grow after every eight fruits.</p></div>
+      <div class="f"><i class="fas fa-stopwatch"></i><h3>One minute</h3><p>Eat all you can in 60 seconds.</p></div>
+      <div class="f"><i class="fas fa-lock-open"></i><h3>Six snakes</h3><p>From Gokhra to the rarest one, each with its own pattern.</p></div>
+      <div class="f"><i class="fas fa-wifi"></i><h3>Works offline</h3><p>Open it once and it plays without a connection.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="mono">// Built with</span><h2>Under the hood</h2></div>
+      
+    </div>
+    <div class="tech">
+      <span>Canvas API</span><span>JavaScript</span><span>Service worker</span><span>Web Audio</span>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <span class="mono" style="color:var(--ac2)">// Ready?</span>
+    <h2>Mind the hedge.</h2>
+    <p>Play it now in your browser. The app is coming to Google Play.</p>
+    <div class="cta">
+      <a class="pill" href="play/" target="_blank" rel="noopener" id="playBtn2"><i class="fas fa-play"></i>Play in browser</a>
+      <a class="gp soon" id="gpBtn2" aria-disabled="true">
+        <i class="fab fa-google-play"></i>
+        <span><small class="gpSmall">Coming soon on</small><b>Google Play</b></span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap mono">
+    <span>Designed and built by Shahriar Nafiz Evan</span>
+    <span><a href="/#message">Send a message</a> · <a href="/">Portfolio</a></span>
+  </div>
+</footer>
+
+<script>
+// When the game is live on Google Play, set this to its store URL: the buttons switch on automatically.
+var PLAY_URL = "";
+
+var $ = function (s) { return document.querySelector(s); };
+
+["#gpBtn", "#gpBtn2"].forEach(function (id) {
+  var a = $(id);
+  if (!PLAY_URL) return;
+  a.href = PLAY_URL;
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.classList.remove("soon");
+  a.classList.add("live");
+  a.removeAttribute("aria-disabled");
+  a.querySelector("small").textContent = "Get it on";
+});
+
+function startDemo() {
+  // On phones the framed demo is small, so open the game full screen instead.
+  if (window.matchMedia("(max-width: 900px)").matches) {
+    location.href = "play/";
+    return;
+  }
+  var screen = $("#screen");
+  if (!screen.querySelector("iframe")) {
+    var f = document.createElement("iframe");
+    f.src = "play/";
+    f.title = "Snake";
+    f.allow = "autoplay; fullscreen";
+    screen.innerHTML = "";
+    screen.appendChild(f);
+  }
+  screen.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+$("#poster").addEventListener("click", startDemo);
+// "Play in browser" links open the full-screen game in a new tab (plain links).
+</script>
 <script defer src="/stats.js"></script>
 </body>
 </html>

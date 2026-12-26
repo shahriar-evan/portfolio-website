@@ -103,11 +103,31 @@
     },
     {
       "file": "snake",
-      "url": "https://shahriarevan.com/games/snake/?demo"
+      "url": "https://shahriarevan.com/games/snake/"
     },
     {
       "file": "rovercaster",
       "url": "https://shahriarevan.com/games/rover-caster/",
+      "wait": 3000
+    },
+    {
+      "file": "cricket",
+      "url": "https://shahriarevan.com/games/cricket/",
+      "wait": 3000
+    },
+    {
+      "file": "rickshaw-rush",
+      "url": "https://shahriarevan.com/games/rickshaw-rush/",
+      "wait": 3000
+    },
+    {
+      "file": "memory",
+      "url": "https://shahriarevan.com/games/memory/",
+      "wait": 3000
+    },
+    {
+      "file": "tictactoe",
+      "url": "https://shahriarevan.com/games/tictactoe/",
       "wait": 3000
     }
   ]
