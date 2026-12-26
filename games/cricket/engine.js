@@ -27,10 +27,10 @@ export const TYPES={
  off:[['Off break',80,90,0,-1.35],['Arm ball',90,98,-.1,.1],['Flighted',72,78,0,-1.7]],
  leg:[['Leg break',78,88,0,1.35],['Googly',78,86,0,-1.1],['Flighted',72,78,0,1.7]]};
 /** A ball aimed by the person. miss: 0 = perfect release, 1 = poor */
-export function aimBall(r,style,type,L,xb,miss,wear=0,pace=.5){
+export function aimBall(r,style,type,L,xb,miss,wear=0,pace=.5,mv=1){
  const t=TYPES[style].find(a=>a[0]===type)||TYPES[style][0],kind=style==='pace'?'pace':'spin',spin=kind==='spin',g=()=>(r()+r()+r()-1.5)*1.15;
  const kmh=mix(r,t[1],t[2])+(pace-.5)*6-miss*5,v=kmh/3.6*.93;
- return build({name:type,kind,kmh:Math.round(kmh),L:clamp(L+g()*(.35+miss*3.2),.6,12.5),xb:xb+g()*(.05+miss*.42),v,v2:v*(spin?.82:.88),x0:.48,h0:spin?2.15:2.2,e:(spin?.62:.55)+g()*.07*wear,sw:t[3]*(1-miss*.6),dev:(t[4]*(1-miss*.4)+g()*.25)*(1+(spin?.75:.35)*wear)})}
+ return build({name:type,kind,kmh:Math.round(kmh),L:clamp(L+g()*(.35+miss*3.2),.6,12.5),xb:xb+g()*(.05+miss*.42),v,v2:v*(spin?.82:.88),x0:.48,h0:spin?2.15:2.2,e:(spin?.62:.55)+g()*.07*wear,sw:t[3]*mv*(1-miss*.6),dev:(t[4]*mv*(1-miss*.4)+g()*.25)*(1+(spin?.75:.35)*wear)})}
 export function makeBall(r,kind='pace',level=1,wear=0,style='off'){
  let k=r(),plan;for(plan of PLANS[kind]){k-=plan[3];if(k<0)break}
  const name=plan[0],L=mix(r,plan[1],plan[2]),spin=kind==='spin';
@@ -51,9 +51,9 @@ export function shotName(ang,loft,y){const a=Math.abs(ang),off=ang>0;
  return loft?(a<48?'Lofted '+n.toLowerCase():a<112&&!off?'Slog sweep':'Lofted '+n.toLowerCase()):n}
 
 const WIN=[1.4,1,.75];
-/** err = seconds between the swing and the ball, minus is early */
-export function strike(b,shot,err,r,level=1){
- const[x,y]=ballAt(b,timeAt(b,HITZ)),e=err/WIN[level],a=Math.abs(e);
+/** err = seconds between the swing and the ball, minus is early. gear: [power, timing] of the bat, 0 to 10 */
+export function strike(b,shot,err,r,level=1,gear=[0,0]){
+ const[x,y]=ballAt(b,timeAt(b,HITZ)),e=err/WIN[level]/(1+.02*gear[1]),a=Math.abs(e);
  const label=a<.04?'Perfect':a<.085?'Good':e<0?'Early':'Late';
  if(shot.block){if(a>.19||x>.75||x<-.6)return{hit:false,label,name:'Defend'};
   const g=mix(r,-35,45)*D,p=mix(r,2,5);return{hit:true,label:a<.12?'Solid':label,name:'Defend',q:.5,from:[x,y,HITZ],v:[Math.sin(g)*p,-.8,-Math.cos(g)*p]}}
@@ -67,7 +67,7 @@ export function strike(b,shot,err,r,level=1){
  if(a>.105&&r()<.42||q<.3&&r()<.5){edge=true;ang=e<0?-mix(r,120,168):mix(r,142,178);p=mix(r,15,25);el=mix(r,-4,14)}
  else if(shot.loft){p=36*(.46+.54*tq)*(.58+.42*fit)*(.96+r()*.06)*[1.06,1,.98][level];el=36+(1-tq)*24+(r()-.5)*9;if(b.L<1.8)el-=14}
  else{p=35*(.4+.6*tq)*(.55+.45*fit);el=r()<(1-q)*.42?mix(r,8,24):mix(r,-5,1.5)}
- const g=ang*D,h=Math.cos(el*D)*p;
+ if(!edge)p*=1+.009*gear[0];const g=ang*D,h=Math.cos(el*D)*p;
  return{hit:true,edge,label,name:edge?(e<0?'Inside edge':'Outside edge'):name,q,ang,from:[x,y,HITZ],v:[Math.sin(g)*h,Math.sin(el*D)*p,-Math.cos(g)*h]}}
 
 export function flight(from,v){
