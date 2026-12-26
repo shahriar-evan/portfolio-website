@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brasken · Burgers for two hands</title>
+<meta name="description" content="A concept burger house with one 3D burger that follows you down the page. Squash it, take it apart, build your own and watch it being boxed.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 14a12 9 0 0 1 24 0z' fill='%23d98a35'/><rect x='3' y='15.5' width='26' height='4' rx='2' fill='%234a0d0a'/><rect x='4' y='21' width='24' height='6' rx='3' fill='%23d98a35'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@500;700&display=swap" rel="stylesheet">
+<style>
+@property --b{syntax:"<color>";inherits:true;initial-value:#8fd0f5}
+:root{--b:#8fd0f5;--i:#4a0d0a;--r:#c81e12;--c:#fff6e3;transition:--b .8s}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--b);color:var(--i);font:500 17px/1.5 Figtree,sans-serif;overflow-x:clip}
+h1,h2,h3,.d{font-family:"Bagel Fat One",sans-serif;font-weight:400;line-height:.92}
+button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}a{color:inherit}:focus-visible{outline:3px solid var(--i);outline-offset:3px;border-radius:8px}
+#gl{position:fixed;inset:0;height:100vh;height:100lvh;z-index:0;pointer-events:none}#gl canvas{width:100%;height:100%;display:block}
+.w{width:min(1320px,100% - 48px);margin-inline:auto}main,footer{position:relative;z-index:1}
+header{position:fixed;inset:0 0 auto;z-index:5}header .w{display:flex;justify-content:space-between;align-items:center;padding-block:18px}header .d{font-size:30px;text-decoration:none}
+nav{display:flex;gap:22px;align-items:center}nav a{text-decoration:none;font-weight:700}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.bt{background:var(--i);color:var(--c);font-weight:700;border-radius:99px;padding:14px 26px;text-decoration:none;display:inline-block;transition:transform .2s cubic-bezier(.2,1.8,.4,1)}.bt:hover{transform:scale(1.04)}.bt:active{transform:scale(.95)}.bt.l{background:var(--c);color:var(--i)}.bt[disabled]{opacity:.45;pointer-events:none}
+section{position:relative}
+#top{height:100svh;min-height:640px;touch-action:pan-y}#top>.w{height:100%;display:flex;flex-direction:column;justify-content:center;padding-bottom:90px}
+h1{font-size:clamp(56px,8.1vw,128px);max-width:5.4em}#hp{max-width:34ch;margin:22px 0 26px;min-height:3em}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#sq{touch-action:none;user-select:none;-webkit-user-select:none}
+.pk{position:absolute;left:0;right:0;bottom:22px}.pk .w{display:grid;grid-template-columns:repeat(4,1fr);gap:0;height:auto;padding:0}.pk button{text-align:left;padding:12px 0 0;border-top:3px solid color-mix(in srgb,var(--i) 25%,transparent);font-weight:700;display:flex;justify-content:space-between;padding-right:18px}.pk [aria-pressed=true]{border-color:var(--i)}
+#in{height:520vh}.st{position:sticky;top:0;height:100svh;overflow:hidden}.st .w{height:100%;position:relative}
+#kg{position:absolute;left:0;bottom:7vh;font-size:clamp(90px,15vw,240px);font-variant-numeric:tabular-nums}#kg small{font-size:.35em}
+.t{position:absolute;left:0;top:17vh;width:min(400px,34vw)}.t h2{font-size:clamp(40px,4.8vw,76px)}.t p{margin-top:14px;font-size:19px}
+#ls{position:absolute;right:0;top:50%;transform:translateY(-50%);list-style:none;padding:0;width:210px}#ls li{display:flex;justify-content:space-between;padding:6px 0;opacity:.4;transition:opacity .3s}#ls li.on{opacity:1;font-weight:700}
+#own{min-height:100svh;padding:110px 0 60px}#own .w{display:grid;grid-template-columns:360px 1fr 300px;gap:30px;min-height:calc(100svh - 170px)}
+h2{font-size:clamp(42px,5vw,80px)}#own p{margin:14px 0 20px}
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ad button{background:color-mix(in srgb,var(--c) 70%,transparent);border-radius:14px;padding:11px 14px;text-align:left;font-weight:700;line-height:1.2;transition:transform .2s cubic-bezier(.2,1.8,.4,1),background .2s}.ad button:hover{background:var(--c)}.ad button:active{transform:scale(.94)}.ad span{display:block;font-weight:500;font-size:14px;margin-top:3px}
+.me{align-self:end;grid-column:3}.me dl{display:grid;grid-template-columns:1fr auto;gap:6px 14px;margin:0 0 16px;border-top:3px solid var(--i);padding-top:14px}.me dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}.me input{width:100%;background:none;border:0;border-bottom:3px solid var(--i);padding:8px 0;font:400 28px "Bagel Fat One";margin-bottom:16px;border-radius:0}.me label{font-weight:700}
+#hand{min-height:3em}.sp.m{display:none}
+.lk{background:none;text-decoration:underline;text-underline-offset:4px;font-weight:700;padding:12px 6px}
+#order{min-height:100svh;padding:110px 0 80px}#order .w{display:grid;grid-template-columns:minmax(0,430px) 1fr;gap:40px}
+.slip{background:var(--c);padding:30px 28px 40px;margin-top:26px;box-shadow:0 20px 50px #4a0d0a26;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),95% 100%,90% calc(100% - 12px),85% 100%,80% calc(100% - 12px),75% 100%,70% calc(100% - 12px),65% 100%,60% calc(100% - 12px),55% 100%,50% calc(100% - 12px),45% 100%,40% calc(100% - 12px),35% 100%,30% calc(100% - 12px),25% 100%,20% calc(100% - 12px),15% 100%,10% calc(100% - 12px),5% 100%,0 calc(100% - 12px))}
+.slip li{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:10px 0;border-bottom:2px dashed #4a0d0a33}.slip ul{list-style:none;padding:0}.slip b.n{font-family:"Bagel Fat One";font-weight:400;font-size:20px}.q{display:flex;align-items:center;gap:4px}.q button{width:36px;height:36px;border-radius:50%;border:2px solid var(--i);font-weight:700;line-height:1}.q span{min-width:24px;text-align:center;font-weight:700}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0}.tot b{font:400 40px "Bagel Fat One"}#os{min-height:3em;margin-top:14px}
+footer{background:var(--i);color:var(--c);padding:30px 0}footer .w{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.nogl #gl{display:none}
+@media(max-width:900px){.w{width:calc(100% - 36px)}header .w{padding-block:12px}nav a:not(.bt){display:none}nav .bt{padding:11px 18px}
+#top>.w{justify-content:flex-start;padding-top:74px}h1{font-size:clamp(46px,14vw,74px)}#hp{position:absolute;left:18px;right:18px;bottom:166px;margin:0;min-height:0;font-size:16px;max-width:none}#top .row{position:absolute;left:18px;right:18px;bottom:104px}#top .row .bt{flex:1;text-align:center;padding:13px 10px}.pk{bottom:14px}.pk .w{height:auto;padding:0}.pk button{flex-direction:column;padding-right:8px;font-size:14px;line-height:1.25}
+.t{top:76px;width:100%}.t h2{font-size:44px}.t p{font-size:17px;margin-top:8px}#ls{display:none}#kg{bottom:24px}
+#own{padding-top:80px}#own .w{display:block}#own .sp{display:none}#own .sp.m{display:block;height:42svh}.ad{grid-template-columns:repeat(3,1fr);gap:6px}.ad button{padding:9px 10px;font-size:14px}.ad span{font-size:12px}.me{margin-top:20px}.me dl{background:none}
+#order{padding-top:80px}#order .w{display:block}#order .sp{height:50svh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div id="gl" aria-hidden="true"><canvas></canvas></div>
+<header><div class="w"><a class="d" href="#top">Brasken</a><nav><a href="#in">Inside</a><a href="#own">Build yours</a><a class="bt" href="#order">Order <span id="ct">0</span></a></nav></div></header>
+<main>
+<section id="top"><div class="w"><h1 id="hn"></h1><p id="hp" role="status"></p><div class="row"><button class="bt" id="ha"></button><button class="bt l" id="sq">Hold to squash</button></div></div>
+<div class="pk"><div class="w" id="pk" role="group" aria-label="Choose a burger"></div></div></section>
+<section id="in"><div class="st"><div class="w"><div class="t"><h2 id="tn"></h2><p id="ts"></p></div><ol id="ls" aria-label="Layers"></ol><div class="d" id="kg" aria-hidden="true"></div></div></div></section>
+<section id="own"><div class="w"><div><h2>Build a better one</h2><p>Tap to drop it on. Tap a layer on the burger to take it off again.</p><div class="sp m"></div><div class="ad" id="ad"></div></div><div class="sp"></div>
+<div class="me"><label for="nm">Name your burger</label><input id="nm" maxlength="18" value="The Regret" autocomplete="off"><dl><dt>Weight</dt><dd id="mg"></dd><dt>Height</dt><dd id="mh"></dd><dt>Price</dt><dd id="mp"></dd></dl><p id="hand" role="status"></p><div class="row"><button class="bt" id="mo">Add to order</button><button class="lk" id="mu">Undo</button><button class="lk" id="ms">Copy link</button></div></div></div></section>
+<section id="order"><div class="w"><div><h2>Your order</h2><div class="slip"><ul id="ol"></ul><div class="tot"><span>Total</span><b id="ot"></b></div><button class="bt" id="go" style="width:100%">Box it up</button><p id="os" role="status"></p></div></div><div class="sp"></div></div></section>
+</main>
+<footer><div class="w"><span>A concept burger house. No real kitchen, no real charge. <a href="../../#projects">Back to portfolio</a></span><span>Designed and built by <a href="https://shahriarevan.com">Shahriar Nafiz Evan</a></span></div></footer>
+<script type="module">
+import { THREE, stage, panels, damp, calm, drag } from './lib/stage.js';
+import { PARTS, make, LIGHTS, key } from './burger.js';
+const $ = (i) => document.getElementById(i), tk = (n) => '৳' + n, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ez = (x) => x * x * (3 - 2 * x);
+const MENU = [
+  { n: 'Double', h: 'Hold it with both hands', b: '#8fd0f5', p: 'Two beef patties, two sheets of cheddar and a crown that never quite sits straight.', l: 'heel mayo lettuce patty cheese patty cheese tomato onion pickle sauce crown' },
+  { n: 'Late Shift', h: 'Breakfast at two a.m.', b: '#ffc526', p: 'One patty, one fried egg with a soft middle. Eat it leaning forward.', l: 'heel sauce patty cheese egg onion lettuce mayo crown' },
+  { n: 'Tall Order', h: 'You were told it was big', b: '#ff8a6b', p: 'Three patties, three cheddars. We bring a knife, mostly out of respect.', l: 'heel mayo pickle patty cheese patty cheese patty cheese lettuce tomato sauce crown' },
+  { n: 'No Beef', h: 'No beef with anyone', b: '#bfdc6c', p: 'Double egg, double tomato, a lot of pickle. Nobody asks where the meat is.', l: 'heel mayo lettuce egg cheese tomato pickle egg cheese onion sauce crown' }
+].map((m) => ({ ...m, l: m.l.split(' ') }));
+const sum = (l, k) => l.reduce((a, x) => a + PARTS[x][k], 0), grams = (l) => sum(l, 'g'), cost = (l) => sum(l, 'p');
+const CODE = Object.keys(PARTS), hm = location.hash.match(/b=([0-9a-c]+)(?:&n=(.*))?/);
+let cur = 0, mode = 'top', own = ['heel', 'patty', 'cheese', 'lettuce', 'crown'], cart = [], boxed = null;
+if (hm) { own = [...hm[1]].slice(0, 16).map((c) => CODE[parseInt(c, 16)]).filter(Boolean); try { $('nm').value = decodeURIComponent(hm[2] || 'The Regret').slice(0, 18); } catch (e) {} }
+
+/* the burger in 3D */
+const S = stage(document.querySelector('#gl canvas'), { fov: 26, pos: [0, 1.4, 10] });
+let stack = [], gone = [], sq = 0, sv = 0, hold = false, spin = .5, sv2 = 0, ex = 0, foc = 0, lean = 0, focus = -1, box, boxT = 0;
+const root = new THREE.Group(), tilt = new THREE.Group(); root.add(tilt);
+let V = { w: 7, h: 4.6, m: false };
+function show(list, fast) {
+  if (!S) return;
+  const same = stack.map((o) => o.k); let i = 0; while (i < same.length && i < list.length && same[i] === list[i]) i++;
+  // keep the crown object when only the middle changes, so it hops instead of vanishing
+  stack.splice(i).forEach((o, j) => { o.vy = 3 + j * .4; o.vx = (j % 2 ? 1 : -1) * (2.4 + (j % 3)); o.life = 1; gone.push(o); });
+  let y = list.slice(0, i).reduce((a, k) => a + PARTS[k].h, 0);
+  list.slice(i).forEach((k, j) => { const m = make(k), o = { k, m, ty: y, y: fast || calm ? y : y + 5 + j * 1.15, v: 0, land: fast || calm }; y += PARTS[k].h; tilt.add(m); stack.push(o); });
+}
+if (S) {
+  S.renderer.shadowMap.enabled = true; S.scene.environment = panels(S.renderer, LIGHTS, '#6b5a4a'); S.scene.environmentIntensity = .8; key(S.scene, innerWidth < 760 ? 1024 : 2048); S.scene.add(root);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: .3, color: '#4a0d0a' })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; root.add(floor);
+  // takeaway box: a folded tray and a hinged lid
+  const card = new THREE.MeshStandardMaterial({ color: '#c81e12', roughness: .7, side: 2 }), inner = new THREE.MeshStandardMaterial({ color: '#fff6e3', roughness: .8, side: 2 });
+  const tray = (h) => { const g = new THREE.Group(), a = 1.62, b = 1.82, wall = (r) => { const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute([-a, 0, a, a, 0, a, b, h, b, -b, h, b], 3)); q.setAttribute('uv', new THREE.Float32BufferAttribute([.05, 0, .95, 0, 1, 1, 0, 1], 2)); q.setIndex([0, 1, 2, 0, 2, 3]); q.computeVertexNormals(); const m = new THREE.Mesh(q, card); m.castShadow = m.receiveShadow = true; m.rotation.y = r * Math.PI / 2; const n = m.clone(); n.material = inner; n.scale.set(.985, 1, .985); g.add(m, n); return m; }; for (let i = 0; i < 4; i++) wall(i); const f = new THREE.Mesh(new THREE.PlaneGeometry(a * 2, a * 2), card); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; g.add(f); return g; };
+  const cv = document.createElement('canvas'); cv.width = cv.height = 512; const cx = cv.getContext('2d'), lt = new THREE.CanvasTexture(cv); lt.colorSpace = THREE.SRGBColorSpace; lt.anisotropy = 8;
+  box = new THREE.Group(); const base = tray(1.05), hinge = new THREE.Group(), lid = tray(1.25); hinge.position.set(0, 1.05, -1.82); lid.position.set(0, 1.25, 1.82); lid.rotation.x = Math.PI; lid.scale.z = 1; hinge.add(lid);
+  const label = new THREE.Mesh(new THREE.PlaneGeometry(3.1, 3.1), new THREE.MeshStandardMaterial({ map: lt, roughness: .7 })); label.rotation.x = -Math.PI / 2; label.position.set(0, 1.262, 1.82); hinge.add(label);
+  box.add(base, hinge); box.visible = false; root.add(box); box.userData = { hinge, print(no) { cx.fillStyle = '#c81e12'; cx.fillRect(0, 0, 512, 512); cx.fillStyle = '#fff6e3'; cx.textAlign = 'center'; cx.font = '118px "Bagel Fat One"'; cx.fillText('Brasken', 256, 230); cx.font = '64px "Bagel Fat One"'; cx.fillText('No. ' + no, 256, 340); lt.needsUpdate = true; } };
+  S.onsize = (w, h) => { const a = w / h; V.m = innerWidth <= 900; const need = V.m ? 3.7 : 6.9, d = Math.max(10, need / a / (2 * Math.tan(13 * Math.PI / 180))); V.d = d; V.h = 2 * d * Math.tan(13 * Math.PI / 180); V.w = V.h * a; };
+  addEventListener('pointerdown', () => {}, { passive: true });
+  drag($('top'), (dx) => { sv2 = dx * .012; spin += sv2; }); drag($('own'), (dx) => { spin += dx * .012; });
+  const mid = (q) => { const b = document.querySelector(q).getBoundingClientRect(); return (.5 - (b.top + b.height / 2) / S.renderer.domElement.clientHeight) * V.h; };
+  const at = { x: 0, y: 0, s: 1, cy: 1.4, r: 0 };
+  S.run((t, dt) => {
+    let p = 0; const N = stack.length || 1, H = stack.reduce((a, o) => a + PARTS[o.k].h, 0), r = $('in').getBoundingClientRect();
+    if (mode === 'in') p = clamp(-r.top / (r.height - innerHeight));
+    const open = mode === 'in' ? ez(clamp(p / .12)) * (1 - ez(clamp((p - .93) / .07))) : 0; ex = damp(ex, open, 9, dt);
+    foc = mode === 'in' ? clamp((p - .08) / .82) * (N - 1) : 0;
+    // where the burger stands in each part of the page
+    let g; const gap = .62;
+    if (mode === 'top') g = V.m ? { x: 0, y: -H * (innerHeight < 740 ? .33 : .46), s: innerHeight < 740 ? .8 : 1, r: .1 } : { x: V.w * .2, y: -H / 2 - .02, s: Math.min(1.22, 3.1 / H), r: .1 };
+    else if (mode === 'in') { const f = Math.min(Math.floor(foc + .5), N - 1), y = stack.slice(0, f).reduce((a, o) => a + PARTS[o.k].h, 0); g = { x: V.m ? 0 : V.w * .03, y: ex > .02 ? -(y + foc * gap) * ex - H * .5 * (1 - ex) - .1 : -H / 2, s: V.m ? .95 : 1.12, r: .3 }; }
+    else if (mode === 'own') g = V.m ? { x: 0, y: mid('#own .sp.m') - H * Math.min(.95, 2.7 / H) / 2, s: Math.min(.95, 2.7 / H), r: .12 } : { x: V.w * .035, y: mid('#own .sp:not(.m)') - H * Math.min(1.12, 3.5 / H) / 2, s: Math.min(1.12, 3.5 / H), r: .12 };
+    else g = V.m ? { x: 0, y: mid('#order .sp') - .9, s: .72, r: .42 } : { x: V.w * .19, y: mid('#order .sp') - 1.5, s: .74, r: .42 };
+    const k = calm ? 60 : 5; for (const q of ['x', 's', 'r']) at[q] = damp(at[q], g[q], k, dt); at.y = damp(at.y, g.y, mode === 'top' ? k : 12, dt);
+    root.position.set(at.x, at.y, 0); root.scale.setScalar(at.s);
+    S.camera.position.set(0, Math.sin(at.r) * V.d, Math.cos(at.r) * V.d); S.camera.lookAt(0, 0, 0);
+    // squash spring
+    const want = hold ? 1 : 0; sv += ((want - sq) * (hold ? 60 : 190) - sv * (hold ? 13 : 9)) * dt; sq = clamp(sq + sv * dt, -.35, 1.1);
+    sv2 = damp(sv2, 0, 3, dt); spin += sv2 * .3 + (calm || hold ? 0 : dt * (mode === 'in' ? .1 : .22)); tilt.rotation.y = mode === 'order' ? damp(tilt.rotation.y, Math.round(tilt.rotation.y / (Math.PI / 2)) * Math.PI / 2, 5, dt) : spin;
+    lean = damp(lean, mode === 'own' && !calm ? clamp((N - 9) / 7) : 0, 3, dt);
+    let sum = 0; stack.forEach((o, i) => {
+      if (!o.land) { o.v -= 26 * dt; o.y += o.v * dt; if (o.y <= o.ty) { o.y = o.ty; o.land = true; sv += 2.2; } } else o.y = damp(o.y, o.ty, 14, dt);
+      const c = 1 - sq * .3, near = mode === 'in' ? ex * clamp(1 - Math.abs(i - foc) * 1.6) : 0; sum = o.y * c + i * ex * gap; const w = lean * Math.pow(i / N, 1.6);
+      o.m.position.set(Math.sin(t * 1.9) * w * .34, sum, Math.cos(t * 1.3) * w * .14); o.m.rotation.set(near * .32, 0, -Math.sin(t * 1.9) * w * .1); const f = 1 + near * .12; o.m.scale.set((1 + sq * .1) * f, c * f, (1 + sq * .1) * f);
+      const far = ex * clamp(Math.abs(i - foc) - 2.2); o.m.visible = far < .9;
+    });
+    gone = gone.filter((o) => { o.life -= dt * 1.4; o.vy -= 16 * dt; o.m.position.x += o.vx * dt; o.m.position.y += o.vy * dt; o.m.rotation.z += dt * o.vx; o.m.scale.setScalar(Math.max(.01, Math.min(1, o.life * 2))); if (o.life <= 0) tilt.remove(o.m); return o.life > 0; });
+    floor.material.opacity = .3 * (1 - ex);
+    const bt = boxed ? 1 : 0; boxT = calm ? bt : boxT + (bt - boxT) * Math.min(1, dt * 1.7); box.visible = mode === 'order' && boxT > .01; if (box.visible) { const a = ez(clamp(boxT / .45)), b = ez(clamp((boxT - .45) / .5)), hs = 1 + Math.max(0, H * 1 - 2.15) * .5; box.position.y = -(1 - a) * 4 - .02; box.scale.set(1, hs, 1); box.userData.hinge.rotation.x = -(1 - b) * 1.9; if (a > .98) tilt.scale.y = damp(tilt.scale.y, Math.min(1, 2.2 * hs / H), 6, dt); } else tilt.scale.y = 1;
+  });
+  // tap a layer in the builder to take it off
+  const ray = new THREE.Raycaster(); let dn = null; $('own').addEventListener('pointerdown', (e) => { dn = e.target.closest('button,input,a') ? null : [e.clientX, e.clientY]; });
+  $('own').addEventListener('pointerup', (e) => { if (!dn || Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) > 7) return; ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / S.renderer.domElement.clientHeight * 2), S.camera); const h = ray.intersectObjects(stack.map((o) => o.m), true)[0]; if (!h) return; const i = stack.findIndex((o) => { let q = h.object; while (q) { if (q === o.m) return true; q = q.parent; } }); if (i < 0) return; own.splice(i, 1); mine(); });
+}
+
+/* menu */
+$('pk').innerHTML = MENU.map((m, i) => `<button data-i="${i}"><span>${m.n}</span><span>${tk(cost(m.l))}</span></button>`).join('');
+function pick(i) {
+  cur = i; const m = MENU[i]; $('hn').textContent = m.h; $('hp').textContent = m.p; $('ha').textContent = `Add for ${tk(cost(m.l))}`; [...$('pk').children].forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+  $('ls').innerHTML = [...m.l].reverse().map((k) => `<li><span>${PARTS[k].n}</span><span>${PARTS[k].g} g</span></li>`).join(''); focus = -1; if (mode === 'top' || mode === 'in') { paint(); show(m.l); } layer();
+}
+$('pk').onclick = (e) => { const b = e.target.closest('button'); if (b) pick(+b.dataset.i); };
+const sqz = (v) => (e) => { hold = v; try { v && e.pointerId != null && $('sq').setPointerCapture(e.pointerId); } catch (x) {} $('hp').textContent = v ? 'There it goes.' : MENU[cur].p; };
+$('sq').addEventListener('pointerdown', sqz(true)); for (const n of ['pointerup', 'pointercancel', 'blur']) $('sq').addEventListener(n, (e) => hold && sqz(false)(e));
+$('sq').addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !hold) { e.preventDefault(); sqz(true)(e); } }); $('sq').addEventListener('keyup', sqz(false)); $('sq').addEventListener('contextmenu', (e) => e.preventDefault());
+const paint = () => document.documentElement.style.setProperty('--b', mode === 'own' ? '#ffd9c2' : mode === 'order' ? '#f2b33d' : MENU[cur].b);
+/* layer by layer */
+function layer() {
+  const l = MENU[cur].l, r = $('in').getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight)), f = Math.round(clamp((p - .08) / .82) * (l.length - 1)); if (f === focus) return; focus = f;
+  const d = PARTS[l[f]]; $('tn').textContent = d.n; $('ts').textContent = d.s; $('kg').innerHTML = grams(l.slice(0, f + 1)) + '<small> g</small>'; [...$('ls').children].forEach((e, j) => e.classList.toggle('on', l.length - 1 - j === f));
+}
+/* build your own */
+$('ad').innerHTML = Object.entries(PARTS).map(([k, v]) => `<button data-k="${k}">${v.n}<span>${v.g} g, ${tk(v.p)}</span></button>`).join('');
+const HANDS = [[0, 'Air. Put something on it.'], [60, 'One hand, and the other on your phone.'], [260, 'Two hands. Sleeves up.'], [430, 'Two hands and a plan.'], [620, 'Bring a friend. One who forgives.'], [840, 'This is furniture now.']];
+function mine(note) {
+  const h = sum(own, 'h') * 4.1; $('mg').textContent = grams(own) + ' g'; $('mh').textContent = h.toFixed(1) + ' cm'; $('mp').textContent = tk(cost(own)); $('hand').textContent = note || HANDS.filter((x) => grams(own) >= x[0]).pop()[1]; $('mo').disabled = $('mu').disabled = !own.length; if (mode === 'own') show(own);
+}
+$('ad').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (own.length >= 16) { sv += 6; return mine('Sixteen layers is the limit. The ceiling is right there.'); } const k = b.dataset.k; if (own.at(-1) === 'crown' && k !== 'crown') own.splice(-1, 0, k); else own.push(k); mine(); };
+$('mu').onclick = () => { own.splice(own.at(-1) === 'crown' && own.length > 1 ? -2 : -1, 1); mine(); };
+$('ms').onclick = async () => { const u = location.href.split('#')[0] + '#b=' + own.map((k) => CODE.indexOf(k).toString(16)).join('') + '&n=' + encodeURIComponent($('nm').value); history.replaceState(0, '', u); try { await navigator.clipboard.writeText(u); $('hand').textContent = 'Link copied. Send it to someone hungry.'; } catch (e) { $('hand').textContent = 'The link is in your address bar now.'; } };
+/* order */
+const add = (n, l) => { const f = cart.find((c) => c.n === n && c.l.join() === l.join()); f ? f.q++ : cart.push({ n, l: [...l], q: 1 }); boxed = null; slip(); };
+const said = (b, t) => { const o = b.textContent; b.textContent = t; setTimeout(() => { b.textContent = o === t ? 'Add to order' : o; }, 1100); };
+$('ha').onclick = () => { add(MENU[cur].n, MENU[cur].l); const b = $('ha'); b.textContent = 'On the slip'; clearTimeout(b.t); b.t = setTimeout(() => (b.textContent = `Add for ${tk(cost(MENU[cur].l))}`), 1100); sv += 5; };
+$('mo').onclick = () => { add($('nm').value.trim() || 'The Regret', own); const b = $('mo'); b.textContent = 'On the slip'; clearTimeout(b.t); b.t = setTimeout(() => (b.textContent = 'Add to order'), 1100); sv += 5; };
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function slip() {
+  $('ct').textContent = cart.reduce((a, c) => a + c.q, 0); $('ot').textContent = tk(cart.reduce((a, c) => a + c.q * cost(c.l), 0));
+  $('ol').innerHTML = cart.map((c, i) => `<li><b class="n">${esc(c.n)}</b><span class="q"><button data-i="${i}" data-d="-1" aria-label="One less ${esc(c.n)}">−</button><span>${c.q}</span><button data-i="${i}" data-d="1" aria-label="One more ${esc(c.n)}">+</button></span><span>${tk(c.q * cost(c.l))}</span></li>`).join('') || '<li>Nothing yet. That can be fixed.</li>';
+  $('go').disabled = !cart.length || !!boxed; $('go').textContent = boxed ? 'Boxed' : 'Box it up'; $('os').textContent = boxed ? `Order ${boxed} is boxed. This is a concept, so nothing was charged and nobody is cooking.` : ''; if (mode === 'order') show(cart.length ? cart.at(-1).l : MENU[cur].l);
+}
+$('ol').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; const c = cart[b.dataset.i]; c.q += +b.dataset.d; if (c.q < 1) cart.splice(b.dataset.i, 1); boxed = null; slip(); };
+$('go').onclick = () => { boxed = 100 + Math.floor(Math.random() * 899); box?.userData.print(boxed); slip(); if (innerWidth <= 900) document.querySelector('#order .sp').scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); };
+/* which part of the page are we in */
+function where() {
+  const y = innerHeight * .5, m = ['order', 'own', 'in', 'top'].find((i) => $(i).getBoundingClientRect().top <= (i === 'in' ? innerHeight * .35 : y)) || 'top'; layer();
+  if (m !== mode) { const was = mode; mode = m; paint(); if (m === 'own') show(own); else if (m === 'order') slip(); else if (was === 'own' || was === 'order') show(MENU[cur].l); }
+}
+addEventListener('scroll', where, { passive: true }); addEventListener('resize', where);
+addEventListener('keydown', (e) => { if (mode === 'top' && !/INPUT|TEXTAREA/.test(e.target.tagName) && /^Arrow(Left|Right)$/.test(e.key)) pick((cur + (e.key === 'ArrowRight' ? 1 : 3)) % 4); });
+pick(0); mine(); slip(); if (hm) requestAnimationFrame(() => $('own').scrollIntoView({ behavior: 'instant' })); where();
+</script><script defer src="/stats.js"></script></body></html>

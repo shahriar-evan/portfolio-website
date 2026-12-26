@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zarine · Twelve sarees on one brass rail</title>
+<meta name="description" content="A concept saree gallery. Walk along the rail, brush the cloth, take one down and see it by daylight or by lamp, right down to the thread.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23d5d8cd'/><rect x='3' y='6' width='26' height='2.500' fill='%23b5832f'/><path d='M9 7h14v20q-3.500-2-7 0t-7 0z' fill='%23234f47'/><path d='M9 21h14v2H9z' fill='%23d9a441'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@property --i{syntax:"<color>";inherits:true;initial-value:#17221e}@property --b{syntax:"<color>";inherits:true;initial-value:#d5d8cd}
+:root{--i:#17221e;--b:#d5d8cd;--g:#8a5f17;transition:--i .9s,--b .9s}:root.lamp{--i:#fbeedd;--b:#3b2d25;--g:#ffc777}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--b);color:var(--i);font:500 17px/1.5 Karla,sans-serif;overflow-x:clip}
+h1,h2,.d{font-family:Bellefair,serif;font-weight:400;line-height:.9;letter-spacing:-.01em}button,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}a{color:inherit}:focus-visible{outline:2px solid var(--i);outline-offset:4px}
+#gl{position:fixed;inset:0;height:100vh;height:100lvh;z-index:0}#gl canvas{width:100%;height:100%;display:block}
+main,footer{position:relative;z-index:1;pointer-events:none}main :is(a,button,select,input,.p),footer{pointer-events:auto}
+header{position:fixed;inset:0 0 auto;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:18px 40px}header .d{font-size:36px;text-decoration:none}nav{display:flex;gap:26px;align-items:center}nav a{text-decoration:none;font-weight:700}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.lt{display:inline-flex;border:1.500px solid var(--i);border-radius:99px;padding:3px}.lt button{padding:5px 14px;border-radius:99px;font-weight:700}.lt [aria-pressed=true]{background:var(--i);color:var(--b)}
+section{position:relative}#top{height:100svh;min-height:600px}#top>div{position:absolute;left:40px;top:50%;transform:translateY(-50%);width:min(500px,38vw)}h1{font-size:clamp(64px,8.4vw,136px)}#top p{margin:24px 0 28px;max-width:34ch;font-size:19px}
+.bt{background:var(--i);color:var(--b);font-weight:700;padding:14px 28px;border-radius:99px;text-decoration:none;display:inline-block}.bt:hover{opacity:.86}.lk{font-weight:700;text-decoration:underline;text-underline-offset:6px;padding:12px 4px}
+#rail{height:100svh;min-height:600px;touch-action:pan-y;pointer-events:auto;cursor:grab}#rail:active{cursor:grabbing}
+.fi{position:absolute;top:92px;left:0;right:0;display:flex;justify-content:center;gap:6px 24px;flex-wrap:wrap}.fi button{font-weight:700;padding:6px 0;border-bottom:2px solid transparent}.fi [aria-pressed=true]{border-color:currentColor}
+.cap{position:absolute;left:40px;right:40px;bottom:26px;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:20px}.cap .d{font-size:clamp(38px,4.4vw,68px);text-align:center}.cap p:first-child{max-width:30ch}.cap .go{justify-self:end;display:flex;gap:10px}.ar{width:50px;height:50px;border-radius:50%;border:1.500px solid var(--i);font-size:20px;line-height:1}.ar:hover{background:var(--i);color:var(--b)}
+#one{position:fixed;z-index:8;top:0;right:0;bottom:0;width:min(440px,36vw);background:var(--b);padding:92px 40px 34px;transform:translateX(102%);visibility:hidden;transition:transform .7s cubic-bezier(.2,.8,.2,1),visibility .7s;overflow:auto;display:flex;flex-direction:column;gap:18px;pointer-events:auto}#one.on{transform:none;visibility:visible}#one h2{font-size:clamp(44px,4.6vw,72px)}#one dl{display:grid;grid-template-columns:auto 1fr;gap:7px 22px}#one dd{margin:0;font-weight:700}#one .x{position:absolute;right:34px;top:26px;font-weight:700;padding:8px}#one label{font-weight:700;display:flex;justify-content:space-between}#one label span{font-weight:500}input[type=range]{width:100%;height:34px;accent-color:var(--i);background:none}.rw{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#two{min-height:100svh;padding:100px 40px 40px;display:flex;flex-direction:column;justify-content:space-between}#two h2{font-size:clamp(48px,6vw,100px);max-width:6em}#two .hd{width:min(400px,30vw);margin-top:11vh}#two .hd p{margin-top:16px}#two .sl{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:min(660px,54vw);margin-left:auto}#two select{width:100%;background:var(--b);border:0;border-bottom:2px solid var(--i);padding:10px 4px;font:400 28px Bellefair;border-radius:0}#two label{font-weight:700}
+#thr{background:var(--b);padding:110px 40px;pointer-events:auto}#thr .g{max-width:1320px;margin:auto;display:grid;grid-template-columns:1fr 1.25fr;gap:60px;align-items:center}#thr h2{font-size:clamp(48px,6vw,96px)}#thr p{margin:20px 0 26px;max-width:42ch}#tc{height:min(620px,70vh);position:relative;touch-action:pan-y;cursor:grab}#tc canvas{width:100%;height:100%;display:block}
+fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:700;margin-bottom:9px}fieldset div{display:flex;gap:10px;flex-wrap:wrap}.sw{width:42px;height:42px;border-radius:50%}.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--b),0 0 0 5px var(--i)}
+footer{background:#17221e;color:#eef0e6;padding:28px 40px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.nogl #gl{display:none}
+.busy #rail .cap,.busy .fi,.busy nav a{opacity:0;pointer-events:none}.cap,.fi{transition:opacity .4s}
+@media(max-width:900px){header{padding:12px 18px}header .d{font-size:30px}nav{gap:14px}nav a{display:none}
+#top>div{left:18px;right:18px;top:auto;bottom:30px;transform:none;width:auto}h1{font-size:19vw}#top p{margin:12px 0 18px;font-size:17px}#top>div{background:var(--b);padding:20px 0 0;box-shadow:0 0 0 100vmax var(--b);clip-path:inset(0 -100vmax -100px)}
+.fi{top:66px;gap:2px 16px;font-size:15px;padding:0 10px}.cap{left:18px;right:18px;bottom:16px;grid-template-columns:1fr auto;gap:8px}.cap{grid-template-columns:1fr;gap:6px}.cap .d{grid-row:1;text-align:left;font-size:38px}.cap p:first-child{max-width:none;font-size:15px;min-height:3em}.cap .go{justify-self:stretch}.cap .go .bt{flex:1;order:-1}
+#one{top:auto;left:0;width:auto;max-height:56svh;padding:22px 18px 18px;gap:10px;transform:translateY(102%)}#one .x{top:14px;right:14px}#one h2{font-size:40px}#one .tx{font-size:15px}
+#two{padding:76px 18px 24px}#two .hd{width:auto;margin:0}#two h2{font-size:46px}#two .sl{width:auto;margin:0;gap:12px}#two select{font-size:20px}
+#thr{padding:70px 18px}#thr .g{grid-template-columns:1fr;gap:26px}#tc{height:52svh;order:-1}footer{padding:24px 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div id="gl" aria-hidden="true"><canvas></canvas></div>
+<header><a class="d" href="#top">Zarine</a><nav><a href="#rail">The rail</a><a href="#two">Side by side</a><a href="#thr">The thread</a><div class="lt" role="group" aria-label="Light" id="lt"><button data-l="day" aria-pressed="true">Day</button><button data-l="lamp" aria-pressed="false">Lamp</button></div></nav></header>
+<main>
+<section id="top"><div><h1>Touch the cloth</h1><p>Twelve sarees, one brass rail, no glass. Brush past them and they move. Take one down and hold it to the light.</p><a class="bt" href="#rail">Walk along the rail</a></div></section>
+<section id="rail" aria-label="The rail" tabindex="0"><div class="fi" id="fi" role="group" aria-label="Filter"></div><div class="cap" aria-live="polite"><p id="cp"></p><div class="d" id="cn"></div><div class="go"><button class="ar" id="pv" aria-label="Previous saree">←</button><button class="ar" id="nx" aria-label="Next saree">→</button><button class="bt" id="tk">Take it down</button></div></div></section>
+<section id="two"><div class="hd"><h2>Side by side</h2><p>Hang any two next to each other. Then switch from day to lamp and see which one changes its mind.</p></div><div class="sl"><div><label for="sa">Left</label><select id="sa"></select></div><div><label for="sb">Right</label><select id="sb"></select></div></div></section>
+<section id="thr"><div class="g"><div><h2>Two threads, one colour</h2><p>Silk is one colour lengthwise and another across. Your eye mixes them, and the mix shifts as the cloth turns. Pick two, then drag the weave.</p><form id="tf" onsubmit="return false"></form><label for="tz" style="font-weight:700">Step back</label><input type="range" id="tz" min="0" max="100" value="0"><p id="tn" role="status" style="margin-top:14px"></p></div><div id="tc"><canvas aria-label="A close view of woven threads. Drag to turn it."></canvas></div></div></section>
+</main>
+<aside id="one" role="dialog" aria-modal="true" aria-labelledby="on" tabindex="-1"><button class="x" id="oc">Hang it back</button><h2 id="on"></h2><p class="tx" id="op"></p><dl id="od"></dl><div><label for="oz">Come closer <span id="oy"></span></label><input type="range" id="oz" min="0" max="100" value="0"></div><div class="rw"><button class="bt" id="ok"></button><button class="ar" id="op1" aria-label="Previous saree">←</button><button class="ar" id="on1" aria-label="Next saree">→</button></div></aside>
+<footer><span>A concept gallery. The sarees are drawn by code and are not for sale. <a href="../../#projects">Back to portfolio</a></span><span>Designed and built by <a href="https://shahriarevan.com">Shahriar Nafiz Evan</a></span></footer>
+<script type="module">
+import { THREE, stage, panels, damp, calm, drag } from './lib/stage.js';
+import { gallery, GAP, L } from './gallery.js';
+const $ = (i) => document.getElementById(i), clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), G = '#dba443', V = '#d3d8dc';
+const D = [
+  ['Deep Water', 'silk', 'Teal katan with a brass end. In daylight it is green, by lamp it is not.', 'Katan silk', '780 g', '৳ 28,500', { body: '#0f5a55', border: '#0a2e33', thread: '#7fd3b8', zari: G, motif: 'leaf', shot: '#7fffd0' }],
+  ['Persimmon', 'silk', 'Orange over maroon thread, so every fold has a darker side.', 'Shot silk', '640 g', '৳ 22,000', { body: '#d2521a', border: '#6a1230', thread: '#ffc37a', zari: G, motif: 'buti', shot: '#ffb36b' }],
+  ['Salt Lamp', 'jamdani', 'Pale pink muslin, the figures set in one by one while it is still on the loom.', 'Jamdani cotton', '310 g', '৳ 34,000', { body: '#eec3b6', border: '#c25f63', thread: '#fffaf2', zari: G, motif: 'jamdani', shot: '#ffffff' }],
+  ['Ink Station', 'day', 'Black and bone stripes. Goes to work, comes home, says very little.', 'Handloom cotton', '420 g', '৳ 4,200', { body: '#1c1d24', border: '#b5352b', thread: '#e8e1d0', zari: '#b9b2a2', motif: 'stripe', shot: '#6d7690' }],
+  ['Royal Mile', 'silk', 'Cobalt with small gold paisleys. The colour carries across a wedding hall.', 'Katan silk', '810 g', '৳ 31,000', { body: '#1b39a6', border: '#7a0f4a', thread: '#9db6ff', zari: G, motif: 'buti', shot: '#8fb0ff' }],
+  ['Rice Field', 'jamdani', 'New-crop green with white figures that seem to float a little above it.', 'Jamdani cotton', '330 g', '৳ 29,000', { body: '#8fb04a', border: '#2f5a2a', thread: '#fbffe8', zari: G, motif: 'jamdani', shot: '#e8ff9a' }],
+  ['Pomegranate', 'silk', 'Heavy, red and entirely sure of itself.', 'Brocade silk', '920 g', '৳ 42,000', { body: '#a30d2e', border: '#2f0a24', thread: '#f0915f', zari: '#e8b552', motif: 'lotus', shot: '#ff7a6b' }],
+  ['Low Tide', 'day', 'Grey-blue ripples on soft cotton, better after every wash.', 'Handloom cotton', '400 g', '৳ 3,800', { body: '#6f8fa3', border: '#22384a', thread: '#c5dbe4', zari: V, motif: 'wave', shot: '#dff4ff' }],
+  ['Violet Hour', 'silk', 'Purple with silver thread. It waits for the lamps to come on.', 'Shot silk', '660 g', '৳ 24,500', { body: '#57268c', border: '#1d1040', thread: '#c59bf0', zari: V, motif: 'star', shot: '#ff9ae0' }],
+  ['Haldi Yellow', 'day', 'Loud checks in turmeric and leaf green. Cannot be worn quietly.', 'Handloom cotton', '430 g', '৳ 4,600', { body: '#eeb01c', border: '#1f6a3e', thread: '#d9531e', zari: G, motif: 'check', shot: '#fff08a' }],
+  ['Paper Moon', 'jamdani', 'White on white, with one thin line of gold. You notice it second, then you keep looking.', 'Jamdani cotton', '290 g', '৳ 38,000', { body: '#efeadc', border: '#cdb27c', thread: '#ffffff', zari: G, motif: 'lotus', shot: '#ffffff' }],
+  ['Brick Lane', 'day', 'Temple teeth all the way down, in the red of an old wall.', 'Tangail cotton', '410 g', '৳ 5,200', { body: '#9c3b2a', border: '#1d2a3c', thread: '#f0c9a0', zari: G, motif: 'temple', shot: '#ffb08a' }]
+].map(([n, k, p, c, w, t, d]) => ({ n, k, p, c, w, t, d, r: k === 'silk' ? .4 : .68, sheen: k === 'silk' ? 1 : .35 }));
+const KIND = [['all', 'All twelve'], ['silk', 'Silk'], ['jamdani', 'Jamdani'], ['day', 'Every day']];
+const small = innerWidth < 760, Q = gallery(document.querySelector('#gl canvas'), D, small); let mode = 'top', kind = 'all', cur = 2, pos = 2, open = -1, zoom = 0, kept = new Set(), pair2 = [8, 6], look = [0, 0];
+try { kept = new Set(JSON.parse(localStorage.zarine || '[]')); } catch (e) {}
+const shown = () => D.map((_, i) => i).filter((i) => kind === 'all' || D[i].k === kind);
+function place() {
+  if (!Q) return; const s = shown(), m = innerWidth <= 900;
+  Q.items.forEach((o, i) => { o.tz = 0; o.tr = 0; let y = 0, x = s.indexOf(i) * GAP;
+    if (mode === 'two') { const j = pair2.indexOf(i); y = j < 0 ? 9 : 0; x = j < 0 ? o.tx : (j ? 1 : -1) * 1.08 + 40; if (pair2[0] === pair2[1] && !j) x = 40; if (j >= 0 && Math.abs(o.x - x) > 9) { o.x = x; o.y = 9; } }
+    else { if (x < 0) { y = 9; x = o.tx; } else if (Math.abs(o.x - x) > 30) { o.x = x; o.y = 9; } if (open >= 0) { if (i === open) o.tz = 1.1; else if (y === 0) x += (x > s.indexOf(open) * GAP ? 1 : -1) * 1.5; } }
+    o.tx = x; o.ty = y; });
+}
+function camera() {
+  if (!Q) return; const m = innerWidth <= 900, a = innerWidth / innerHeight, g = Q.goal, x = pos * GAP;
+  if (mode === 'two') { const d = m ? 4.7 / a / .536 : 12; Object.assign(g, { x: m ? 40 : 38, y: -2.2, z: d, tx: m ? 40 : 37.8, ty: m ? -1.6 : -2.3 }); }
+  else if (open >= 0) { const X = shown().indexOf(open) * GAP, z = zoom, d = (m ? 12.4 : 9.6) * (1 - z) + 2.1 * z, off = m ? 0 : .27 * d * .536 * a * .72; Object.assign(g, { x: X + off * (1 - z * .1) + look[0] * z * .4, y: -2.4 - z * 1.45 + look[1] * z * 1.6 - (m ? (1 - z) * 1.6 : 0), z: d + 1.1, tx: X + off + look[0] * z * .5, ty: -2.4 - z * 1.45 + look[1] * z * 1.6 - (m ? (1 - z) * 1.7 + z * .3 : 0) }); }
+  else if (mode === 'top') Object.assign(g, m ? { x: 1.2, y: -2, z: 9.5, tx: 4.4, ty: -4.3 } : { x: -6, y: -2.4, z: 7, tx: -.3, ty: -2.2 });
+  else Object.assign(g, m ? { x: x - 1.1, y: -2.3, z: 13.7, tx: x, ty: -2.7 } : { x: x - 1.7, y: -2.2, z: 12.2, tx: x, ty: -2.25 });
+}
+function cap() { const s = shown(); pos = clamp(pos, 0, s.length - 1); const d = D[cur = s[Math.round(pos)]]; $('cn').textContent = d.n; $('cp').textContent = d.p; $('pv').disabled = Math.round(pos) === 0; $('nx').disabled = Math.round(pos) === s.length - 1; for (const b of [$('pv'), $('nx')]) b.style.opacity = b.disabled ? .35 : 1; }
+$('fi').innerHTML = KIND.map(([k, n]) => `<button data-k="${k}">${n} <span style="font-weight:500">${k === 'all' ? '' : D.filter((d) => d.k === k).length}</span></button>`).join('');
+const filt = (k) => { kind = k; [...$('fi').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === k)); pos = Math.min(pos, 2, shown().length - 1); cap(); place(); };
+$('fi').onclick = (e) => { const b = e.target.closest('button'); if (b) filt(b.dataset.k); };
+const go = (n) => { pos = clamp(Math.round(pos) + n, 0, shown().length - 1); cap(); }; $('pv').onclick = () => go(-1); $('nx').onclick = () => go(1); $('tk').onclick = () => take(cur);
+/* one saree, close up */
+let back = null;
+function take(i) {
+  if (open < 0) back = document.activeElement; open = i; zoom = 0; look = [0, 0]; $('oz').value = 0; pos = shown().indexOf(i); cap(); const d = D[i]; $('on').textContent = d.n; $('op').textContent = d.p; $('od').innerHTML = [['Cloth', d.c], ['Weight', d.w], ['Length', '5.5 m, with blouse piece'], ['Price', d.t]].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(''); keep(); near();
+  $('one').classList.add('on'); document.documentElement.classList.add('busy'); document.body.style.overflow = 'hidden'; $('one').focus({ preventScroll: true }); place(); setTimeout(() => open === i && Q?.fine(i), 500);
+}
+function hang() { if (open < 0) return; open = -1; $('one').classList.remove('on'); document.documentElement.classList.remove('busy'); document.body.style.overflow = ''; place(); back?.focus?.({ preventScroll: true }); }
+const keep = () => { $('ok').textContent = kept.has(open) ? 'Kept for you' : 'Keep this one'; }, near = () => { $('oy').textContent = zoom < .1 ? 'Across the room' : zoom < .5 ? 'Arm’s length' : zoom < .85 ? 'In your hands' : 'Nose on the silk'; };
+$('oc').onclick = hang; $('ok').onclick = () => { kept.has(open) ? kept.delete(open) : kept.add(open); try { localStorage.zarine = JSON.stringify([...kept]); } catch (e) {} keep(); if (kept.has(open)) { pair2 = [open, pair2[0] === open ? pair2[1] : pair2[0]]; sel(); } }; $('oz').oninput = (e) => { zoom = e.target.value / 100; near(); };
+const step = (n) => { const s = shown(); take(s[(s.indexOf(open) + n + s.length) % s.length]); }; $('op1').onclick = () => step(-1); $('on1').onclick = () => step(1);
+addEventListener('keydown', (e) => { if (open >= 0) { if (e.key === 'Escape') hang(); if (e.key === 'Tab') { const f = [...$('one').querySelectorAll('button,input')], a = document.activeElement; if (e.shiftKey && (a === f[0] || a === $('one'))) { e.preventDefault(); f.at(-1).focus(); } else if (!e.shiftKey && a === f.at(-1)) { e.preventDefault(); f[0].focus(); } } if (/^Arrow(L|R)/.test(e.key) && e.target.type !== 'range') step(e.key === 'ArrowRight' ? 1 : -1); return; } if (mode === 'rail' && !/SELECT|INPUT/.test(e.target.tagName)) { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); if (e.key === 'Enter' && e.target.id === 'rail') take(cur); } });
+/* hands on the cloth */
+let down = null, moved = 0, lx = 0, ly = 0;
+const free = (e) => !e.target.closest('header,button,a,select,input,#one,#thr,footer');
+addEventListener('pointerdown', (e) => { if (!free(e)) return; down = e.pointerId; moved = 0; lx = e.clientX; ly = e.clientY; });
+addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' && e.pointerId !== down) return; const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY; if (Q && mode !== 'thr' && free(e)) { const h = Q.at(e.clientX, e.clientY); if (h) Q.touch(h, dx); } if (e.pointerId !== down) return; moved += Math.abs(dx) + Math.abs(dy); if (open >= 0) look = [clamp(look[0] - dx * .006, -1, 1), clamp(look[1] + dy * .006, -1, 1)]; else if (mode === 'rail') { pos = clamp(pos - dx / innerWidth * (innerWidth < 900 ? 2.6 : 5.5), -.3, shown().length - .7); const r = clamp(Math.round(pos), 0, shown().length - 1); if (shown()[r] !== cur) { const p = pos; cap(); pos = p; } } }, { passive: true });
+const up = (e) => { if (e.pointerId !== down) return; down = null; if (mode === 'rail' && open < 0) { if (moved < 8 && Q && e.type === 'pointerup') { const h = Q.at(e.clientX, e.clientY); if (h) return take(h.i); } pos = clamp(Math.round(pos), 0, shown().length - 1); cap(); } }; addEventListener('pointerup', up); addEventListener('pointercancel', up);
+/* day and lamp */
+$('lt').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; [...$('lt').children].forEach((q) => q.setAttribute('aria-pressed', q === b)); document.documentElement.classList.toggle('lamp', b.dataset.l === 'lamp'); Q?.light(b.dataset.l); };
+/* two at once */
+const sel = () => { for (const [q, i] of [['sa', 0], ['sb', 1]]) { $(q).innerHTML = D.map((d, j) => `<option value="${j}" ${j === pair2[i] ? 'selected' : ''}>${d.n}</option>`).join(''); $(q).onchange = (e) => { const v = +e.target.value; if (pair2[1 - i] === v) pair2[1 - i] = pair2[i]; pair2[i] = v; sel(); place(); }; } }; sel();
+function where() { const h = innerHeight * .5, t = (i) => $(i).getBoundingClientRect().top, m = t('thr') < 0 ? 'thr' : t('two') < h ? 'two' : t('rail') < h ? 'rail' : 'top'; if (m !== mode) { const w = mode; mode = m; if (m !== 'thr' && !(w === 'thr' && m === 'two')) { place(); if ((w === 'two') !== (m === 'two') && Q) { camera(); if (m === 'two' || w === 'two') Object.assign(Q.cam, Q.goal); } } } }
+addEventListener('scroll', where, { passive: true }); filt('all'); cap(); where(); Q?.start(() => camera());
+/* the weave, thread by thread */
+const TH = [['Crimson', '#c3122f'], ['Marigold', '#f3a30f'], ['Leaf', '#1f8a4c'], ['Cobalt', '#1f49c9'], ['Violet', '#6a2ba8'], ['Bone', '#f1e8d6'], ['Black', '#16161c']], MIX = { '03': 'Peacock dusk', '01': 'Ripe mango', '04': 'Bruised plum', '13': 'Old bronze', '23': 'Duck’s neck', '34': 'Evening ink' }; let th = [0, 3];
+$('tf').innerHTML = ['Lengthwise', 'Across'].map((t, k) => `<fieldset><legend>${t}</legend><div data-t="${k}">${TH.map((c, i) => `<button type="button" class="sw" data-i="${i}" style="background:${c[1]}" aria-label="${c[0]}"></button>`).join('')}</div></fieldset>`).join('');
+const TS = stage(document.querySelector('#tc canvas'), { fov: 30, pos: [0, 0, 9] }); let wa, we, rx = -.75, ry = .5;
+if (TS) {
+  TS.scene.environment = panels(TS.renderer, [[-5, 5, 5, 4, 7, '#ffffff', 4], [6, 2, 3, 2, 6, '#ffe3c0', 3], [0, -4, 5, 6, 2, '#ffffff', 1]], '#3a3a36'); TS.scene.environmentIntensity = .8; const k = new THREE.DirectionalLight('#fff', 1.6); k.position.set(-3, 4, 6); TS.scene.add(k);
+  const N = 34, P = .3, half = N * P / 2, mk = () => new THREE.MeshPhysicalMaterial({ roughness: .42, sheen: 1, sheenRoughness: .3, anisotropy: .5 }), g = new THREE.Group();
+  class Q2 extends THREE.Curve { getPoint(t, o = new THREE.Vector3()) { const x = (t - .5) * N * P; return o.set(x, 0, Math.cos(x / P * Math.PI) * .075); } } const tube = new THREE.TubeGeometry(new Q2(), N * 7, .125, 9); tube.scale(1, 1.05, .8);
+  wa = new THREE.InstancedMesh(tube, mk(), N); we = new THREE.InstancedMesh(tube, mk(), N); const o = new THREE.Object3D(); for (let i = 0; i < N; i++) { const c = (i + .5) * P - half, s = i % 2 ? P : 0; o.rotation.set(0, 0, 0); o.position.set(s, c, 0); o.updateMatrix(); wa.setMatrixAt(i, o.matrix); o.rotation.set(0, 0, Math.PI / 2); o.position.set(c, s, 0); o.updateMatrix(); we.setMatrixAt(i, o.matrix); } g.add(wa, we); TS.scene.add(g);
+  drag($('tc'), (dx, dy) => { ry = clamp(ry + dx * .008, -1.2, 1.2); rx = clamp(rx + dy * .008, -1.2, .6); }); let z = 5.6;
+  TS.run((t, dt) => { z = damp(z, 5.6 + ($('tz').value / 100) ** 1.4 * 19, 5, dt); TS.camera.position.z = z; g.rotation.x = damp(g.rotation.x, rx, 6, dt); g.rotation.y = damp(g.rotation.y, ry + (calm ? 0 : Math.sin(t * .5) * .16), 6, dt); });
+}
+function threads() { [0, 1].forEach((k) => document.querySelectorAll(`[data-t="${k}"] button`).forEach((b, i) => b.setAttribute('aria-pressed', i === th[k]))); if (TS) { wa.material.color.set(TH[th[0]][1]); we.material.color.set(TH[th[1]][1]); wa.material.sheenColor.set(TH[th[0]][1]); we.material.sheenColor.set(TH[th[1]][1]); } const a = [...th].sort().join(''); $('tn').textContent = th[0] === th[1] ? `${TH[th[0]][0]} on ${TH[th[0]][0].toLowerCase()}. One colour, and it stays that way.` : `${TH[th[0]][0]} with ${TH[th[1]][0].toLowerCase()} across it.${MIX[a] ? ' We would call that ' + MIX[a].toLowerCase() + '.' : ''}`; }
+$('tf').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; th[b.parentElement.dataset.t] = +b.dataset.i; threads(); }; threads();
+</script><script defer src="/stats.js"></script></body></html>
